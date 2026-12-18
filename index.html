@@ -367,6 +367,26 @@ kbd{font:600 .68rem 'JetBrains Mono',monospace;border:1px solid var(--line);bord
 #kbtn{position:fixed;left:22px;bottom:22px;z-index:1600;display:flex;align-items:center;gap:10px;padding:.6rem 1rem;border-radius:999px;border:1px solid var(--line);background:rgba(10,12,26,.85);backdrop-filter:blur(12px);color:var(--ink);font:600 .8rem 'Inter',sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:.25s}
 #kbtn:hover{border-color:var(--acc)}
 @media(max-width:600px){#kbtn span,#kbtn kbd{display:none}}
+button.pbtn{font:inherit;font-weight:600}
+.tk .modal-body{color:var(--ink)}
+.tk input,.tk textarea,.tk select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:.6rem .9rem;font:500 .92rem 'Inter',sans-serif;outline:none;max-width:100%}
+.tk input:focus,.tk textarea:focus,.tk select:focus{border-color:var(--acc)}
+.tk select option{background:#0a0c18;color:#fff}
+.tk textarea{width:100%;font:500 .8rem 'JetBrains Mono',monospace;resize:vertical}
+.tk-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tk-vwrap{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#10142b,#05060d)}
+#tkCv{display:block;width:100%;height:auto;cursor:grab;touch-action:pan-y;user-select:none}
+.tk-meta{margin:.6rem 0}
+.tk-meta b{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;color:var(--head)}
+.tk-ch{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:.7rem 1rem;border:1px solid var(--line);border-radius:16px;margin-bottom:8px;background:var(--card)}
+.tk-sq{flex:1 1 220px;min-width:0;font:500 .72rem 'JetBrains Mono',monospace;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk-rama{max-width:100%;border:1px solid var(--line);border-radius:16px;background:#05060d}
+.tk-aln{font:500 .78rem/1.5 'JetBrains Mono',monospace;white-space:pre;overflow-x:auto;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:1rem;color:var(--ink)}
+.tk canvas.tk-line{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:16px;background:#05060d;margin-bottom:10px}
+.tk table{width:100%;font-size:.86rem;border-collapse:collapse}
+.tk th,.tk td{padding:.45rem .7rem;border-bottom:1px solid var(--line);text-align:left}
+.tk th{font:600 .66rem 'JetBrains Mono',monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.tk .pchart .bar{flex:1 0 26px;cursor:default}
 </style>
 </head>
 <body data-theme="nova">
@@ -746,7 +766,7 @@ render("GRANTS","grants-container","Grant information coming soon...",a=>{
   const hc=$(".hero .container");
   const ty=document.createElement("div");ty.className="typed";
   const cta=document.createElement("div");cta.className="cta";
-  cta.innerHTML='<a class="pbtn" href="#research">Explore Research</a><a class="pbtn ghost" href="#team">Meet the Team</a><a class="pbtn ghost" href="#advertisements">Join the Lab</a>';
+  cta.innerHTML='<a class="pbtn" href="#research">Explore Research</a><a class="pbtn ghost" href="#team">Meet the Team</a><a class="pbtn ghost" href="#advertisements">Join the Lab</a><button type="button" class="pbtn ghost" data-tk><i class="fas fa-dna me-2"></i>Protein Toolkit</button>';
   const HS=1;
   const hx=document.createElement("canvas");hx.id="helix";hx.width=520*HS;hx.height=640*HS;
   hc.append(ty,cta,hx);
@@ -1245,7 +1265,7 @@ render("GRANTS","grants-container","Grant information coming soon...",a=>{
   let all=[],cur=[],sel=0;
   const go=id=>{const e=document.querySelector(id);if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-70,behavior:"instant"})};
   async function build(){
-    const out=[];
+    const out=[{t:"Protein Toolkit",s:"Tool · load a PDB ID, analyse sequences, align",ic:"fas fa-dna",run:()=>window.openToolkit&&window.openToolkit()}];
     document.querySelectorAll(".navbar .nav-link").forEach(l=>out.push({t:l.textContent.trim(),s:"Section",ic:"fas fa-hashtag",run:()=>go(l.getAttribute("href"))}));
     Object.keys(PROFILES).forEach(id=>{const P=PROFILES[id];out.push({t:P.name,s:[P.role,P.org].filter(Boolean).join(" · ")||"Person",ic:"fas fa-user",run:()=>openProfile(id)})});
     RES.forEach((R,i)=>out.push({t:R.t,s:"Research area",ic:"fas fa-flask",run:()=>openResearch(i)}));
@@ -1259,7 +1279,7 @@ render("GRANTS","grants-container","Grant information coming soon...",a=>{
   }
   function filter(){
     const ws=q.value.toLowerCase().split(/\s+/).filter(Boolean);
-    cur=(ws.length?all.map(it=>[score(it,ws),it]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]):all.filter(i=>i.s==="Section")).slice(0,9);
+    cur=(ws.length?all.map(it=>[score(it,ws),it]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]):all.filter(i=>i.s==="Section"||i.ic==="fas fa-dna")).slice(0,9);
     sel=0;draw();
   }
   async function open(){ov.classList.add("open");q.value="";all=await build();filter();q.focus()}
@@ -1278,6 +1298,302 @@ render("GRANTS","grants-container","Grant information coming soon...",a=>{
     else if(e.key==="ArrowUp"){e.preventDefault();sel=Math.max(0,sel-1);draw()}
     else if(e.key==="Enter"){e.preventDefault();run(sel)}
   });
+})();
+/* ===== Protein Toolkit: PDB viewer, sequence analysis, mutation scanner, alignment (all in-browser) ===== */
+(function(){
+const $=(s,r)=>(r||document).querySelector(s);
+const AA="ACDEFGHIKLMNPQRSTVWY";
+const A3={ALA:"A",ARG:"R",ASN:"N",ASP:"D",CYS:"C",GLN:"Q",GLU:"E",GLY:"G",HIS:"H",ILE:"I",LEU:"L",LYS:"K",MET:"M",PHE:"F",PRO:"P",SER:"S",THR:"T",TRP:"W",TYR:"Y",VAL:"V",MSE:"M"};
+const MASS={A:71.0788,R:156.1875,N:114.1038,D:115.0886,C:103.1388,E:129.1155,Q:128.1307,G:57.0519,H:137.1411,I:113.1594,L:113.1594,K:128.1741,M:131.1926,F:147.1766,P:97.1167,S:87.0782,T:101.1051,W:186.2132,Y:163.176,V:99.1326};
+const KD={A:1.8,R:-4.5,N:-3.5,D:-3.5,C:2.5,Q:-3.5,E:-3.5,G:-.4,H:-3.2,I:4.5,L:3.8,K:-3.9,M:1.9,F:2.8,P:-1.6,S:-.8,T:-.7,W:-.9,Y:-1.3,V:4.2};
+const PKA={K:10,R:12,H:5.98,D:4.05,E:4.45,C:9,Y:10};
+const BO="ARNDCQEGHILKMFPSTWYV",BL={};
+["4 -1 -2 -2 0 -1 -1 0 -2 -1 -1 -1 -1 -2 -1 1 0 -3 -2 0","-1 5 0 -2 -3 1 0 -2 0 -3 -2 2 -1 -3 -2 -1 -1 -3 -2 -3","-2 0 6 1 -3 0 0 0 1 -3 -3 0 -2 -3 -2 1 0 -4 -2 -3","-2 -2 1 6 -3 0 2 -1 -1 -3 -4 -1 -3 -3 -1 0 -1 -4 -3 -3","0 -3 -3 -3 9 -3 -4 -3 -3 -1 -1 -3 -1 -2 -3 -1 -1 -2 -2 -1","-1 1 0 0 -3 5 2 -2 0 -3 -2 1 0 -3 -1 0 -1 -2 -1 -2","-1 0 0 2 -4 2 5 -2 0 -3 -3 1 -2 -3 -1 0 -1 -3 -2 -2","0 -2 0 -1 -3 -2 -2 6 -2 -4 -4 -2 -3 -3 -2 0 -2 -2 -3 -3","-2 0 1 -1 -3 0 0 -2 8 -3 -3 -1 -2 -1 -2 -1 -2 -2 2 -3","-1 -3 -3 -3 -1 -3 -3 -4 -3 4 2 -3 1 0 -3 -2 -1 -3 -1 3","-1 -2 -3 -4 -1 -2 -3 -4 -3 2 4 -2 2 0 -3 -2 -1 -2 -1 1","-1 2 0 -1 -3 1 1 -2 -1 -3 -2 5 -1 -3 -1 0 -1 -3 -2 -2","-1 -1 -2 -3 -1 0 -2 -3 -2 1 2 -1 5 0 -2 -1 -1 -1 -1 1","-2 -3 -3 -3 -2 -3 -3 -3 -1 0 0 -3 0 6 -4 -2 -2 1 3 -1","-1 -2 -2 -1 -3 -1 -1 -2 -2 -3 -3 -1 -2 -4 7 -1 -1 -4 -3 -2","1 -1 1 0 -1 0 0 0 -1 -2 -2 0 -1 -2 -1 4 1 -3 -2 -2","0 -1 0 -1 -1 -1 -1 -2 -2 -1 -1 -1 -1 -2 -1 1 5 -2 -2 0","-3 -3 -4 -4 -2 -2 -3 -2 -2 -3 -2 -3 -1 1 -4 -3 -2 11 2 -3","-2 -2 -2 -3 -2 -1 -2 -3 2 -1 -1 -2 -1 3 -3 -2 -2 2 7 -1","0 -3 -3 -3 -1 -2 -2 -3 -3 3 1 -2 1 -1 -2 -2 0 -3 -1 4"].forEach((r,i)=>r.split(" ").forEach((v,j)=>BL[BO[i]+BO[j]]=+v));
+
+const cleanSeq=t=>String(t||"").replace(/^>.*$/gm,"").toUpperCase().replace(/[^ACDEFGHIKLMNPQRSTVWY]/g,"");
+function props(seq){
+  const n=seq.length;if(!n)return null;
+  const c={};for(const a of AA)c[a]=0;let m=18.01528,kd=0;
+  for(const a of seq){c[a]++;m+=MASS[a];kd+=KD[a]}
+  const charge=ph=>{let z=1/(1+10**(ph-7.5))-1/(1+10**(3.55-ph));
+    for(const k of "KRH")z+=c[k]/(1+10**(ph-PKA[k]));
+    for(const k of "DECY")z-=c[k]/(1+10**(PKA[k]-ph));return z};
+  let lo=0,hi=14;for(let i=0;i<40;i++){const mid=(lo+hi)/2;charge(mid)>0?lo=mid:hi=mid}
+  const e=c.W*5500+c.Y*1490,eo=e+Math.floor(c.C/2)*125;
+  return{n,c,mw:m,pI:(lo+hi)/2,charge,z74:charge(7.4),gravy:kd/n,e,eo,abs:eo/m,ali:(c.A+2.9*c.V+3.9*(c.I+c.L))/n*100};
+}
+const kda=m=>(m/1000).toFixed(2)+" kDa";
+const tl=a=>`<div class="pstats">${a.map(([v,l])=>`<div class="ptile"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>`;
+const ticks=(a,b)=>[0,1,2,3,4].map(i=>Math.round(a+(b-a)*i/4));
+
+function lineChart(cv,ys,o){
+  const W=cv.width=760,H=cv.height=200,x=cv.getContext("2d"),L=44,R=10,T=12,B=26;
+  x.clearRect(0,0,W,H);
+  const px=v=>L+(v-o.x0)/(o.x1-o.x0||1)*(W-L-R),py=v=>T+(1-(v-o.y0)/(o.y1-o.y0))*(H-T-B);
+  x.font="600 10px 'JetBrains Mono',monospace";x.fillStyle="rgba(143,155,196,.9)";x.strokeStyle="rgba(255,255,255,.12)";x.lineWidth=1;
+  for(const t of o.yt){const y=py(t);x.beginPath();x.moveTo(L,y);x.lineTo(W-R,y);x.stroke();x.textAlign="right";x.fillText(t,L-6,y+3)}
+  x.textAlign="center";for(const t of o.xt)x.fillText(t,px(t),H-8);
+  const pts=ys.map((v,i)=>[px(o.x0+(o.x1-o.x0)*i/Math.max(1,ys.length-1)),py(v)]),z=py(0);
+  x.beginPath();x.moveTo(pts[0][0],z);pts.forEach(p=>x.lineTo(p[0],p[1]));x.lineTo(pts[pts.length-1][0],z);x.closePath();
+  x.save();x.beginPath();x.rect(L,T,W-L-R,Math.max(0,z-T));x.clip();x.fillStyle="rgba(255,170,80,.3)";x.fill();x.restore();
+  x.save();x.beginPath();x.rect(L,z,W-L-R,Math.max(0,H-B-z));x.clip();x.fillStyle="rgba(0,229,255,.28)";x.fill();x.restore();
+  x.strokeStyle="rgba(232,236,255,.9)";x.lineWidth=1.6;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();
+  for(const m of o.marks||[]){x.setLineDash([4,4]);x.strokeStyle="rgba(255,78,205,.8)";x.beginPath();x.moveTo(px(m.x),T);x.lineTo(px(m.x),H-B);x.stroke();x.setLineDash([]);
+    x.fillStyle="rgba(255,150,225,.95)";x.textAlign="left";x.fillText(m.t,px(m.x)+4,T+10)}
+}
+function renderSeq(seq,el){
+  const p=props(seq);
+  if(!p){el.innerHTML='<p class="muted">Paste a protein sequence (plain or FASTA) to analyse it.</p>';return null}
+  const mxc=Math.max(1,...AA.split("").map(a=>p.c[a]));
+  el.innerHTML=tl([[p.n,"Residues"],[kda(p.mw),"Mol. weight"],[p.pI.toFixed(2),"Isoelectric pt (pI)"],[p.z74.toFixed(1),"Net charge pH 7.4"],[p.gravy.toFixed(3),"GRAVY"],[p.ali.toFixed(1),"Aliphatic index"],[p.eo.toLocaleString(),"ε280 (M⁻¹cm⁻¹)"],[p.abs.toFixed(3),"Abs 0.1% (1 g/L)"]])+
+  `<div class="pnote">Amino-acid composition (count)</div><div class="pchart">${AA.split("").map(a=>`<div class="bar" title="${a}: ${p.c[a]} (${(p.c[a]/p.n*100).toFixed(1)}%)"><i style="height:${p.c[a]?Math.max(8,Math.round(78*p.c[a]/mxc)):2}%"><em>${p.c[a]}</em></i><span>${a}</span></div>`).join("")}</div>
+  <div class="pnote">Kyte-Doolittle hydropathy (window 9) · above 0 = hydrophobic</div><canvas class="tk-line" id="cH"></canvas>
+  <div class="pnote">Net charge vs pH</div><canvas class="tk-line" id="cC"></canvas>
+  <div class="muted small">ε280 assumes all Cys pairs form cystines. Values are estimates computed from sequence only (pI uses Bjellqvist-style pKa values, so it may differ slightly from other tools).</div>`;
+  if(p.n>=9){const h=4,ys=[];for(let i=h;i<p.n-h;i++){let s=0;for(let k=i-h;k<=i+h;k++)s+=KD[seq[k]];ys.push(s/9)}
+    lineChart($("#cH",el),ys,{x0:h+1,x1:p.n-h,y0:-4.5,y1:4.5,yt:[-4,-2,0,2,4],xt:ticks(h+1,p.n-h)})}
+  const cy=[];for(let ph=0;ph<=14;ph+=.25)cy.push(p.charge(ph));
+  const lo=Math.floor(Math.min(...cy)),hi=Math.ceil(Math.max(...cy));
+  lineChart($("#cC",el),cy,{x0:0,x1:14,y0:lo,y1:hi,yt:[lo,Math.round(lo/2),0,Math.round(hi/2),hi],xt:[0,2,4,6,8,10,12,14],marks:[{x:p.pI,t:"pI "+p.pI.toFixed(2)},{x:7.4,t:"7.4"}]});
+  return p;
+}
+function mutate(seq,mut){
+  const m=/^([A-Za-z])(\d+)([A-Za-z])$/.exec(mut.trim());
+  if(!m)return'<p class="muted">Use a format like A12G (original, position, new).</p>';
+  const F=m[1].toUpperCase(),i=+m[2]-1,T=m[3].toUpperCase();
+  if(i<0||i>=seq.length)return`<p class="muted">Position ${m[2]} is outside 1–${seq.length}.</p>`;
+  if(seq[i]!==F)return`<p class="muted">Residue ${m[2]} is ${seq[i]}, not ${F}.</p>`;
+  if(!AA.includes(T))return'<p class="muted">Pick one of the 20 standard amino acids.</p>';
+  const a=props(seq),b=props(seq.slice(0,i)+T+seq.slice(i+1));
+  const row=(l,x,y,d)=>`<tr><td>${l}</td><td>${x}</td><td>${y}</td><td>${d}</td></tr>`,sg=v=>(v>0?"+":"")+v;
+  return`<table><tr><th>Property</th><th>Wild type</th><th>${esc(m[0].toUpperCase())}</th><th>Change</th></tr>
+  ${row("Mol. weight (Da)",a.mw.toFixed(1),b.mw.toFixed(1),sg((b.mw-a.mw).toFixed(1)))}${row("pI",a.pI.toFixed(2),b.pI.toFixed(2),sg((b.pI-a.pI).toFixed(2)))}
+  ${row("Net charge pH 7.4",a.z74.toFixed(2),b.z74.toFixed(2),sg((b.z74-a.z74).toFixed(2)))}${row("GRAVY",a.gravy.toFixed(3),b.gravy.toFixed(3),sg((b.gravy-a.gravy).toFixed(3)))}
+  ${row("ε280",a.eo,b.eo,sg(b.eo-a.eo))}</table>`;
+}
+function align(a,b,local){
+  const n=a.length,m=b.length,G=-6,W=m+1,S=new Int32Array((n+1)*W),T=new Uint8Array((n+1)*W);
+  if(!local){for(let i=1;i<=n;i++){S[i*W]=i*G;T[i*W]=2}for(let j=1;j<=m;j++){S[j]=j*G;T[j]=3}}
+  let best=0,bi=0,bj=0;
+  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){
+    const d=S[(i-1)*W+j-1]+BL[a[i-1]+b[j-1]],u=S[(i-1)*W+j]+G,l=S[i*W+j-1]+G;
+    let v=d,t=1;if(u>v){v=u;t=2}if(l>v){v=l;t=3}if(local&&v<=0){v=0;t=0}
+    S[i*W+j]=v;T[i*W+j]=t;if(local&&v>best){best=v;bi=i;bj=j}
+  }
+  let i=local?bi:n,j=local?bj:m,A="",B="";
+  while(i>0||j>0){const t=T[i*W+j];if(local&&(t===0||S[i*W+j]===0))break;
+    if(t===1){A+=a[i-1];B+=b[j-1];i--;j--}else if(t===2){A+=a[i-1];B+="-";i--}else{A+="-";B+=b[j-1];j--}}
+  return{A:[...A].reverse().join(""),B:[...B].reverse().join(""),score:local?best:S[n*W+m],sa:i+1,sb:j+1};
+}
+function renderAln(r,el){
+  const L=r.A.length;if(!L){el.innerHTML='<p class="muted">No significant local alignment found.</p>';return}
+  let id=0,pos=0,gp=0,mid="";
+  for(let k=0;k<L;k++){const x=r.A[k],y=r.B[k];
+    if(x==="-"||y==="-"){gp++;mid+=" "}else if(x===y){id++;pos++;mid+="|"}else if(BL[x+y]>0){pos++;mid+=":"}else mid+=" "}
+  let out="",pa=r.sa,pb=r.sb;
+  for(let k=0;k<L;k+=60){const a=r.A.slice(k,k+60),b=r.B.slice(k,k+60),ea=pa+[...a].filter(c=>c!=="-").length-1,eb=pb+[...b].filter(c=>c!=="-").length-1;
+    out+=`A ${String(pa).padStart(5)} ${a} ${ea}\n        ${mid.slice(k,k+60)}\nB ${String(pb).padStart(5)} ${b} ${eb}\n\n`;pa=ea+1;pb=eb+1}
+  el.innerHTML=tl([[r.score,"Score"],[(id/L*100).toFixed(1)+"%","Identity"],[(pos/L*100).toFixed(1)+"%","Similarity"],[gp,"Gaps"],[L,"Alignment length"]])+`<div class="tk-aln">${esc(out.trimEnd())}</div><div class="muted small mt-2">| identical · : similar (BLOSUM62 &gt; 0)</div>`;
+}
+/* ---- PDB parsing and geometry ---- */
+function parsePDB(txt){
+  const res=new Map(),hel=new Set(),sht=new Set(),lig={},la=[];let atoms=0,wat=0;
+  for(const ln of txt.split("\n")){
+    const r=ln.slice(0,6);if(r==="ENDMDL")break;
+    if(r==="HELIX "){const c=ln[19],s=+ln.slice(21,25),e=+ln.slice(33,37);for(let i=s;i<=e;i++)hel.add(c+i)}
+    else if(r==="SHEET "){const c=ln[21],s=+ln.slice(22,26),e=+ln.slice(33,37);for(let i=s;i<=e;i++)sht.add(c+i)}
+    else if(r==="ATOM  "||r==="HETATM"){
+      const alt=ln[16];if(alt!==" "&&alt!=="A")continue;
+      const rn=ln.slice(17,20).trim(),ch=(ln[21]||"_").trim()||"_",rs=+ln.slice(22,26),ic=(ln[26]||" ").trim(),an=ln.slice(12,16).trim();
+      const p=[parseFloat(ln.slice(30,38)),parseFloat(ln.slice(38,46)),parseFloat(ln.slice(46,54))];if(p.some(isNaN))continue;
+      if(r==="ATOM  "||A3[rn]){atoms++;const k=ch+"|"+rs+ic;let R=res.get(k);if(!R){R={n:rn,ch,rs,a:{},b:0};res.set(k,R)}R.a[an]=p;if(an==="CA")R.b=parseFloat(ln.slice(60,66))||0}
+      else if(rn==="HOH"||rn==="WAT"||rn==="DOD")wat++;
+      else{atoms++;(lig[rn]=lig[rn]||new Set()).add(ch+rs);if(la.length<3000)la.push({x:p[0],y:p[1],z:p[2],el:(ln.slice(76,78).trim()||an[0]||"C").toUpperCase()})}
+    }
+  }
+  const by=new Map();for(const R of res.values())if(R.a.CA){if(!by.has(R.ch))by.set(R.ch,[]);by.get(R.ch).push(R)}
+  const chains=[...by].map(([id,rs])=>({id,res:rs,seq:rs.map(r=>A3[r.n]||"").join("")}));
+  return{chains,lig,la,atoms,wat,hel,sht};
+}
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function dih(p0,p1,p2,p3){
+  const b0=sub(p0,p1);let b1=sub(p2,p1);const l=Math.hypot(...b1);b1=b1.map(v=>v/l);const b2=sub(p3,p2);
+  const v=b0.map((c,i)=>c-dot(b0,b1)*b1[i]),w=b2.map((c,i)=>c-dot(b2,b1)*b1[i]);
+  return Math.atan2(dot(crs(b1,v),w),dot(v,w))*180/Math.PI;
+}
+const dd=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+function phipsi(P){
+  const out=[];
+  for(const c of P.chains){const R=c.res;for(let i=1;i<R.length-1;i++){const p=R[i-1],r=R[i],n=R[i+1];
+    if(!(p.a.C&&r.a.N&&r.a.C&&n.a.N))continue;if(dd(p.a.C,r.a.N)>2||dd(r.a.C,n.a.N)>2)continue;
+    out.push({phi:dih(p.a.C,r.a.N,r.a.CA,r.a.C),psi:dih(r.a.N,r.a.CA,r.a.C,n.a.N),n:r.n})}}
+  return out;
+}
+function drawRama(cv,pp){
+  const W=cv.width=420,H=cv.height=420,x=cv.getContext("2d"),m=34,px=v=>m+(v+180)/360*(W-m-8),py=v=>8+(1-(v+180)/360)*(H-m-8);
+  x.clearRect(0,0,W,H);x.font="600 10px 'JetBrains Mono',monospace";x.fillStyle="rgba(143,155,196,.9)";x.strokeStyle="rgba(255,255,255,.12)";
+  for(const t of[-180,-90,0,90,180]){x.beginPath();x.moveTo(px(t),8);x.lineTo(px(t),H-m);x.moveTo(m,py(t));x.lineTo(W-8,py(t));x.stroke();x.textAlign="center";x.fillText(t,px(t),H-m+14);x.textAlign="right";x.fillText(t,m-5,py(t)+3)}
+  x.textAlign="center";x.fillText("φ",W/2,H-4);x.save();x.translate(9,H/2);x.rotate(-Math.PI/2);x.fillText("ψ",0,0);x.restore();
+  for(const[cx,cy,rx,ry,t]of[[-63,-43,28,24,"α"],[-120,130,38,34,"β"],[57,47,22,26,"αL"]]){
+    x.fillStyle="rgba(0,229,255,.07)";x.strokeStyle="rgba(0,229,255,.35)";x.beginPath();x.ellipse(px(cx),py(cy),rx/360*(W-m-8),ry/360*(H-m-8),0,0,6.3);x.fill();x.stroke();
+    x.fillStyle="rgba(0,229,255,.8)";x.fillText(t,px(cx),py(cy)+3)}
+  for(const q of pp){x.fillStyle=q.n==="GLY"?"rgba(255,190,80,.8)":q.n==="PRO"?"rgba(190,130,255,.85)":"rgba(240,245,255,.75)";x.beginPath();x.arc(px(q.phi),py(q.psi),2.2,0,6.3);x.fill()}
+}
+/* ---- state ---- */
+let ST=null,V=null,ry=.5,rx=.25,zoom=1,spin=true,showLig=true,mode="c",drag=null,sel=[],raf=0,modalOpen=false,tab="s",built=false,label="";
+const CH=["0,229,255","255,78,205","255,200,80","124,77,255","44,255,154","255,120,80","120,180,255","220,220,220"];
+const ELC={C:"200,200,190",N:"110,165,255",O:"255,92,92",S:"255,214,80",P:"255,150,60",F:"120,255,160",CL:"120,255,160",FE:"255,140,60",ZN:"150,150,200",MG:"120,220,120",CA:"120,220,120"};
+function buildV(P){
+  const pts=[],bonds=[];
+  P.chains.forEach((c,ci)=>{let prev=-1;c.res.forEach((r,ri)=>{const a=r.a.CA;pts.push({x:a[0],y:a[1],z:a[2],b:r.b,ci,t:ri/Math.max(1,c.res.length-1),n:r.n,rs:r.rs,ch:r.ch});
+    const k=pts.length-1;if(prev>=0&&Math.hypot(pts[prev].x-a[0],pts[prev].y-a[1],pts[prev].z-a[2])<4.6)bonds.push([prev,k]);prev=k})});
+  const n=pts.length,cx=pts.reduce((s,p)=>s+p.x,0)/n,cy=pts.reduce((s,p)=>s+p.y,0)/n,cz=pts.reduce((s,p)=>s+p.z,0)/n;
+  pts.forEach(p=>{p.x-=cx;p.y-=cy;p.z-=cz});P.la.forEach(p=>{p.x-=cx;p.y-=cy;p.z-=cz});
+  const bs=pts.map(p=>p.b);
+  return{pts,bonds,lig:P.la,R:Math.max(10,...pts.map(p=>Math.hypot(p.x,p.y,p.z))),bmin:Math.min(...bs),bmax:Math.max(...bs)};
+}
+const col=(p,a)=>mode==="c"?`rgba(${CH[p.ci%8]},${a})`:mode==="r"?`hsla(${(250-250*p.t)|0},90%,62%,${a})`:(t=>`rgba(${60+195*t|0},${120-50*t|0},${255-185*t|0},${a})`)((p.b-V.bmin)/((V.bmax-V.bmin)||1));
+function infoTxt(){
+  const el=$("#tkInfo");if(!el)return;
+  if(!sel.length){el.textContent="Click a residue to inspect it. Click a second one to measure the Cα–Cα distance. Drag to rotate, scroll to zoom.";return}
+  const f=p=>`${p.n} ${p.rs} (chain ${p.ch}, B ${p.b.toFixed(1)})`;
+  el.textContent=sel.length===1?f(V.pts[sel[0]]):`${f(V.pts[sel[0]])}  ↔  ${f(V.pts[sel[1]])}  ·  Cα–Cα distance ${Math.hypot(V.pts[sel[0]].x-V.pts[sel[1]].x,V.pts[sel[0]].y-V.pts[sel[1]].y,V.pts[sel[0]].z-V.pts[sel[1]].z).toFixed(2)} Å`;
+}
+function draw(){
+  const cv=$("#tkCv"),x=cv.getContext("2d"),W=cv.width,H=cv.height;x.clearRect(0,0,W,H);
+  if(!V)return;
+  if(spin&&!drag)ry+=.006;
+  const cs=Math.cos(ry),sn=Math.sin(ry),ct=Math.cos(rx),st=Math.sin(rx),s=Math.min(W,H)/2/V.R*.88*zoom;
+  const tr=p=>{const x1=p.x*cs-p.z*sn,z1=p.x*sn+p.z*cs;p.sx=W/2+x1*s;p.sy=H/2+(p.y*ct-z1*st)*s;p.sz=(p.y*st+z1*ct)/V.R};
+  V.pts.forEach(tr);const B=V.bonds.slice();
+  if(B.length<12000)B.sort((a,b)=>V.pts[a[0]].sz+V.pts[a[1]].sz-V.pts[b[0]].sz-V.pts[b[1]].sz);
+  x.lineCap="round";const k=W/900;
+  for(const[i,j]of B){const a=V.pts[i],b=V.pts[j],d=((a.sz+b.sz)/2+1)/2;
+    x.strokeStyle=col(a,(.3+.7*d).toFixed(2));x.lineWidth=(1.2+2*d)*Math.max(.7,zoom)*k;x.beginPath();x.moveTo(a.sx,a.sy);x.lineTo(b.sx,b.sy);x.stroke()}
+  if(showLig)for(const a of V.lig){tr(a);x.fillStyle=`rgba(${ELC[a.el]||"180,255,180"},.9)`;x.beginPath();x.arc(a.sx,a.sy,(1.8+1.4*((a.sz+1)/2))*Math.max(.8,zoom)*k,0,6.3);x.fill()}
+  sel.forEach(i=>{const p=V.pts[i];x.strokeStyle="#ffc648";x.lineWidth=2*k;x.beginPath();x.arc(p.sx,p.sy,9*k,0,6.3);x.stroke()});
+  if(sel.length===2){const a=V.pts[sel[0]],b=V.pts[sel[1]];x.setLineDash([6,5]);x.strokeStyle="#ffc648";x.beginPath();x.moveTo(a.sx,a.sy);x.lineTo(b.sx,b.sy);x.stroke();x.setLineDash([])}
+}
+function kick(){if(raf||!modalOpen||tab!=="s"||!V)return;const loop=()=>{raf=0;if(!modalOpen||tab!=="s"||!V)return;draw();raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
+/* ---- structure display ---- */
+function fasta(i){const c=ST.chains[i];return`>${label}_${c.id} length=${c.seq.length}\n${c.seq.replace(/(.{60})/g,"$1\n").trim()}\n`}
+function download(name,txt){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function fillSelects(){
+  const opts='<option value="">Load a chain from the loaded structure…</option>'+ST.chains.map((c,i)=>`<option value="${i}">${esc(label)} · chain ${esc(c.id)} (${c.seq.length} aa)</option>`).join("");
+  ["#tkSel","#tkSa","#tkSb"].forEach(s=>{$(s).innerHTML=opts})
+}
+function showStructure(P,lab){
+  const cas=P.chains.flatMap(c=>c.res);
+  if(!cas.length){setStatus("No protein atoms found. This tool reads PDB-format files (not mmCIF).",true);return}
+  ST=P;label=lab;V=buildV(P);sel=[];zoom=1;ry=.5;rx=.25;
+  const n=cas.length,cx=cas.reduce((s,r)=>s+r.a.CA[0],0)/n,cy=cas.reduce((s,r)=>s+r.a.CA[1],0)/n,cz=cas.reduce((s,r)=>s+r.a.CA[2],0)/n;
+  const rg=Math.sqrt(cas.reduce((s,r)=>s+(r.a.CA[0]-cx)**2+(r.a.CA[1]-cy)**2+(r.a.CA[2]-cz)**2,0)/n);
+  const mb=cas.reduce((s,r)=>s+r.b,0)/n,nh=cas.filter(r=>P.hel.has(r.ch+r.rs)).length,ns=cas.filter(r=>P.sht.has(r.ch+r.rs)).length,hasSS=P.hel.size+P.sht.size>0;
+  const mw=P.chains.reduce((s,c)=>{const p=props(c.seq);return s+(p?p.mw:0)},0),lg=Object.keys(P.lig);
+  $("#tkStruct").hidden=false;
+  $("#tkTiles").innerHTML=tl([[P.chains.length,"Chains"],[n,"Residues"],[P.atoms.toLocaleString(),"Atoms"],[kda(mw),"Mol. weight"],[rg.toFixed(1)+" Å","Radius of gyration"],[mb.toFixed(1),"Mean B-factor"],[hasSS?(nh/n*100).toFixed(0)+"%":"n/a","Helix"],[hasSS?(ns/n*100).toFixed(0)+"%":"n/a","β-sheet"],[lg.length,"Ligand types"],[P.wat,"Waters"]]);
+  $("#tkLig").innerHTML=lg.length?lg.map(k=>`<button type="button" style="cursor:default">${esc(k)} <small>×${P.lig[k].size}</small></button>`).join(""):"";
+  $("#tkChains").innerHTML=`<div class="pnote">Chains · sequences</div>`+P.chains.map((c,i)=>{const p=props(c.seq);
+    return`<div class="tk-ch"><b>Chain ${esc(c.id)}</b><span class="muted small">${c.seq.length} aa${p?` · ${kda(p.mw)} · pI ${p.pI.toFixed(2)}`:""}</span><span class="tk-sq">${esc(c.seq)}</span>
+    <button class="pcopy" data-a="an" data-i="${i}">Analyze</button><button class="pcopy" data-a="fa" data-i="${i}">FASTA</button><button class="pcopy" data-a="cp" data-i="${i}">Copy</button></div>`}).join("")+`<button class="pcopy" data-a="fall">Download all chains (FASTA)</button>`;
+  const pp=phipsi(P);drawRama($("#tkRama"),pp);$("#tkRamaN").textContent=`${pp.length} residues plotted · Gly orange, Pro purple · shaded ellipses mark approximate α / β / left-handed regions`;
+  fillSelects();infoTxt();setStatus(`Loaded ${lab}`);kick();
+}
+function setStatus(t,bad){const s=$("#tkStatus");s.textContent=t;s.style.color=bad?"#ff8a8a":""}
+async function loadId(id){
+  id=id.trim().toUpperCase();
+  if(!/^[0-9][A-Z0-9]{3}$/.test(id)){setStatus("A PDB ID has 4 characters, e.g. 1UBQ.",true);return}
+  setStatus("Loading "+id+" from RCSB…");$("#tkMeta").innerHTML="";
+  try{
+    const r=await fetch(`https://files.rcsb.org/view/${id}.pdb`);
+    if(!r.ok)throw new Error(r.status===404?"No PDB-format file for this ID (very large or new entries are mmCIF only). Download a .pdb file and use Upload.":"RCSB returned "+r.status);
+    const P=parsePDB(await r.text());showStructure(P,id);$("#tkId").value=id;
+    fetch(`https://data.rcsb.org/rest/v1/core/entry/${id}`).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
+      const res=j.rcsb_entry_info&&j.rcsb_entry_info.resolution_combined,m=(j.exptl&&j.exptl[0]&&j.exptl[0].method)||"",dep=((j.rcsb_accession_info||{}).deposit_date||"").slice(0,10);
+      $("#tkMeta").innerHTML=`<b>${esc((j.struct||{}).title||id)}</b><div class="muted small">${esc(m)}${res?" · "+res[0]+" Å":""}${dep?" · deposited "+esc(dep):""} · <a class="rlink" href="https://www.rcsb.org/structure/${id}" target="_blank" rel="noopener noreferrer">RCSB page</a></div>`}).catch(()=>{});
+  }catch(e){setStatus(e.message&&e.message!=="Failed to fetch"?e.message:"Could not reach RCSB. Check your connection, or upload a .pdb file.",true)}
+}
+/* ---- modal ---- */
+function build(){
+  if(built)return;built=true;
+  const d=document.createElement("div");
+  d.innerHTML=`<div class="modal fade tk" id="tkModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+<div class="modal-header"><h5 class="modal-title"><i class="fas fa-dna me-2" style="color:var(--acc)"></i>Protein Toolkit</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+<div class="modal-body">
+<div class="pub-chips mb-3" id="tkTabs"><button class="on" data-t="s">Structure (PDB)</button><button data-t="q">Sequence analysis</button><button data-t="a">Align sequences</button></div>
+<div class="tk-pane" data-p="s">
+ <div class="tk-row"><input id="tkId" maxlength="4" placeholder="PDB ID, e.g. 1UBQ" aria-label="PDB ID" style="width:190px"><button class="pbtn" id="tkLoad">Load</button><label class="pbtn" for="tkFile" style="margin:0">Upload .pdb</label><input type="file" id="tkFile" accept=".pdb,.ent,.txt" hidden></div>
+ <div class="pub-chips my-2" id="tkEx"><button data-id="1UBQ">1UBQ ubiquitin</button><button data-id="1LYZ">1LYZ lysozyme</button><button data-id="4HHB">4HHB hemoglobin</button><button data-id="2FHA">2FHA ferritin</button></div>
+ <div class="muted small" id="tkStatus">Enter a PDB ID or upload a file. Structures are fetched from RCSB and analysed in your browser.</div>
+ <div class="tk-meta" id="tkMeta"></div>
+ <div id="tkStruct" hidden>
+  <div class="tk-vwrap"><canvas id="tkCv" width="900" height="520"></canvas></div>
+  <div class="tk-row mt-2"><select id="tkMode" aria-label="Colour mode"><option value="c">Colour: chain</option><option value="r">Colour: N→C rainbow</option><option value="b">Colour: B-factor</option></select><button class="pcopy" data-a="spin">Spin: on</button><button class="pcopy" data-a="lig">Ligands: on</button><button class="pcopy" data-a="rst">Reset view</button></div>
+  <div class="muted small mt-2" id="tkInfo"></div>
+  <div id="tkTiles" class="mt-3"></div><div id="tkLig" class="pub-chips mb-3"></div><div id="tkChains"></div>
+  <div class="pnote">Ramachandran plot (φ / ψ)</div><canvas id="tkRama" class="tk-rama" width="420" height="420"></canvas><div class="muted small" id="tkRamaN"></div>
+ </div>
+</div>
+<div class="tk-pane" data-p="q" hidden>
+ <select id="tkSel" class="mb-2" aria-label="Chain"><option value="">Load a chain from the loaded structure…</option></select>
+ <textarea id="tkSeq" rows="5" placeholder="Paste a protein sequence (plain or FASTA)" aria-label="Sequence"></textarea>
+ <div class="tk-row mt-2"><button class="pbtn" id="tkAn">Analyze</button><span class="muted small" id="tkSeqN"></span></div>
+ <div id="tkOut" class="mt-3"></div>
+ <div id="tkMut" hidden><div class="pnote">Point mutation scanner</div><div class="tk-row"><input id="tkMi" placeholder="e.g. A12G" maxlength="8" aria-label="Mutation" style="width:150px"><button class="pcopy" id="tkMb">Compare</button></div><div id="tkMo" class="mt-2"></div></div>
+</div>
+<div class="tk-pane" data-p="a" hidden>
+ <div class="row g-3"><div class="col-md-6"><select id="tkSa" class="mb-2 w-100" aria-label="Chain for A"><option value="">Fill A from loaded structure…</option></select><textarea id="tkA" rows="5" placeholder="Sequence A" aria-label="Sequence A"></textarea></div>
+ <div class="col-md-6"><select id="tkSb" class="mb-2 w-100" aria-label="Chain for B"><option value="">Fill B from loaded structure…</option></select><textarea id="tkB" rows="5" placeholder="Sequence B" aria-label="Sequence B"></textarea></div></div>
+ <div class="tk-row mt-2"><select id="tkAm" aria-label="Alignment mode"><option value="g">Global (Needleman–Wunsch)</option><option value="l">Local (Smith–Waterman)</option></select><button class="pbtn" id="tkRun">Align</button><span class="muted small">BLOSUM62 · linear gap penalty −6 · up to 2,500 residues each</span></div>
+ <div id="tkAo" class="mt-3"></div>
+</div>
+</div></div></div></div>`;
+  document.body.appendChild(d.firstElementChild);
+  const M=$("#tkModal");
+  M.addEventListener("shown.bs.modal",()=>{modalOpen=true;kick()});M.addEventListener("hidden.bs.modal",()=>{modalOpen=false});
+  const setTab=t=>{tab=t;M.querySelectorAll("#tkTabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));M.querySelectorAll(".tk-pane").forEach(p=>p.hidden=p.dataset.p!==t);kick()};
+  M.addEventListener("click",e=>{
+    const tb=e.target.closest("#tkTabs button");if(tb)return setTab(tb.dataset.t);
+    const ex=e.target.closest("#tkEx button");if(ex)return loadId(ex.dataset.id);
+    if(e.target.closest("#tkLoad"))return loadId($("#tkId").value);
+    const b=e.target.closest("[data-a]");if(!b||!ST)return;const a=b.dataset.a,i=+b.dataset.i;
+    if(a==="spin"){spin=!spin;b.textContent="Spin: "+(spin?"on":"off")}
+    else if(a==="lig"){showLig=!showLig;b.textContent="Ligands: "+(showLig?"on":"off");if(!spin)draw()}
+    else if(a==="rst"){ry=.5;rx=.25;zoom=1;sel=[];infoTxt();if(!spin)draw()}
+    else if(a==="fa")download(`${label}_${ST.chains[i].id}.fasta`,fasta(i));
+    else if(a==="fall")download(`${label}.fasta`,ST.chains.map((_,k)=>fasta(k)).join(""));
+    else if(a==="cp"){navigator.clipboard&&navigator.clipboard.writeText(ST.chains[i].seq).then(()=>{b.textContent="Copied ✓";setTimeout(()=>b.textContent="Copy",1400)})}
+    else if(a==="an"){$("#tkSeq").value=ST.chains[i].seq;setTab("q");analyze()}
+  });
+  $("#tkId").addEventListener("keydown",e=>{if(e.key==="Enter")loadId(e.target.value)});
+  $("#tkFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+    r.onload=()=>showStructure(parsePDB(String(r.result)),f.name.replace(/\.\w+$/,"").slice(0,24));r.readAsText(f);e.target.value=""});
+  $("#tkMode").addEventListener("change",e=>{mode=e.target.value;if(!spin)draw()});
+  let cur=null;
+  const analyze=()=>{const s=cleanSeq($("#tkSeq").value);$("#tkSeqN").textContent=s.length?s.length+" standard residues":"";cur=renderSeq(s,$("#tkOut"))?s:null;$("#tkMut").hidden=!cur;$("#tkMo").innerHTML=""};
+  $("#tkAn").onclick=analyze;
+  $("#tkMb").onclick=()=>{if(cur)$("#tkMo").innerHTML=mutate(cur,$("#tkMi").value)};
+  $("#tkSel").onchange=e=>{if(e.target.value!==""&&ST){$("#tkSeq").value=ST.chains[+e.target.value].seq;analyze()}};
+  $("#tkSa").onchange=e=>{if(e.target.value!==""&&ST)$("#tkA").value=ST.chains[+e.target.value].seq};
+  $("#tkSb").onchange=e=>{if(e.target.value!==""&&ST)$("#tkB").value=ST.chains[+e.target.value].seq};
+  $("#tkRun").onclick=()=>{const a=cleanSeq($("#tkA").value),b=cleanSeq($("#tkB").value),o=$("#tkAo");
+    if(!a||!b){o.innerHTML='<p class="muted">Enter both sequences.</p>';return}
+    if(a.length>2500||b.length>2500){o.innerHTML='<p class="muted">Please keep each sequence under 2,500 residues.</p>';return}
+    o.innerHTML='<p class="muted">Aligning…</p>';setTimeout(()=>renderAln(align(a,b,$("#tkAm").value==="l"),o),20)};
+  /* viewer interaction */
+  const cv=$("#tkCv");let moved=0,start=null;
+  cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY};start={x:e.clientX,y:e.clientY};moved=0;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};moved+=Math.abs(dx)+Math.abs(dy);ry+=dx*.01;rx=Math.max(-1.5,Math.min(1.5,rx+dy*.01));if(!spin&&modalOpen)draw()});
+  cv.addEventListener("pointerup",e=>{drag=null;if(moved>5||!V)return;
+    const r=cv.getBoundingClientRect(),f=cv.width/r.width,mx=(e.clientX-r.left)*f,my=(e.clientY-r.top)*f;let bi=-1,bd=18*f;
+    V.pts.forEach((p,i)=>{const d=Math.hypot(p.sx-mx,p.sy-my);if(d<bd){bd=d;bi=i}});
+    if(bi<0){sel=[]}else{if(sel.length>=2)sel=[];sel.push(bi)}infoTxt();if(!spin)draw()});
+  cv.addEventListener("pointercancel",()=>{drag=null});
+  cv.addEventListener("dblclick",()=>{ry=.5;rx=.25;zoom=1;if(!spin)draw()});
+  cv.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.5,Math.min(4,zoom*Math.exp(-e.deltaY*.0015)));if(!spin)draw()},{passive:false});
+}
+window.openToolkit=()=>{build();bootstrap.Modal.getOrCreateInstance($("#tkModal")).show()};
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-tk]"))window.openToolkit()});
 })();
 </script>
 </body>
