@@ -334,6 +334,39 @@ body[data-theme=nova] .navbar-nav .nav-item:last-child .nav-link{margin-left:.2r
 .pcopy:hover{color:var(--acc);border-color:var(--acc)}
 .pcite{font:600 .72rem 'JetBrains Mono',monospace;color:var(--acc)}
 .nd{font:600 .72rem 'JetBrains Mono',monospace;color:var(--acc);letter-spacing:1px;text-transform:uppercase;margin-bottom:.5rem}
+a.stat{display:block;text-decoration:none;color:inherit;cursor:pointer}
+a.stat b{transition:transform .3s}a.stat:hover b{transform:scale(1.1)}
+.pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:1.4rem}
+.ptile{display:flex;flex-direction:column;gap:4px;text-align:left;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);min-width:0}
+button.ptile{cursor:pointer;transition:.25s}button.ptile:hover{border-color:var(--acc);transform:translateY(-3px)}
+.ptile b{font:700 1.5rem 'Space Grotesk',sans-serif;background:var(--g);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptile span{font:600 .66rem 'JetBrains Mono',monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.pnote{font:600 .7rem 'JetBrains Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:1rem 0 .6rem}
+.pchart{display:flex;align-items:flex-end;gap:6px;height:160px;overflow-x:auto;padding:12px 10px 0;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.pchart .bar{flex:1 0 36px;max-width:72px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;border:0;background:none;color:var(--muted);cursor:pointer;padding:0}
+.bar i{display:block;position:relative;width:100%;border-radius:8px 8px 3px 3px;background:rgba(0,229,255,.25);transition:.3s;min-height:3px}
+.bar em{position:absolute;top:-18px;left:0;right:0;text-align:center;font:700 .7rem 'JetBrains Mono',monospace;font-style:normal;color:var(--ink)}
+.bar:hover i,.bar.on i{background:var(--g)}
+.bar span{font:600 .66rem 'JetBrains Mono',monospace;padding-bottom:6px}
+.pub-chips button small{opacity:.6}
+#pal{position:fixed;inset:0;z-index:6000;background:rgba(3,4,10,.7);backdrop-filter:blur(8px);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 0}
+#pal.open{display:flex}
+.pal-box{width:min(640px,100%);background:rgba(10,12,26,.97);border:1px solid rgba(255,255,255,.14);border-radius:22px;box-shadow:0 40px 120px rgba(0,0,0,.7);overflow:hidden}
+.pal-in{display:flex;align-items:center;gap:12px;padding:1rem 1.2rem;border-bottom:1px solid var(--line);color:var(--muted)}
+.pal-in input{flex:1;background:none;border:0;outline:0;color:#fff;font:500 1.05rem 'Inter',sans-serif;min-width:0}
+kbd{font:600 .68rem 'JetBrains Mono',monospace;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--muted);background:none}
+.pal-list{max-height:52vh;overflow-y:auto;padding:8px}
+.pal-it{display:flex;gap:12px;align-items:center;padding:.65rem .8rem;border-radius:14px;cursor:pointer;color:var(--ink)}
+.pal-it.on{background:rgba(0,229,255,.1)}
+.pal-it>i{width:18px;text-align:center;color:var(--acc)}
+.pal-it div{min-width:0}
+.pal-it b{display:block;font-weight:600;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pal-it small{display:block;color:var(--muted);font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pal-empty{padding:1.2rem;text-align:center;color:var(--muted)}
+.pal-foot{padding:.6rem 1.2rem;border-top:1px solid var(--line);font:600 .68rem 'JetBrains Mono',monospace;color:var(--muted)}
+#kbtn{position:fixed;left:22px;bottom:22px;z-index:1600;display:flex;align-items:center;gap:10px;padding:.6rem 1rem;border-radius:999px;border:1px solid var(--line);background:rgba(10,12,26,.85);backdrop-filter:blur(12px);color:var(--ink);font:600 .8rem 'Inter',sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:.25s}
+#kbtn:hover{border-color:var(--acc)}
+@media(max-width:600px){#kbtn span,#kbtn kbd{display:none}}
 </style>
 </head>
 <body data-theme="nova">
@@ -344,7 +377,6 @@ body[data-theme=nova] .navbar-nav .nav-item:last-child .nav-link{margin-left:.2r
 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Menu"><i class="fas fa-bars"></i></button>
 <div class="collapse navbar-collapse" id="nav"><ul class="navbar-nav ms-auto">
 <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-<li class="nav-item"><a class="nav-link" href="#news">News</a></li>
 <li class="nav-item"><a class="nav-link" href="#research">Research</a></li>
 <li class="nav-item"><a class="nav-link" href="#team">PhD Scholars</a></li>
 <li class="nav-item"><a class="nav-link" href="#postdocs">Postdoc</a></li>
@@ -373,7 +405,6 @@ body[data-theme=nova] .navbar-nav .nav-item:last-child .nav-link{margin-left:.2r
 <div class="card-x pad" style="max-width:900px;margin:auto"><p id="about-text" class="fs-5 mb-0 muted">Loading...</p></div>
 </div></section>
 
-<section id="news" class="section"><div class="container"><h2 class="section-title">Latest News</h2><div class="row g-4" id="news-container"></div></div></section>
 <section id="research" class="section"><div class="container"><h2 class="section-title">Research Areas</h2><div class="row g-4" id="research-container"></div></div></section>
 <section class="section text-center"><div class="container"><h2 class="section-title">Principal Investigator</h2><div class="row justify-content-center" id="pi-container"></div></div></section>
 <section id="team" class="section"><div class="container"><h2 class="section-title">PhD Scholars</h2><div class="row g-4" id="team-container"></div></div></section>
@@ -441,7 +472,7 @@ function sheetRaw(name){
   return cached&&cached.length?cached:live;
 }
 const _sc={};const sheet=n=>_sc[n]||(_sc[n]=sheetRaw(n));
-["ABOUT","RESEARCH","TEAM","POSTDOCS","VISITING_SCHOLARS","INTERNS","COLLABORATORS","GRANTS","GALLERY","POSTERS","ADVERTISEMENTS","SERVERS","DATABASES","FUN_ACTIVITIES","PUBLICATIONS","NEWS","CONTACT"].forEach(sheet);
+["ABOUT","RESEARCH","TEAM","POSTDOCS","VISITING_SCHOLARS","INTERNS","COLLABORATORS","GRANTS","GALLERY","POSTERS","ADVERTISEMENTS","SERVERS","DATABASES","FUN_ACTIVITIES","PUBLICATIONS","CONTACT"].forEach(sheet);
 async function render(name,id,msg,fn){
   const el=document.getElementById(id);if(!el)return;
   const d=await sheet(name);
@@ -469,7 +500,7 @@ function person(m,i,pre,defRole,noPhoto){
     image:img(im,300),imageBig:img(im,900),bio:g(m,"bio"),research:g(m,"research","project","focus","topic","collaboration"),
     hobbies:g(m,"hobbies"),interests:g(m,"interests"),linkedin:safe(g(m,"linkedin")),site:safe(g(m,"website","link","url")),email:g(m,"email")};
   P.noPhoto=!!noPhoto;PROFILES[id]=P;
-  return `<div class="col-lg-3 col-md-4 col-sm-6"><div class="card-x pad d-flex flex-column align-items-center text-center">
+  return `<div class="col-lg-3 col-md-4 col-sm-6" data-c="${esc(P.country)}"><div class="card-x pad d-flex flex-column align-items-center text-center">
   ${noPhoto?"":`<img src="${esc(P.image)}" class="team-img mb-3" alt="${esc(P.name)}" loading="lazy" decoding="async" onerror="${err}">`}
   <h5 class="mb-1">${esc(P.name)}</h5><p class="muted mb-1">${esc(P.role)}</p>
   ${P.org?`<p class="small mb-1" style="color:var(--acc)"><i class="fas fa-building-columns me-1"></i>${esc(P.org)}</p>`:""}
@@ -506,9 +537,20 @@ function openProfile(id){
 }
 
 /* Collaborators, Visiting Scholars, Interns (each is its own tab in the Google Sheet) */
+function chipsFor(el){
+  const cols=[...el.children].filter(c=>c.dataset.c!==undefined);
+  const cs=[...new Set(cols.map(c=>c.dataset.c).filter(Boolean))].sort();
+  if(cs.length<2)return;
+  const bar=document.createElement("div");bar.className="pub-chips mb-4";
+  bar.innerHTML=`<button class="on">All</button>`+cs.map(c=>`<button data-c="${esc(c)}">${esc(c)} <small>(${cols.filter(x=>x.dataset.c===c).length})</small></button>`).join("");
+  bar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+    bar.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+    const all=b===bar.firstChild;cols.forEach(c=>c.style.display=(all||c.dataset.c===b.dataset.c)?"":"none")});
+  el.parentNode.insertBefore(bar,el);
+}
 const people=(tab,id,pre,def,msg,noPhoto)=>(async()=>{
   const d=await sheet(tab),el=document.getElementById(id);if(!el)return;
-  el.innerHTML=d.length?d.map((m,i)=>person(m,i,pre,def,noPhoto)).join(""):empty(msg);
+  el.innerHTML=d.length?d.map((m,i)=>person(m,i,pre,def,noPhoto)).join(""):empty(msg);if(d.length)chipsFor(el);
 })();
 people("VISITING_SCHOLARS","visitors-container","v","Visiting Scholar","Visiting scholars coming soon...");
 people("INTERNS","interns-container","n","Intern","Interns coming soon...",true);
@@ -599,61 +641,83 @@ render("GRANTS","grants-container","Grant information coming soon...",a=>{
   ${d?`<p class="muted mt-2">${esc(d)}</p>`:""}
   ${l?`<a href="${esc(l)}" target="_blank" rel="noopener noreferrer" class="rlink">View Details <i class="fas fa-external-link-alt ms-1"></i></a>`:""}</div></div>`});
 
-/* Publications: newest first, year headings, search, year filter, citations, copy citation */
+/* Publications: sorted newest first + interactive stats, clickable year chart, keyword chips, search, citations */
 (async()=>{
   const d=await sheet("PUBLICATIONS"),el=document.getElementById("pub-container");
   if(!d.length){el.innerHTML=`<p class="text-center muted">Publications coming soon...</p>`;return}
   const yr=p=>{const m=String(g(p,"year")).match(/\d{4}/);return m?+m[0]:0};
   const L=[...d].sort((a,b)=>yr(b)-yr(a));
-  const years=[...new Set(L.map(yr))].filter(Boolean);
-  let q="",ys=0,all=false;
-  el.innerHTML=`<div class="pub-tools"><input id="pubQ" type="search" placeholder="Search title, author, journal..." aria-label="Search publications"><div class="pub-chips" id="pubChips"></div></div><div id="pubList"></div><div id="pubMore" class="text-center mt-4"></div>`;
-  const list=document.getElementById("pubList"),chips=document.getElementById("pubChips"),more=document.getElementById("pubMore");
   const doi=p=>g(p,"doi").replace(/^https?:\/\/(dx\.)?doi\.org\//i,"");
   const link=p=>safe(g(p,"link"))||(doi(p)?"https://doi.org/"+doi(p):"");
   const cache={};
+  const cites=k=>cache[k]||(cache[k]=fetch("https://api.openalex.org/works/doi:"+k).then(r=>r.ok?r.json():null).then(j=>j&&typeof j.cited_by_count==="number"?j.cited_by_count:null).catch(()=>null));
+  /* ---- stats ---- */
+  const counts={};L.forEach(p=>{const y=yr(p);if(y)counts[y]=(counts[y]||0)+1});
+  const ys0=Object.keys(counts).map(Number).sort((a,b)=>a-b);
+  const lo=ys0[0],hi=ys0[ys0.length-1],range=ys0.length?Array.from({length:hi-lo+1},(_,i)=>lo+i):[];
+  const mx=Math.max(1,...Object.values(counts));
+  const top=(arr)=>{const m={};arr.forEach(x=>{const k=x.toLowerCase();(m[k]=m[k]||{n:0,l:x}).n++});return Object.values(m).sort((a,b)=>b.n-a.n)[0]};
+  const tj=top(L.map(p=>g(p,"journal")).filter(Boolean));
+  const ta=top(L.flatMap(p=>g(p,"authors").split(/[,;]| and /).map(s=>s.replace(/[*†‡]/g,"").trim()).filter(s=>s.length>2)));
+  const STOP=new Set("with from that this these those using based study analysis their into through between against among towards toward novel role structure structural protein proteins review during after under over than have been were which also"
+.split(" "));
+  const kw={};L.forEach(p=>(g(p,"title").toLowerCase().match(/[a-z][a-z-]{3,}/g)||[]).forEach(w=>{if(!STOP.has(w))kw[w]=(kw[w]||0)+1}));
+  const kws=Object.entries(kw).filter(e=>e[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const dois=[...new Set(L.map(doi).filter(Boolean))].slice(0,60);
+  const tile=(v,l,q,id)=>`<${q?"button":"div"} class="ptile" ${q?`data-q="${esc(q)}" title="Click to filter"`:""}><b ${id?`id="${id}"`:""}>${esc(v)}</b><span>${esc(l)}</span></${q?"button":"div"}>`;
+  el.innerHTML=`<div class="pstats">${tile(L.length,"Papers")}${hi?tile(hi,"Latest year"):""}${range.length?tile((ys0.reduce((a,y)=>a+counts[y],0)/range.length).toFixed(1),"Papers / year"):""}${tj?tile(tj.l,"Top journal ("+tj.n+")",tj.l):""}${ta?tile(ta.l,"Top author ("+ta.n+")",ta.l):""}${dois.length?tile("…","Citations",null,"pCit")+tile("…","h-index",null,"pH"):""}</div>
+  ${range.length>1?`<div class="pnote">Papers per year · click a bar to filter</div><div class="pchart" id="pChart"></div>`:""}
+  ${kws.length?`<div class="pnote">Frequent topics · click to search</div><div class="pub-chips mb-3" id="pKw"></div>`:""}
+  <div class="pub-tools"><div class="d-flex flex-wrap gap-2 align-items-center"><input id="pubQ" type="search" placeholder="Search title, author, journal..." aria-label="Search publications"><button class="pcopy" id="pubClear" hidden>Clear filters</button></div><div class="muted small" id="pCount"></div></div><div id="pubList"></div><div id="pubMore" class="text-center mt-4"></div>`;
+  const $=s=>el.querySelector(s),list=$("#pubList"),more=$("#pubMore"),inp=$("#pubQ");
+  let q="",ys=0,all=false;
   const card=p=>{const j=g(p,"journal"),y=g(p,"year"),l=link(p),dd=doi(p);
     return `<div class="pub"><h6 class="fw-bold mb-2">${esc(g(p,"title")||"Untitled")}</h6><p class="muted mb-2">${esc(g(p,"authors"))}</p>
     <small class="muted">${esc(j)}${j&&y?", ":""}${esc(y)}</small>
     <div class="pub-act">${l?`<a href="${esc(l)}" target="_blank" rel="noopener noreferrer" class="rlink"><i class="fas fa-external-link-alt me-1"></i>View Paper</a>`:""}
     <button class="pcopy" data-i="${L.indexOf(p)}"><i class="far fa-copy me-1"></i>Copy citation</button>
     ${dd?`<span class="pcite" data-doi="${esc(dd)}" hidden></span>`:""}</div></div>`};
+  const drawChart=()=>{const c=$("#pChart");if(!c)return;
+    c.innerHTML=range.map(y=>{const n=counts[y]||0;return `<button class="bar${ys===y?" on":""}" data-y="${y}" title="${n} paper${n===1?"":"s"} in ${y}"><i style="height:${n?Math.max(8,Math.round(78*n/mx)):2}%"><em>${n}</em></i><span>${y}</span></button>`}).join("")};
+  const drawKw=()=>{const c=$("#pKw");if(!c)return;
+    c.innerHTML=kws.map(([w,n])=>`<button data-k="${esc(w)}" class="${q.toLowerCase()===w?"on":""}">${esc(w)} <small>(${n})</small></button>`).join("")};
   const draw=()=>{
     const ql=q.toLowerCase();
     const f=L.filter(p=>(!ys||yr(p)===ys)&&(!ql||[g(p,"title"),g(p,"authors"),g(p,"journal"),g(p,"year")].join(" ").toLowerCase().includes(ql)));
     const filt=!!(ys||ql),shown=(all||filt)?f:f.slice(0,8);
     let h="",last=null;
     shown.forEach(p=>{const y=yr(p)||"Other";if(y!==last){h+=`<h4 class="pub-year">${y}</h4>`;last=y}h+=card(p)});
-    list.innerHTML=h||`<p class="text-center muted">No publications match your search.</p>`;
+    list.innerHTML=h||`<p class="text-center muted">No publications match.</p>`;
+    $("#pCount").textContent=filt?`Showing ${f.length} of ${L.length} papers`:"";
+    $("#pubClear").hidden=!filt;
     more.innerHTML=(!filt&&f.length>8)?`<button class="pbtn" id="pubMoreBtn">${all?"Show fewer":"Show all "+f.length}</button>`:"";
-    const mb=document.getElementById("pubMoreBtn");if(mb)mb.onclick=()=>{all=!all;draw()};
-    list.querySelectorAll("[data-doi]").forEach(async s=>{
-      const k=s.dataset.doi;
-      if(!(k in cache))cache[k]=fetch("https://api.openalex.org/works/doi:"+k).then(r=>r.ok?r.json():null).then(j=>j&&typeof j.cited_by_count==="number"?j.cited_by_count:null).catch(()=>null);
-      const n=await cache[k];if(n!==null){s.textContent=n+" citation"+(n===1?"":"s");s.hidden=false}
-    });
+    const mb=$("#pubMoreBtn");if(mb)mb.onclick=()=>{all=!all;draw()};
+    drawChart();drawKw();
+    list.querySelectorAll("[data-doi]").forEach(async s=>{const n=await cites(s.dataset.doi);if(n!==null){s.textContent=n+" citation"+(n===1?"":"s");s.hidden=false}});
   };
-  const drawChips=()=>{chips.innerHTML=[0,...years].map(y=>`<button data-y="${y}" class="${ys===y?"on":""}">${y||"All"}</button>`).join("")};
-  chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ys=+b.dataset.y;drawChips();draw()});
-  document.getElementById("pubQ").addEventListener("input",e=>{q=e.target.value.trim();draw()});
-  list.addEventListener("click",e=>{
-    const b=e.target.closest(".pcopy");if(!b)return;
+  const setQ=v=>{q=v;inp.value=v;draw()};
+  window.pubSearch=v=>{ys=0;all=false;setQ(v)};
+  inp.addEventListener("input",e=>{q=e.target.value.trim();draw()});
+  $("#pubClear").onclick=()=>{ys=0;setQ("")};
+  el.addEventListener("click",e=>{
+    const bar=e.target.closest(".bar");if(bar){const y=+bar.dataset.y;ys=ys===y?0:y;draw();return}
+    const k=e.target.closest("#pKw button");if(k){setQ(q.toLowerCase()===k.dataset.k?"":k.dataset.k);return}
+    const t=e.target.closest(".ptile[data-q]");if(t){setQ(q===t.dataset.q?"":t.dataset.q);return}
+    const b=e.target.closest(".pcopy[data-i]");if(!b)return;
     const p=L[+b.dataset.i],y=g(p,"year"),j=g(p,"journal"),l=link(p);
-    const t=`${g(p,"authors")}. ${g(p,"title")}. ${j}${y?" ("+y+")":""}.${l?" "+l:""}`;
-    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Copied ✓"}).catch(()=>{b.textContent="Copy failed"});
+    const txt=`${g(p,"authors")}. ${g(p,"title")}. ${j}${y?" ("+y+")":""}.${l?" "+l:""}`;
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent="Copied ✓"}).catch(()=>{b.textContent="Copy failed"});
     setTimeout(()=>{b.innerHTML='<i class="far fa-copy me-1"></i>Copy citation'},1600);
   });
-  drawChips();draw();
+  draw();
+  if(dois.length)Promise.all(dois.map(cites)).then(a=>{
+    const v=a.filter(x=>x!==null);const c=$("#pCit"),h=$("#pH");
+    if(!v.length){c&&c.parentNode.remove();h&&h.parentNode.remove();return}
+    const s=[...v].sort((x,y)=>y-x);let hi2=0;s.forEach((n,i)=>{if(n>=i+1)hi2=i+1});
+    if(c)c.textContent=v.reduce((x,y)=>x+y,0).toLocaleString();if(h)h.textContent=hi2;
+  });
 })();
 
-/* News (optional NEWS tab: title, date, description, link, tag) */
-(async()=>{
-  const d=await sheet("NEWS"),el=document.getElementById("news-container");if(!el)return;
-  const ts=n=>{const t=Date.parse(g(n,"date"));return isNaN(t)?0:t};
-  const L=[...d].sort((a,b)=>ts(b)-ts(a)).slice(0,6);
-  el.innerHTML=L.length?L.map(n=>{const t=g(n,"title")||"Update",dt=g(n,"date"),de=g(n,"description"),l=safe(g(n,"link","url")),tg=g(n,"tag","type");
-    return `<div class="col-lg-4 col-md-6"><div class="card-x pad">${dt?`<div class="nd"><i class="far fa-calendar me-2"></i>${esc(dt)}</div>`:""}${tg?`<div class="tag">${esc(tg)}</div>`:""}<h5>${esc(t)}</h5>${de?`<p class="muted">${esc(de)}</p>`:""}${l?`<a href="${esc(l)}" target="_blank" rel="noopener noreferrer" class="rlink">Read more <i class="fas fa-external-link-alt ms-1"></i></a>`:""}</div></div>`}).join(""):empty("News and updates coming soon...");
-})();
 
 /* Contact */
 (async()=>{
@@ -1088,12 +1152,13 @@ render("GRANTS","grants-container","Grant information coming soon...",a=>{
 
   /* live stats from the sheet */
   (async()=>{
-    const [t,p,pb,po,ga,co]=await Promise.all(["TEAM","POSTDOCS","PUBLICATIONS","POSTERS","GALLERY","COLLABORATORS"].map(sheet));
+    const [t,p,pb,po,ga,co,vs]=await Promise.all(["TEAM","POSTDOCS","PUBLICATIONS","POSTERS","GALLERY","COLLABORATORS","VISITING_SCHOLARS"].map(sheet));
     const phd=t.filter(m=>!/principal|pi\b|investigator/i.test(g(m,"role"))).length;
-    const items=[[phd,"PhD Scholars"],[p.length,"Postdocs"],[pb.length,"Publications"],[po.length,"Posters"],[ga.length,"Events"],[co.length,"Collaborators"]].filter(i=>i[0]>0);
+    const cn=new Set([...co,...vs].map(m=>g(m,"country","location").toLowerCase()).filter(Boolean));
+    const items=[[phd,"PhD Scholars","#team"],[p.length,"Postdocs","#postdocs"],[pb.length,"Publications","#publications"],[po.length,"Posters","#posters"],[ga.length,"Events","#gallery"],[co.length,"Collaborators","#collaborators"],[cn.size,"Countries","#collaborators"]].filter(i=>i[0]>0);
     if(!items.length)return;
     const st=document.createElement("div");st.className="stats";
-    st.innerHTML=items.map(i=>`<div class="stat"><b data-n="${i[0]}">0</b><span>${i[1]}</span></div>`).join("");
+    st.innerHTML=items.map(i=>`<a class="stat" href="${i[2]}" title="Jump to ${i[1]}"><b data-n="${i[0]}">0</b><span>${i[1]}</span></a>`).join("");
     const after=$(".marq")||$(".hero");after.parentNode.insertBefore(st,after.nextSibling);
     const io=new IntersectionObserver(es=>es.forEach(e=>{
       if(!e.isIntersecting)return;io.disconnect();
@@ -1168,6 +1233,51 @@ render("GRANTS","grants-container","Grant information coming soon...",a=>{
     let r=0;addEventListener("mousemove",e=>{if(r)return;r=requestAnimationFrame(()=>{r=0;
       document.body.style.setProperty("--gx",e.clientX+"px");document.body.style.setProperty("--gy",e.clientY+"px")})},{passive:true});
   }
+})();
+/* Command palette: Ctrl/Cmd+K or "/" */
+(function(){
+  const ov=document.createElement("div");ov.id="pal";
+  ov.innerHTML='<div class="pal-box" role="dialog" aria-label="Search the site"><div class="pal-in"><i class="fas fa-magnifying-glass"></i><input id="palQ" placeholder="Search people, research, papers, sections..." autocomplete="off" aria-label="Search"><kbd>Esc</kbd></div><div id="palL" class="pal-list"></div><div class="pal-foot">↑ ↓ to move · Enter to open · Esc to close</div></div>';
+  document.body.appendChild(ov);
+  const btn=document.createElement("button");btn.id="kbtn";btn.setAttribute("aria-label","Search the site");
+  btn.innerHTML='<i class="fas fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl K</kbd>';document.body.appendChild(btn);
+  const q=ov.querySelector("#palQ"),box=ov.querySelector("#palL");
+  let all=[],cur=[],sel=0;
+  const go=id=>{const e=document.querySelector(id);if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-70,behavior:"instant"})};
+  async function build(){
+    const out=[];
+    document.querySelectorAll(".navbar .nav-link").forEach(l=>out.push({t:l.textContent.trim(),s:"Section",ic:"fas fa-hashtag",run:()=>go(l.getAttribute("href"))}));
+    Object.keys(PROFILES).forEach(id=>{const P=PROFILES[id];out.push({t:P.name,s:[P.role,P.org].filter(Boolean).join(" · ")||"Person",ic:"fas fa-user",run:()=>openProfile(id)})});
+    RES.forEach((R,i)=>out.push({t:R.t,s:"Research area",ic:"fas fa-flask",run:()=>openResearch(i)}));
+    (await sheet("PUBLICATIONS")).forEach(p=>{const t=g(p,"title");if(t)out.push({t,s:[g(p,"journal"),g(p,"year")].filter(Boolean).join(", ")||"Publication",ic:"fas fa-file-lines",run:()=>{go("#publications");window.pubSearch&&window.pubSearch(t)}})});
+    return out;
+  }
+  const score=(it,ws)=>{const h=(it.t+" "+it.s).toLowerCase();let sc=0;for(const w of ws){const i=h.indexOf(w);if(i<0)return -1;sc+=i===0?3:(h[i-1]===" "?2:1)}return sc+(it.s==="Section"?.5:0)};
+  function draw(){
+    box.innerHTML=cur.length?cur.map((it,i)=>`<div class="pal-it${i===sel?" on":""}" data-i="${i}"><i class="${it.ic}"></i><div><b>${esc(it.t)}</b><small>${esc(it.s)}</small></div></div>`).join(""):`<div class="pal-empty">No matches</div>`;
+    const a=box.querySelector(".on");if(a)a.scrollIntoView({block:"nearest"});
+  }
+  function filter(){
+    const ws=q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    cur=(ws.length?all.map(it=>[score(it,ws),it]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]):all.filter(i=>i.s==="Section")).slice(0,9);
+    sel=0;draw();
+  }
+  async function open(){ov.classList.add("open");q.value="";all=await build();filter();q.focus()}
+  const close=()=>ov.classList.remove("open");
+  const run=i=>{const it=cur[i];if(!it)return;close();setTimeout(it.run,30)};
+  btn.onclick=open;
+  q.addEventListener("input",filter);
+  box.addEventListener("click",e=>{const r=e.target.closest(".pal-it");if(r)run(+r.dataset.i)});
+  ov.addEventListener("mousedown",e=>{if(e.target===ov)close()});
+  addEventListener("keydown",e=>{
+    const isOpen=ov.classList.contains("open");
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();isOpen?close():open();return}
+    if(!isOpen){if(e.key==="/"&&!/input|textarea|select/i.test((e.target.tagName||""))){e.preventDefault();open()}return}
+    if(e.key==="Escape")close();
+    else if(e.key==="ArrowDown"){e.preventDefault();sel=Math.min(cur.length-1,sel+1);draw()}
+    else if(e.key==="ArrowUp"){e.preventDefault();sel=Math.max(0,sel-1);draw()}
+    else if(e.key==="Enter"){e.preventDefault();run(sel)}
+  });
 })();
 </script>
 </body>
