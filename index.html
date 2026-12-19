@@ -1892,6 +1892,11 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[da
 .pw ol{font-size:.8rem;color:var(--muted);line-height:1.7}
 .pw ol b{color:var(--ink)}
 .pw .pstats{margin:0 0 1.2rem}
+.pw .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;width:100%}
+.pw .sc{padding:1rem 1.1rem;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:6px}
+.pw .sc b{font:700 1rem 'Space Grotesk',sans-serif;color:#fff}
+.pw .sc p{font-size:.8rem;color:var(--muted);margin:0 0 .4rem;flex:1}
+.pw label.small{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
 </style>
 <script>
 (function(){
@@ -1904,6 +1909,35 @@ const GR=[["AVLIMC","Hydrophobic",0],["FWY","Aromatic",2],["KRH","Basic (positiv
 const AAN={A:["Ala","Alanine"],C:["Cys","Cysteine"],D:["Asp","Aspartic acid"],E:["Glu","Glutamic acid"],F:["Phe","Phenylalanine"],G:["Gly","Glycine"],H:["His","Histidine"],I:["Ile","Isoleucine"],K:["Lys","Lysine"],L:["Leu","Leucine"],M:["Met","Methionine"],N:["Asn","Asparagine"],P:["Pro","Proline"],Q:["Gln","Glutamine"],R:["Arg","Arginine"],S:["Ser","Serine"],T:["Thr","Threonine"],V:["Val","Valine"],W:["Trp","Tryptophan"],Y:["Tyr","Tyrosine"]};
 const compTable=P=>`<div class="pnote">Composition by amino acid</div><table><tr><th>Amino acid</th><th>Code</th><th>Class</th><th>Count</th><th>%</th></tr>${AA.split("").sort((a,b)=>AAN[a][1].localeCompare(AAN[b][1])).map(a=>`<tr><td><span style="color:${CL[a]}">&#9679;</span> ${AAN[a][1]}</td><td>${AAN[a][0]} · ${a}</td><td>${GN[a]}</td><td>${P.c[a]}</td><td>${(P.c[a]/P.n*100).toFixed(1)}</td></tr>`).join("")}</table>`;
 function snap(){V.setBackgroundColor("white");V.render();const u=V.pngURI();V.setBackgroundColor("0x070914");V.render();return u}
+const T3={ALA:"A",ARG:"R",ASN:"N",ASP:"D",CYS:"C",GLN:"Q",GLU:"E",GLY:"G",HIS:"H",ILE:"I",LEU:"L",LYS:"K",MET:"M",PHE:"F",PRO:"P",SER:"S",THR:"T",TRP:"W",TYR:"Y",VAL:"V",SEC:"U",PYL:"O",MSE:"M"};
+let chSel=0,noTag=false,UP=null;
+const TAGS=[["His-tag",/H{6,12}/g],["Strep-tag II",/WSHPQFEK/g],["FLAG tag",/DYKDDDDK/g],["HA tag",/YPYDVPDYA/g],["c-Myc tag",/EQKLISEEDL/g],["V5 tag",/GKPIPNPLLGLDST/g],["T7 tag",/MASMTGGQQMG/g],["Avi-tag",/GLNDIFEAQKIEWHE/g],["S-tag",/KETAAAKFERQHMDS/g],["TEV site",/ENLYF[QL][GSA]/g],["PreScission site",/LEVLFQGP/g],["Thrombin site",/LVPR[GA]S/g],["Factor Xa site",/IEGR/g],["Enterokinase site",/DDDDK/g]];
+function findTags(s){const o=[],L=s.length;for(const[n,re]of TAGS){re.lastIndex=0;let m;while((m=re.exec(s)))o.push({n,s:m.index,e:m.index+m[0].length,q:m[0]})}
+ const k=o.filter((a,i)=>!o.some((b,j)=>j!==i&&b.s<=a.s&&b.e>=a.e&&(b.e-b.s>a.e-a.s||(b.e-b.s===a.e-a.s&&j<i))));
+ k.sort((a,b)=>a.s-b.s);k.forEach(t=>t.loc=t.s<40?"N-terminal":t.e>L-40?"C-terminal":"internal");return k}
+function parseFa(t){const o=[];let c=null;for(const l of String(t).split(/\r?\n/)){if(l[0]===">"){c={id:l.slice(1).trim().split(/\s+/)[0]||"seq"+(o.length+1),seqres:"",atomseq:""};o.push(c)}else{if(!c){c={id:"query",seqres:"",atomseq:""};o.push(c)}c.seqres+=l.toUpperCase().replace(/[^A-Z]/g,"")}}return o.filter(r=>r.seqres)}
+function kind(r){const t=r.trim();if(/^[0-9][A-Za-z0-9]{3}$/.test(t))return"pdbid";if(ACC.test(t))return"uniprot";if(t[0]===">")return"seq";const b=t.replace(/[\s\d*-]/g,"");if(b.length>=10&&/^[A-Z]+$/.test(b))return"seq";if(b.length>=30&&!/\s/.test(t)&&/^[A-Za-z]+$/.test(b))return"seq";return"text"}
+function pdbChains(t){
+ const sr={},ord=[],mod={},at={};
+ for(const l of t.split("\n")){const r=l.slice(0,6);if(r==="ENDMDL")break;
+  if(r==="SEQRES"){const c=l[11];if(!sr[c]){sr[c]=[];ord.push(c)}sr[c].push(...l.slice(19,70).trim().split(/\s+/))}
+  else if(r==="MODRES")mod[l.slice(12,15).trim()]=l.slice(24,27).trim();
+  else if((r==="ATOM  "||r==="HETATM")&&l.slice(12,16).trim()==="CA"&&(l[16]===" "||l[16]==="A")){const n=l.slice(17,20).trim();if(r==="ATOM  "||T3[n]||mod[n]){const c=l[21];if(!at[c])at[c]=[];at[c].push(n)}}}
+ const one=n=>T3[n]||T3[mod[n]]||"X",ids=[...new Set([...ord,...Object.keys(at)])];
+ return ids.map(id=>({id:id.trim()||"A",seqres:(sr[id]||[]).map(one).join(""),atomseq:(at[id]||[]).map(one).join("")})).filter(c=>c.atomseq.length>0||(c.seqres.length&&c.seqres.replace(/X/g,"").length>c.seqres.length*.5));
+}
+async function search(q){status("Searching RCSB PDB…");
+ const r=await fetch("https://search.rcsb.org/rcsbsearch/v2/query?json="+encodeURIComponent(JSON.stringify({query:{type:"terminal",service:"full_text",parameters:{value:q}},return_type:"entry",request_options:{paginate:{start:0,rows:8}}})));
+ if(r.status===204){$("#pwPick").innerHTML='<span class="muted small">No PDB entries match. Check the spelling or use a UniProt ID.</span>';status("");return}
+ if(!r.ok)throw new Error("RCSB search returned "+r.status);const ids=((await r.json()).result_set||[]).map(x=>x.identifier);
+ const ti=await Promise.all(ids.map(i=>fetch("https://data.rcsb.org/rest/v1/core/entry/"+i).then(r=>r.json()).then(j=>(j.struct||{}).title||"").catch(()=>"")));
+ $("#pwPick").innerHTML=ids.map((i,k)=>`<button class="b o" data-load="${i}" title="${esc(ti[k])}">${i} · ${esc(ti[k].slice(0,48))}</button>`).join("");status("Pick an entry to load it.")}
+async function afModel(acc){
+ try{const r=await fetch("https://alphafold.ebi.ac.uk/api/prediction/"+acc);if(!r.ok)throw 0;const j=(await r.json())[0];return{pdb:await(await fetch(j.pdbUrl)).text(),af:j}}
+ catch(e){const r=await fetch("https://storage.googleapis.com/public-datasets-deepmind-alphafold-v4/AF-"+acc+"-F1-model_v4.pdb");if(!r.ok)throw new Error("not available from the EBI server or the Google Cloud mirror");return{pdb:await r.text(),af:{entryId:"AF-"+acc+"-F1",latestVersion:4,mirror:"Google Cloud public dataset"}}}}
+async function esmRun(){const o=$("#pwStr");o.insertAdjacentHTML("beforeend",'<p class="muted" id="pwEs">Predicting with ESMFold (Meta ESM Atlas)… this can take up to a minute.</p>');
+ try{const r=await fetch("https://api.esmatlas.com/foldSequence/v1/pdb/",{method:"POST",headers:{"Content-Type":"text/plain"},body:S.seq});if(!r.ok)throw new Error("ESM Atlas returned "+r.status);const t=await r.text();if(!/^ATOM/m.test(t))throw new Error("no structure returned");S.esm=true;await model(t);buildDl();status("ESMFold model ready (a prediction, not an AlphaFold model).")}
+ catch(e){$("#pwEs").textContent=e.message==="Failed to fetch"?"ESM Atlas could not be reached from the browser.":e.message}}
 const ACC=/^(?:[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})$/i;
 const cleanSeq=t=>String(t||"").replace(/^>.*$/gm,"").toUpperCase().replace(/[^ACDEFGHIKLMNPQRSTVWY]/g,"");
 const LIB3D="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.0.4/3Dmol-min.js",LIBPDF="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
@@ -1914,6 +1948,9 @@ const REFS=[
 ["AlphaFold (structure models, pLDDT)","Jumper, J. et al. Highly accurate protein structure prediction with AlphaFold. Nature 596, 583-589 (2021). Varadi, M. et al. AlphaFold Protein Structure Database in 2024. Nucleic Acids Res. 52, D368-D375 (2024)."],
 ["Physicochemical parameters (ExPASy ProtParam methods)","Gasteiger, E. et al. Protein identification and analysis tools on the ExPASy server. In The Proteomics Protocols Handbook, 571-607 (Humana Press, 2005). Kyte, J. & Doolittle, R.F. J. Mol. Biol. 157, 105-132 (1982). Ikai, A. J. Biochem. 88, 1895-1898 (1980). Gill, S.C. & von Hippel, P.H. Anal. Biochem. 182, 319-326 (1989)."],
 ["Cavity analysis (in-browser grid method)","Buriedness-based grid pocket detection after the LIGSITE concept: Hendlich, M., Rippmann, F. & Barnickel, G. J. Mol. Graph. Model. 15, 359-363 (1997). Values are approximate; validate with CASTp: Tian, W. et al. Nucleic Acids Res. 46, W363-W367 (2018)."],
+["PDB / RCSB (experimental structures, entry search)","Berman, H.M. et al. The Protein Data Bank. Nucleic Acids Res. 28, 235-242 (2000). Data retrieved through the RCSB PDB web services."],
+["ESMFold (optional sequence-only prediction)","Lin, Z. et al. Evolutionary-scale prediction of atomic-level protein structure with a language model. Science 379, 1123-1130 (2023). Run via the Meta ESM Atlas service; clearly labelled as a prediction."],
+["CB-Dock2 (external, for docking)","Liu, Y. et al. CB-Dock2: improved protein-ligand blind docking by integrating cavity detection, docking and homologous template fitting. Nucleic Acids Res. 50, W159-W164 (2022)."],
 ["BLAST (sequence similarity search)","Altschul, S.F. et al. Basic local alignment search tool. J. Mol. Biol. 215, 403-410 (1990). Run at NCBI."],
 ["Clustal Omega (multiple sequence alignment)","Sievers, F. et al. Mol. Syst. Biol. 7, 539 (2011). Run via the EMBL-EBI Job Dispatcher: Madeira, F. et al. Nucleic Acids Res. 52, W521-W525 (2024)."],
 ["Foldseek (structural search, external)","van Kempen, M. et al. Nat. Biotechnol. 42, 243-246 (2024)."],
@@ -1949,7 +1986,7 @@ function plot(o){
 function fig(el,cv,name){cv.className="f";el.appendChild(cv);const r=document.createElement("div");r.className="r";r.innerHTML=`<button class="b o">Download PNG</button>`;r.firstChild.onclick=()=>dl(S.id+"_"+name+".png",cv.toDataURL("image/png"));el.appendChild(r)}
 /* ---------- PDB parsing, secondary structure, cavities ---------- */
 function parse(t){
- const A=[],ca=[];for(const l of t.split("\n")){if(!l.startsWith("ATOM"))continue;
+ const A=[],ca=[];for(const l of t.split("\n")){if(l.startsWith("ENDMDL"))break;if(!l.startsWith("ATOM")||(l[16]!==" "&&l[16]!=="A"))continue;
   const a={x:+l.slice(30,38),y:+l.slice(38,46),z:+l.slice(46,54),n:l.slice(12,16).trim(),rn:l.slice(17,20),ch:l[21],rs:+l.slice(22,26),b:+l.slice(60,66)};
   if(isNaN(a.x))continue;A.push(a);if(a.n==="CA")ca.push(a)}
  const d=(i,j)=>Math.hypot(ca[i].x-ca[j].x,ca[i].y-ca[j].y,ca[i].z-ca[j].z),n=ca.length,s=new Array(n).fill("c");
@@ -1985,21 +2022,37 @@ function pockets(A,ca){
 }
 /* ---------- run everything from one input ---------- */
 const status=(t,bad)=>{const e=$("#pwSt");e.textContent=t;e.style.color=bad?"#ff8a8a":""};
-async function run(file){
- const raw=$("#pwIn").value.trim();S={};["#pwSum","#pwPhys","#pwStr","#pwPk","#pwLinks"].forEach(s=>$(s).innerHTML="");$("#pwRes").hidden=true;
+async function run(file,fname,again){
+ let raw=$("#pwIn").value.trim();if(!file&&!raw&&UP){file=UP.text;fname=UP.name}if(raw)UP=null;if(!again){chSel=0;noTag=false}
+ S={};["#pwSum","#pwPhys","#pwStr","#pwPk","#pwLinks"].forEach(s=>$(s).innerHTML="");$("#pwRes").hidden=true;
  try{
-  let seq,pdb=file;
-  if(!raw&&!file)throw new Error("Enter a UniProt ID or paste a sequence.");
-  if(ACC.test(raw)){S.acc=raw.toUpperCase();S.id=S.acc;status("Fetching UniProt "+S.acc+"…");
+  let pdb=file;
+  if(!raw&&!file)throw new Error("Enter a UniProt ID, PDB ID, protein name or sequence.");
+  const kd=file?"file":kind(raw);
+  if(kd==="text"){await search(raw);return}
+  if(!again)$("#pwPick").innerHTML="";
+  S.id=(fname||"query").replace(/[^\w.-]/g,"").slice(0,24)||"query";
+  if(kd==="uniprot"){S.acc=S.id=raw.toUpperCase();status("Fetching UniProt "+S.acc+"…");
    const r=await fetch("https://rest.uniprot.org/uniprotkb/"+S.acc+".json");if(!r.ok)throw new Error("UniProt entry "+S.acc+" not found.");
-   const j=await r.json(),pd=j.proteinDescription||{};seq=j.sequence.value;
+   const j=await r.json(),pd=j.proteinDescription||{};S.chs=[{id:S.acc,seqres:j.sequence.value,atomseq:""}];
    S.name=((pd.recommendedName||(pd.submissionNames||[])[0]||{}).fullName||{}).value||"";S.org=(j.organism||{}).scientificName||"";S.gene=((j.genes||[])[0]||{}).geneName?.value||""}
-  else{seq=cleanSeq(raw);S.id="query";if(!file&&seq.length<10)throw new Error("Not a valid UniProt ID or protein sequence (min. 10 residues).")}
-  if(!seq&&file){const P=parse(file);seq=P.ca.map(r=>({ALA:"A",ARG:"R",ASN:"N",ASP:"D",CYS:"C",GLN:"Q",GLU:"E",GLY:"G",HIS:"H",ILE:"I",LEU:"L",LYS:"K",MET:"M",PHE:"F",PRO:"P",SER:"S",THR:"T",TRP:"W",TYR:"Y",VAL:"V"})[r.rn]||"").join("");S.id="uploaded_model"}
+  else if(kd==="pdbid"){S.pdbid=S.id=raw.toUpperCase();status("Fetching PDB "+S.id+" from RCSB…");
+   const r=await fetch("https://files.rcsb.org/view/"+S.id+".pdb");if(!r.ok)throw new Error(r.status===404?"No PDB-format file for "+S.id+" (very large entries are mmCIF only). Download a .pdb file and use Upload.":"RCSB returned "+r.status);pdb=await r.text();
+   try{const j=await(await fetch("https://data.rcsb.org/rest/v1/core/entry/"+S.id)).json(),ri=(j.rcsb_entry_info||{}).resolution_combined;S.name=(j.struct||{}).title||"";S.method=((j.exptl||[])[0]||{}).method||"";S.res=ri&&ri[0]}catch(e){}}
+  else if(kd==="seq"){S.chs=parseFa(raw);if(!S.chs.length)throw new Error("No sequence found.")}
+  if(pdb){S.chs=pdbChains(pdb);if(!S.chs.length)throw new Error("No protein chains found (PDB format needed; mmCIF is not supported).")}
+  chSel=Math.min(chSel,S.chs.length-1);const C=S.chs[chSel];if(pdb)S.ch=C.id;else if(kd==="seq")S.id=C.id.replace(/[^\w.-]/g,"").slice(0,24)||"query";
+  const full=C.seqres||C.atomseq,tg=findTags(full);S.full=full;S.tags=tg;S.res_n=pdb?C.atomseq.length:undefined;
+  let as=full;S.cut=0;
+  if(noTag&&tg.length){const ne=Math.max(0,...tg.filter(t=>t.loc==="N-terminal").map(t=>t.e)),cs=Math.min(full.length,...tg.filter(t=>t.loc==="C-terminal").map(t=>t.s));as=full.slice(ne,cs);S.cut=full.length-as.length}
+  const seq=as.replace(/[^ACDEFGHIKLMNPQRSTVWY]/g,"");S.nx=as.length-seq.length;
+  if(seq.length<10)throw new Error("Fewer than 10 standard amino acids found.");
+  $("#pwPick").innerHTML=(S.chs.length>1?`<select id="pwCh" aria-label="Chain or sequence">${S.chs.map((c,i)=>`<option value="${i}"${i===chSel?" selected":""}>${pdb?"Chain ":""}${esc(c.id)} · ${(c.seqres||c.atomseq).length} aa</option>`).join("")}</select>`:"")+(tg.length?`<label class="small muted"><input type="checkbox" id="pwNt"${noTag?" checked":""}> Analyse without detected tags / leader</label>`:"");
   S.seq=seq;const P=S.P=props(seq);$("#pwRes").hidden=false;
-  const MS=$("#pwMsa");if(!MS.value.trim())MS.value=">"+S.id+"\n"+seq.replace(/(.{60})/g,"$1\n").trim()+"\n";
+  const MS=$("#pwMsa");if(!MS.value.trim()||MS.dataset.auto){MS.dataset.auto=1;MS.value=">"+S.id+"\n"+seq.replace(/(.{60})/g,"$1\n").trim()+"\n"}
   /* summary + physicochemical */
-  $("#pwSum").innerHTML=`<table><tr><th style="width:30%">Input</th><td>${esc(S.acc||S.id)}</td></tr>${S.name?`<tr><th>Protein</th><td>${esc(S.name)}${S.gene?" ("+esc(S.gene)+")":""}</td></tr>`:""}${S.org?`<tr><th>Organism</th><td><i>${esc(S.org)}</i></td></tr>`:""}<tr><th>Length</th><td>${P.n} aa</td></tr></table>`;
+  $("#pwSum").innerHTML=(()=>{const R=[["Input",S.acc||S.pdbid||S.id],S.name&&["Protein / entry",S.name+(S.gene?" ("+S.gene+")":"")],S.org&&["Organism",S.org],S.method&&["Method",S.method+(S.res?" · "+S.res+" Å":"")],S.ch&&["Chain",S.ch],["Construct length",S.full.length+" aa"+(S.res_n!=null?" · "+S.res_n+" resolved in the model · "+Math.max(0,S.full.length-S.res_n)+" not modelled (disordered regions, tags, linkers)":"")],S.nx&&["Non-standard / unknown residues (X)",S.nx+" (excluded from calculations)"],S.cut&&["Analysis","Detected tags and leader removed ("+S.cut+" aa excluded)"]].filter(Boolean);
+   return `<table>${R.map(r=>`<tr><th style="width:30%">${r[0]}</th><td>${esc(r[1])}</td></tr>`).join("")}</table>`+(S.tags.length?`<div class="pnote">Recombinant construct features detected</div><table><tr><th>Feature</th><th>Position</th><th>Sequence</th><th>Location</th></tr>${S.tags.map(t=>`<tr><td>${t.n}</td><td>${t.s+1}–${t.e}</td><td style="font-family:'JetBrains Mono',monospace;font-size:.78rem">${t.q}</td><td>${t.loc}</td></tr>`).join("")}</table>`:`<div class="small muted mt-2">No common expression tags or protease sites detected.</div>`)})();
   const rows=S.rows=[["Number of amino acids",P.n],["Molecular weight (Da)",P.mw.toFixed(2)],["Theoretical pI",P.pI.toFixed(2)],["Net charge at pH 7.4",P.z74.toFixed(2)],["Negatively charged residues (Asp+Glu)",P.c.D+P.c.E],["Positively charged residues (Arg+Lys)",P.c.R+P.c.K],["Cysteine residues",P.c.C],["Extinction coefficient at 280 nm, Cys as cystine (M-1 cm-1)",P.eo],["Extinction coefficient at 280 nm, Cys reduced (M-1 cm-1)",P.e],["Absorbance 0.1% (1 g/l)",P.abs.toFixed(3)],["Aliphatic index",P.ali.toFixed(2)],["GRAVY (Kyte-Doolittle)",P.gravy.toFixed(3)]];
   $("#pwPhys").innerHTML=`<div class="pstats">${[[P.n,"Residues"],[(P.mw/1000).toFixed(2)+" kDa","Molecular weight"],[P.pI.toFixed(2),"Isoelectric point"],[P.z74.toFixed(1),"Net charge, pH 7.4"],[P.gravy.toFixed(2),"GRAVY"]].map(t=>`<div class="ptile"><b>${esc(t[0])}</b><span>${t[1]}</span></div>`).join("")}</div><table>${rows.map(r=>`<tr><th style="width:62%">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("")}</table><div class="small muted mt-2">Computed with ExPASy ProtParam-style methods. The instability index and N-terminal half-life are not computed here; use <a href="https://web.expasy.org/protparam/" target="_blank" rel="noopener">ExPASy ProtParam</a> for those.</div><div id="pwF"></div>`;
   const F=$("#pwF"),mx=Math.max(...AA.split("").map(a=>P.c[a])),y1=Math.max(4,Math.ceil(mx*1.15));
@@ -2009,15 +2062,27 @@ async function run(file){
    S.figs.hyd=plot({title:"Kyte-Doolittle hydropathy (window = 9)",xl:"Residue position",yl:"Hydropathy score",x0:5,x1:Math.max(6,P.n-4),y0:-4.5,y1:4.5,yt:[-4,-2,0,2,4],xt:[0,1,2,3,4].map(i=>Math.round(5+(P.n-9)*i/4)),ys,fill:1});fig(F,S.figs.hyd,"hydropathy")}
   const cy=[];for(let p=0;p<=14;p+=.25)cy.push(P.charge(p));const lo=Math.floor(Math.min(...cy)),hi=Math.ceil(Math.max(...cy));
   S.figs.chg=plot({title:"Net charge vs pH",xl:"pH",yl:"Net charge",x0:0,x1:14,y0:lo,y1:hi,yt:[lo,Math.round(lo/2),0,Math.round(hi/2),hi],xt:[0,2,4,6,8,10,12,14],ys:cy,marks:[{x:P.pI,t:"pI "+P.pI.toFixed(2)}]});fig(F,S.figs.chg,"charge_vs_pH");F.insertAdjacentHTML("beforeend",compTable(P));
-  /* links to external servers */
-  const q=encodeURIComponent(seq),lk=[["NCBI BLAST (blastp)","https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE=Proteins&PROGRAM=blastp&LINK_LOC=blasthome&QUERY="+q],["ExPASy ProtParam","https://web.expasy.org/protparam/"],["Foldseek server","https://search.foldseek.com/search"],["RCSB structure alignment / superposition","https://www.rcsb.org/alignment"],["CASTp (validate cavities)","https://sts.bioe.uic.edu/castp/index.html"],["AlphaFold Server (novel sequences)","https://alphafoldserver.com"]];
-  if(S.acc)lk.unshift(["UniProt entry","https://www.uniprot.org/uniprotkb/"+S.acc],["AlphaFold DB entry","https://alphafold.ebi.ac.uk/entry/"+S.acc]);
-  $("#pwLinks").innerHTML=lk.map(l=>`<a class="b o" href="${l[1]}" target="_blank" rel="noopener noreferrer">${l[0]}</a>`).join("");
-  /* structure: AlphaFold DB only (or uploaded file) */
+  const q=encodeURIComponent(seq),sv=[
+ ["CB-Dock2","https://cadd.labshare.cn/cb-dock2/php/index.php","Cavity-guided blind docking (CurPocket + AutoDock Vina): dock a ligand into your protein. Download the PDB below and upload it there. It has no public API, so it cannot run inside this page."],
+ ["NCBI BLAST","https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE=Proteins&PROGRAM=blastp&LINK_LOC=blasthome&QUERY="+q,"Find homologues and orthologues to feed the alignment above. Your sequence is pre-filled."],
+ ["CASTp","https://sts.bioe.uic.edu/castp/index.html","Pocket volumes and areas from alpha-shape geometry. The standard source to cite for cavity metrics."],
+ ["DoGSiteScorer (ProteinsPlus)","https://proteins.plus/","Pocket detection with druggability scores, to complement the cavity table."],
+ ["PrankWeb (P2Rank)","https://prankweb.cz/","Machine-learning prediction of ligand-binding sites, with conservation."],
+ ["Foldseek","https://search.foldseek.com/search","Find structurally similar proteins, including remote homologues, from your PDB file."],
+ ["RCSB structure alignment","https://www.rcsb.org/alignment","Pairwise superposition (RMSD, TM-score) of two PDB entries or uploads."],
+ ["MolProbity","https://molprobity.biochem.duke.edu/","Validate geometry (Ramachandran, clashes) before reporting a model."],
+ ["InterPro","https://www.ebi.ac.uk/interpro/search/sequence/","Domain and family annotation for your sequence."],
+ ["ExPASy ProtParam","https://web.expasy.org/protparam/","Instability index and half-life, which are not computed here."],
+ ["AlphaFold Server","https://alphafoldserver.com","Model novel sequences, complexes and ligands that are not in the AlphaFold DB."]];
+  if(S.acc)sv.unshift(["UniProt entry","https://www.uniprot.org/uniprotkb/"+S.acc,"Annotation, domains, variants and literature."],["AlphaFold DB entry","https://alphafold.ebi.ac.uk/entry/"+S.acc,"Official model page with the PAE plot and downloads."]);
+  if(S.pdbid)sv.unshift(["RCSB entry","https://www.rcsb.org/structure/"+S.pdbid,"Experimental details, validation report and ligands."]);
+  $("#pwLinks").innerHTML=`<div class="sg">${sv.map(l=>`<div class="sc"><b>${l[0]}</b><p>${l[2]}</p><a class="b o" href="${l[1]}" target="_blank" rel="noopener noreferrer">Open</a></div>`).join("")}</div>`;
+  /* structure: PDB entry / uploaded file, AlphaFold DB (two mirrors), optional ESMFold */
+  const esmb=S.seq.length<=400?`<button class="b o" data-esm>Predict with ESMFold (labelled as a prediction)</button>`:"";
   if(!pdb&&S.acc){status("Fetching AlphaFold model…");
-   try{const r=await fetch("https://alphafold.ebi.ac.uk/api/prediction/"+S.acc);if(!r.ok)throw new Error("none");const j=(await r.json())[0];S.af=j;pdb=await(await fetch(j.pdbUrl)).text()}
-   catch(e){$("#pwStr").innerHTML=`<p class="muted">No AlphaFold DB model could be retrieved for ${esc(S.acc)}. You can upload a model/PDB file below.</p>`}}
-  else if(!pdb)$("#pwStr").innerHTML=`<p class="muted">Sequence-only input: the AlphaFold DB is indexed by UniProt ID. Enter the UniProt ID of your protein (BLAST the sequence above to find it), generate a new model on AlphaFold Server, or upload the resulting PDB file below.</p>`;
+   try{const m=await afModel(S.acc);pdb=m.pdb;S.af=m.af}
+   catch(e){$("#pwStr").innerHTML=`<p class="muted">AlphaFold DB could not be reached (${esc(e.message)}). An "Access Denied" page means the EMBL-EBI firewall is blocking your network (VPN, proxy or ISP): try another network, or email alphafolddb@ebi.ac.uk. You can also upload a model PDB, or load an experimental structure by PDB ID.</p>${esmb}`}}
+  else if(!pdb)$("#pwStr").innerHTML=`<p class="muted">Sequence-only input has no stored model. Enter its UniProt ID or a PDB ID, upload a PDB file, or predict one from your sequence.</p>${esmb}`;
   if(pdb)await model(pdb);
   status("Analysis complete.");buildDl();
  }catch(e){status(e.message==="Failed to fetch"?"Network error: a remote server could not be reached.":e.message,true)}
@@ -2025,9 +2090,10 @@ async function run(file){
 async function model(pdb){
  status("Rendering structure and detecting cavities…");S.pdb=pdb;const M=parse(pdb);if(!M.ca.length)throw new Error("No protein atoms found in the model.");S.M=M;
  await loadJS(LIB3D);const el=$("#pwStr");
- const mp=S.af?(S.af.globalMetricValue?`Mean pLDDT ${(+S.af.globalMetricValue).toFixed(1)} · `:"")+"AlphaFold DB "+esc(S.af.entryId)+" (model v"+(S.af.latestVersion||"")+")":"Uploaded model";
- el.innerHTML=`<div class="small muted mb-2">${mp}</div><div id="pwV" style="width:100%;height:480px;position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden"></div>
- <div class="r" id="pwCtl"><button class="b o" data-c="ss">Secondary structure</button><button class="b o" data-c="pl">pLDDT</button><button class="b o" data-c="rb">N→C rainbow</button><button class="b o" data-x="surf">Surface</button><button class="b o" data-x="pk">Cavities</button><button class="b o" data-x="spin">Spin</button></div>
+ const mb0=M.ca.reduce((s,r)=>s+r.b,0)/M.ca.length;S.bs=(S.esm&&mb0<=1)?100:1;M.ca.forEach(r=>r.b*=S.bs);const mbv=mb0*S.bs,sb=M.ca.map(r=>r.b).sort((a,b)=>a-b);S.bq=[.25,.5,.75].map(q=>sb[Math.floor(q*(sb.length-1))]);
+ const mp=S.af?"AlphaFold DB "+esc(S.af.entryId)+" · mean pLDDT "+((+S.af.globalMetricValue)||mbv).toFixed(1)+(S.af.mirror?" · via "+S.af.mirror:"")+" · AlphaFold prediction":S.esm?"ESMFold prediction · mean pLDDT "+mbv.toFixed(1):S.pdbid?"Experimental structure · PDB "+S.pdbid+(S.method?" · "+esc(S.method):"")+(S.res?" · "+S.res+" Å":""):"Uploaded model";
+ el.innerHTML=`<div class="small muted mb-2" id="pwSrc">${mp}</div><div id="pwV" style="width:100%;height:480px;position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden"></div>
+ <div class="r" id="pwCtl"><button class="b o" data-c="ss">Secondary structure</button><button class="b o" data-c="pl">${S.af||S.esm?"pLDDT":"B-factor"}</button><button class="b o" data-c="rb">N→C rainbow</button><button class="b o" data-x="surf">Surface</button><button class="b o" data-x="pk">Cavities</button><button class="b o" data-x="spin">Spin</button></div>
  <div class="leg" id="pwLg"></div>${S.af&&S.af.paeImageUrl?`<div class="mt-3"><div class="small muted">Predicted aligned error (AlphaFold DB)</div><img src="${esc(S.af.paeImageUrl)}" alt="PAE" style="max-width:340px;border:1px solid #dde3ea"></div>`:""}`;
  V=$3Dmol.createViewer($("#pwV"),{backgroundColor:"0x070914",antialias:true});const m=V.addModel(pdb,"pdb"),mpx={};
  M.ca.forEach((r,i)=>mpx[r.ch+r.rs]={s:M.ss[i],b:M.ss[i-1]!==M.ss[i],e:M.ss[i+1]!==M.ss[i]});
@@ -2042,9 +2108,9 @@ async function model(pdb){
  $("#pwPk").innerHTML=S.pk.length?`<table><tr><th>#</th><th>Volume (Å³)</th><th>Lining residues</th><th>Hydrophobic (%)</th><th>Mean pLDDT/B</th><th>Residues</th></tr>${S.pk.map(p=>`<tr><td><span style="color:${OI[(p.id-1)%OI.length]}">&#9679;</span> ${p.id}</td><td>${p.vol.toFixed(0)}</td><td>${p.n}</td><td>${p.hyd.toFixed(0)}</td><td>${p.pl.toFixed(1)}</td><td style="font-size:.76rem">${esc(p.res.slice(0,16).join(", "))}${p.res.length>16?" …":""}</td></tr>`).join("")}</table><div class="small muted mt-2">Approximate probe-accessible grid volumes. For publication, confirm key pockets with CASTp or fpocket.</div>`:`<p class="muted">No enclosed cavities detected.</p>`;
 }
 function paint(){
- const f={ss:a=>a.ss==="h"?"#D55E00":a.ss==="s"?"#0072B2":"#9a9a9a",pl:a=>a.b>90?"#0053D6":a.b>70?"#65CBF3":a.b>50?"#FFDB13":"#FF7D45"};
+ const Pd=S.af||S.esm,f={ss:a=>a.ss==="h"?"#D55E00":a.ss==="s"?"#0072B2":"#9a9a9a",pl:Pd?a=>{const v=a.b*(S.bs||1);return v>90?"#0053D6":v>70?"#65CBF3":v>50?"#FFDB13":"#FF7D45"}:a=>a.b<S.bq[0]?"#0053D6":a.b<S.bq[1]?"#65CBF3":a.b<S.bq[2]?"#FFDB13":"#FF7D45"};
  V.setStyle({},{cartoon:cmode==="rb"?{color:"spectrum",arrows:true}:{colorfunc:f[cmode],arrows:true}});V.zoomTo();V.render();
- $("#pwLg").innerHTML=cmode==="ss"?`<span><i style="background:#D55E00"></i>Helix</span><span><i style="background:#0072B2"></i>β-strand</span><span><i style="background:#9a9a9a"></i>Loop</span>`:cmode==="pl"?`<span><i style="background:#0053D6"></i>&gt;90</span><span><i style="background:#65CBF3"></i>70–90</span><span><i style="background:#FFDB13"></i>50–70</span><span><i style="background:#FF7D45"></i>&lt;50 (pLDDT)</span>`:`<span>Blue (N-terminus) → red (C-terminus)</span>`;
+ $("#pwLg").innerHTML=cmode==="ss"?`<span><i style="background:#D55E00"></i>Helix</span><span><i style="background:#0072B2"></i>β-strand</span><span><i style="background:#9a9a9a"></i>Loop</span>`:cmode==="pl"?(Pd?`<span><i style="background:#0053D6"></i>pLDDT &gt;90 very high</span><span><i style="background:#65CBF3"></i>70–90 confident</span><span><i style="background:#FFDB13"></i>50–70 low</span><span><i style="background:#FF7D45"></i>&lt;50 very low</span>`:`<span><i style="background:#0053D6"></i>lowest B-factor quartile (rigid)</span><span><i style="background:#65CBF3"></i>2nd</span><span><i style="background:#FFDB13"></i>3rd</span><span><i style="background:#FF7D45"></i>highest quartile (mobile)</span>`):`<span>Blue (N-terminus) → red (C-terminus)</span>`;
  drawPk();
 }
 function drawPk(){shapes.forEach(s=>V.removeShape(s));shapes=[];if(pshow&&S.pk)S.pk.forEach(p=>{const st=Math.ceil(p.pts.length/120);p.pts.forEach((q,i)=>{if(i%st===0)shapes.push(V.addSphere({center:{x:q[0],y:q[1],z:q[2]},radius:.55,color:OI[(p.id-1)%OI.length],alpha:.75}))})});V.render()}
@@ -2088,13 +2154,13 @@ async function report(){
  const T=(r,w)=>r.forEach((c,i)=>{chk(6);if(i%2){d.setFillColor(238,243,248);d.rect(M,y-4,W-2*M,5.6,"F")}d.setFont("times",c.h?"bold":"normal");d.setFontSize(9);d.setTextColor(30);let x=M+1;c.t.forEach((s,k)=>{d.text(String(s).slice(0,k===c.t.length-1&&c.t.length>3?70:100),x,y);x+=w[k]});y+=5.6});
  d.setFont("times","bold");d.setFontSize(18);d.setTextColor(11,37,69);d.text("Protein Analysis Report",M,y);y+=7;
  d.setFont("times","italic");d.setFontSize(10);d.setTextColor(90);d.text("ASPIRE Lab · Advanced Structural Parasitology & Protein Engineering · "+new Date().toISOString().slice(0,10),M,y);y+=4;
- H("1. Input");P(`${S.acc?"UniProt "+S.acc+". ":""}${S.name||""}${S.gene?" ("+S.gene+")":""}${S.org?" — "+S.org:""}. Length: ${S.P.n} aa.`);
+ H("1. Input");P(`${S.acc?"UniProt "+S.acc+". ":S.pdbid?"PDB "+S.pdbid+". ":""}${S.name||""}${S.gene?" ("+S.gene+")":""}${S.org?" — "+S.org:""}. Analysed sequence length: ${S.P.n} aa${S.full&&S.full.length!==S.P.n?" (construct: "+S.full.length+" aa)":""}.`);
  d.setFont("courier","normal");d.setFontSize(7.5);S.seq.match(/.{1,80}/g).forEach(l=>{chk(4);d.text(l,M,y);y+=3.6});y+=2;
- H("2. Physicochemical parameters");T(S.rows.map(r=>({t:[r[0],r[1]]})),[135]);
+ if(S.tags&&S.tags.length)P("Construct features: "+S.tags.map(t=>t.n+" ("+(t.s+1)+"-"+t.e+", "+t.loc+")").join("; ")+".");H("2. Physicochemical parameters");T(S.rows.map(r=>({t:[r[0],r[1]]})),[135]);
  const im=(c,w)=>{const h=w*c.height/c.width;chk(h+4);d.addImage(c.toDataURL("image/png"),"PNG",M,y,w,h);y+=h+4};
  ["comp","hyd","chg"].forEach(k=>S.figs[k]&&im(S.figs[k],174));
  H("Amino acid composition (full names)");{const nm=AA.split("").sort((a,b)=>AAN[a][1].localeCompare(AAN[b][1])),f=a=>`${AAN[a][1]} (${AAN[a][0]}, ${a}): ${S.P.c[a]} (${(S.P.c[a]/S.P.n*100).toFixed(1)}%)`;for(let i=0;i<10;i++)T([{t:[f(nm[i]),f(nm[i+10])]}],[88])}
- if(S.pdb){H("3. Predicted structure");P(S.af?`AlphaFold DB model ${S.af.entryId}${S.af.globalMetricValue?", mean pLDDT "+(+S.af.globalMetricValue).toFixed(1):""}. Helices orange-red, strands blue, loops grey.`:"Uploaded model.");
+ if(S.pdb){H("3. Structure");P((($("#pwSrc")||{}).textContent||"")+". Helices orange-red, strands blue, loops grey.");
   const u=snap(),I=new Image;await new Promise(r=>{I.onload=r;I.src=u});let w=150,h=w*I.height/I.width;if(h>95){h=95;w=h*I.width/I.height}chk(h+4);d.addImage(u,"PNG",M+(174-w)/2,y,w,h);y+=h+4;
   H("4. Cavity analysis");S.pk.length?T([{h:1,t:["Pocket","Volume (A3)","Lining res.","Hydrophobic %","Mean pLDDT/B"]},...S.pk.map(p=>({t:[p.id,p.vol.toFixed(0),p.n,p.hyd.toFixed(0),p.pl.toFixed(1)]}))],[28,32,32,36]):P("No enclosed cavities detected.");
   P("Cavities are approximate (in-browser grid method); validate with CASTp or fpocket before reporting.",8.5)}
@@ -2110,16 +2176,16 @@ function build(){
  d.innerHTML=`<div class="modal fade pw" id="pwModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
  <div class="modal-header"><h5 class="modal-title"><i class="fas fa-dna me-2" style="color:var(--acc)"></i>Protein Toolkit</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
  <div class="modal-body">
- <p class="muted small mb-2">Enter a <b>UniProt ID</b> (e.g. P69905) or paste a <b>protein sequence</b>. Physicochemical analysis, AlphaFold model, cavity analysis and downloadable publication-style figures are produced in your browser.</p>
- <textarea id="pwIn" rows="3" placeholder="UniProt accession, or sequence (plain / FASTA)" aria-label="UniProt ID or sequence"></textarea>
- <div class="r"><button class="b" id="pwGo">Run analysis</button><label class="b o" for="pwUp" style="margin:0">Upload PDB model</label><input type="file" id="pwUp" accept=".pdb,.ent,.txt" hidden>
- <span class="small muted">Examples:</span><button class="b o" data-ex="P69905">P69905</button><button class="b o" data-ex="P00698">P00698</button><button class="b o" data-ex="P04637">P04637</button></div>
- <div class="small muted" id="pwSt"></div>
+ <p class="muted small mb-2">Enter a <b>UniProt ID</b>, a <b>PDB ID</b>, a <b>protein name</b> (searches the PDB) or paste a <b>sequence</b> (FASTA is fine; recombinant constructs with tags are detected). Physicochemical analysis, structure, cavity analysis and downloadable figures are produced in your browser.</p>
+ <textarea id="pwIn" rows="3" placeholder="UniProt ID (P69905), PDB ID (2FHA), protein name, or sequence (plain / FASTA)" aria-label="UniProt ID or sequence"></textarea>
+ <div class="r"><button class="b" id="pwGo">Run analysis</button><label class="b o" for="pwUp" style="margin:0">Upload PDB / FASTA</label><input type="file" id="pwUp" accept=".pdb,.ent,.txt,.fasta,.fa,.faa" hidden>
+ <span class="small muted">Examples:</span><button class="b o" data-ex="P69905">P69905</button><button class="b o" data-ex="P00698">P00698</button><button class="b o" data-ex="P04637">P04637</button><button class="b o" data-ex="2FHA">PDB 2FHA</button></div>
+ <div class="small muted" id="pwSt"></div><div class="r" id="pwPick"></div>
  <div id="pwRes" hidden>
  <h6>1. Summary</h6><div id="pwSum"></div>
  <h6>2. Physicochemical parameters</h6><div id="pwPhys"></div>
- <h6>3. Structure (AlphaFold) and cavity analysis</h6><div id="pwStr"></div><div id="pwPk" class="mt-3"></div>
- <h6>4. Search with external servers</h6><div class="r" id="pwLinks"></div>
+ <h6>3. Structure and cavity analysis</h6><div id="pwStr"></div><div id="pwPk" class="mt-3"></div>
+ <h6>4. Servers and resources: what each is for</h6><div class="r" id="pwLinks"></div>
  <h6>5. Multiple sequence alignment (Clustal Omega, EMBL-EBI)</h6>
  <textarea id="pwMsa" rows="6" placeholder=">seq1&#10;MKT...&#10;>seq2&#10;MKT..." aria-label="FASTA"></textarea>
  <div class="r"><input id="pwEm" type="email" placeholder="your e-mail (required by EBI)" aria-label="E-mail"><button class="b" id="pwMr">Align</button></div><div id="pwMo"></div>
@@ -2133,8 +2199,9 @@ function build(){
  document.body.appendChild(d.firstElementChild);
  $("#pwGo").onclick=()=>run();$("#pwMr").onclick=clustal;
  $("#pwIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!/^>/.test($("#pwIn").value)){e.preventDefault();run()}});
- $("#pwModal").addEventListener("click",e=>{const b=e.target.closest("[data-ex]");if(b){$("#pwIn").value=b.dataset.ex;run()}});
- $("#pwUp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("#pwIn").value="";run(String(r.result))};r.readAsText(f);e.target.value=""};
+ $("#pwModal").addEventListener("click",e=>{const b=e.target.closest("[data-ex],[data-load],[data-esm]");if(!b)return;if(b.dataset.esm!==undefined){esmRun();return}$("#pwIn").value=b.dataset.ex||b.dataset.load;UP=null;run()});
+ $("#pwModal").addEventListener("change",e=>{if(e.target.id==="pwCh"){chSel=+e.target.value;run(null,null,true)}else if(e.target.id==="pwNt"){noTag=e.target.checked;run(null,null,true)}});
+ $("#pwUp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const T=String(r.result);if(/^\s*>/.test(T)){$("#pwIn").value=T;UP=null;run()}else{$("#pwIn").value="";UP={text:T,name:f.name.replace(/\.\w+$/,"")};run(UP.text,UP.name)}};r.readAsText(f);e.target.value=""};
 }
 window.openToolkit=()=>{build();bootstrap.Modal.getOrCreateInstance($("#pwModal")).show()};
 })();
