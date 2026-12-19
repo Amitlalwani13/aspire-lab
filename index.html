@@ -389,6 +389,93 @@ button.pbtn{font:inherit;font-weight:600}
 .tk .pchart .bar{flex:1 0 26px;cursor:default}
 .mA{color:#ffb454}.mB{color:#c792ff}.mC{color:#6fb1ff}.mD{color:#ff7a7a}.mE{color:#6ee7a8}.mF{color:#e8ecff}.mG{color:#f5e56b}.mH{color:#e8ecff}.mg{color:#5b6488}
 .tk .pcopy{cursor:pointer}
+/* ===== LIGHT SCIENTIFIC THEME (overrides the dark "nova" skin) ===== */
+body[data-theme=nova]{--bg:radial-gradient(circle at 6% 4%,rgba(59,130,246,.15),transparent 30%),radial-gradient(circle at 94% 12%,rgba(236,72,153,.11),transparent 28%),radial-gradient(circle at 50% 100%,rgba(16,185,129,.11),transparent 36%),#f6f9fe;--alt:rgba(255,255,255,.62);--card:#fff;--nav:rgba(255,255,255,.86);--ink:#16233b;--muted:#56657f;--head:#0f2a5c;--line:rgba(30,64,175,.15);--g:linear-gradient(110deg,#2563eb,#7c3aed 52%,#ec4899);--acc:#2563eb;--foot:#0f2a5c;--sh:0 14px 38px rgba(30,64,175,.10);--glass:rgba(255,255,255,.84);--hair:rgba(30,64,175,.16)}
+body[data-theme=nova] #fx{display:none!important}
+body[data-theme=nova]::before{background:radial-gradient(700px circle at var(--gx) var(--gy),rgba(37,99,235,.07),transparent 60%),linear-gradient(rgba(30,64,175,.055) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(30,64,175,.055) 1px,transparent 1px) 0 0/48px 48px}
+body[data-theme=nova]::after{opacity:0}
+::selection{background:rgba(37,99,235,.22);color:#0f2a5c}
+html{scrollbar-color:#9db4e8 #f6f9fe}
+::-webkit-scrollbar-thumb{background:linear-gradient(#60a5fa,#a78bfa)}
+body[data-theme=nova] .navbar.fixed-top{background:rgba(255,255,255,.86)!important;border:1px solid var(--hair);box-shadow:0 10px 30px rgba(30,64,175,.13),inset 0 1px 0 #fff}
+body[data-theme=nova] .navbar-toggler{color:var(--ink);border-color:var(--hair)}
+body[data-theme=nova] .nav-link:hover{background:rgba(37,99,235,.08)}
+body[data-theme=nova] .nav-link.active{background:rgba(37,99,235,.12);box-shadow:inset 0 0 0 1px rgba(37,99,235,.3)}
+body[data-theme=nova] .navbar-nav .nav-item:last-child .nav-link{color:#fff!important}
+body[data-theme=nova] .hero::before{background:radial-gradient(circle at 72% 50%,rgba(124,58,237,.17),transparent 55%),radial-gradient(circle at 20% 80%,rgba(16,185,129,.13),transparent 45%),linear-gradient(rgba(246,249,254,.5),rgba(246,249,254,.9))}
+body[data-theme=nova] .typed{color:#0d9488}
+body[data-theme=nova] .eyebrow{color:#475569}
+body[data-theme=nova] .pbtn{box-shadow:0 8px 22px rgba(37,99,235,.28)}
+body[data-theme=nova] .pbtn.ghost{background:rgba(255,255,255,.8);color:var(--acc)!important;border:1px solid rgba(37,99,235,.4);box-shadow:none}
+body[data-theme=nova] .pbtn.ghost:hover{border-color:var(--acc);box-shadow:0 6px 18px rgba(37,99,235,.2)}
+body[data-theme=nova] .marq{-webkit-text-stroke:1px rgba(37,99,235,.32);border-block:1px solid var(--line)}
+body[data-theme=nova] .stats{background:var(--line);box-shadow:var(--sh)}
+body[data-theme=nova] .stat,.stat{background:#fff}
+body[data-theme=nova] .stat:hover,a.stat:hover{background:#f1f6ff}
+body[data-theme=nova] .section-title::after{box-shadow:none}
+body[data-theme=nova] .section+.section::before{background:linear-gradient(90deg,transparent,rgba(37,99,235,.25),transparent)}
+body[data-theme=nova] .card-x{background:#fff!important;border:1px solid var(--line)!important;box-shadow:var(--sh)!important;backdrop-filter:none}
+body[data-theme=nova] .card-x:hover,body[data-theme=nova] .card-x.rv.in.done:hover{border-color:var(--acc)!important;box-shadow:0 18px 44px rgba(37,99,235,.18)!important;animation:none}
+body[data-theme=nova] .card-x::before{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(37,99,235,.07),transparent 45%)}
+body[data-theme=nova] .row>div:nth-child(5n+1)>.card-x{border-top:3px solid #2563eb!important}
+body[data-theme=nova] .row>div:nth-child(5n+2)>.card-x{border-top:3px solid #0d9488!important}
+body[data-theme=nova] .row>div:nth-child(5n+3)>.card-x{border-top:3px solid #ea580c!important}
+body[data-theme=nova] .row>div:nth-child(5n+4)>.card-x{border-top:3px solid #c026d3!important}
+body[data-theme=nova] .row>div:nth-child(5n)>.card-x{border-top:3px solid #16a34a!important}
+body[data-theme=nova] .team-img{background:linear-gradient(#fff,#fff) padding-box,var(--g) border-box;box-shadow:0 0 0 6px rgba(37,99,235,.07),0 12px 30px rgba(124,58,237,.2)}
+body[data-theme=nova] .rcard{border:1px solid var(--line)}
+body[data-theme=nova] .pub{background:#fff;border-left:4px solid var(--acc)}
+body[data-theme=nova] .pub:hover{background:#f4f8ff}
+body[data-theme=nova] .pub::before{box-shadow:0 0 10px rgba(37,99,235,.5)}
+body[data-theme=nova] .tag{background:rgba(37,99,235,.08);color:var(--acc)}
+body[data-theme=nova] .modal-content{background:#fff!important;border:1px solid var(--line);box-shadow:0 40px 100px rgba(15,42,92,.28);backdrop-filter:none}
+body[data-theme=nova] .btn-close{filter:none!important;opacity:.7}
+body[data-theme=nova] .modal-footer .btn{background:#eef3fb;color:var(--head);border:1px solid var(--line)}
+.modal-backdrop.show{opacity:.5;background:#0f2a5c}
+.rm-text h5{color:var(--head)}
+.rm-foot .pbtn.ghost{border-color:rgba(37,99,235,.4)}
+.rm-x{background-color:rgba(15,42,92,.65)!important}
+body[data-theme=nova] .hud{background:rgba(255,255,255,.88);box-shadow:0 18px 50px rgba(30,64,175,.16)}
+.hud-head b{color:var(--head)}
+.seg{background:rgba(37,99,235,.06)}
+.seg button.on,.seg.p2 button.on,.seg.m2 button.on{color:#fff}
+.hud-tools button{background:#fff;color:var(--ink)}
+.hud-tools button:hover{background:#f1f6ff}
+.hud-tools button.on{background:rgba(37,99,235,.12);color:var(--head);border-color:rgba(37,99,235,.5)}
+.hud-bar{background:rgba(37,99,235,.1)}
+.steps i{background:rgba(37,99,235,.15)}
+#rail a{background:rgba(37,99,235,.28)}
+#rail a::after{background:#fff}
+#top{box-shadow:0 10px 26px rgba(30,64,175,.2)}
+#top .bg{stroke:rgba(37,99,235,.15)}
+body[data-theme=nova] footer{background:linear-gradient(135deg,#0f2a5c,#1e3a8a 55%,#4c1d95);color:rgba(255,255,255,.88)}
+body[data-theme=nova] .mail{color:var(--acc)}
+.pub-chips button{background:#fff}
+.pub-chips button.on{color:#fff}
+/* toolkit, palette and figures */
+.tk .modal-body{background:linear-gradient(#fff,#f6f9fe)}
+.tk select option{background:#fff;color:#16233b}
+.tk-vwrap{background:#fff;border-color:var(--line);box-shadow:var(--sh)}
+.tk-aln{background:#f6f9fe;color:#16233b}
+.tk canvas.tk-line,.tk-rama{background:#fff}
+.tk-ch{background:#fff}
+.fig{background:#fff;border:1px solid var(--line);border-radius:18px;padding:.9rem 1rem;box-shadow:0 6px 18px rgba(30,64,175,.07)}
+.fig-t{font:700 .74rem 'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase;color:var(--acc);margin-bottom:.5rem}
+.fig-b{overflow-x:auto}.fig-b svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.fig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:16px}
+.tk-dl .pcopy{background:#eef4ff;border-color:rgba(37,99,235,.3);color:var(--head)}
+.tk-dl .pcopy:hover{background:var(--acc);color:#fff}
+.ptile{box-shadow:0 4px 14px rgba(30,64,175,.06)}
+.pstats .ptile:nth-child(4n+2) b{background:linear-gradient(110deg,#0d9488,#2563eb);-webkit-background-clip:text;background-clip:text}
+.pstats .ptile:nth-child(4n+3) b{background:linear-gradient(110deg,#ea580c,#db2777);-webkit-background-clip:text;background-clip:text}
+.pstats .ptile:nth-child(4n) b{background:linear-gradient(110deg,#16a34a,#0d9488);-webkit-background-clip:text;background-clip:text}
+#pal{background:rgba(15,42,92,.4)}
+.pal-box{background:#fff;border:1px solid var(--line);box-shadow:0 40px 100px rgba(15,42,92,.3)}
+.pal-in input{color:var(--ink)}
+.pal-it.on{background:rgba(37,99,235,.1)}
+#kbtn{background:rgba(255,255,255,.94);box-shadow:0 10px 26px rgba(30,64,175,.2)}
+kbd{background:#f1f5fb}
+.pchart .bar i{background:rgba(37,99,235,.28)}
 </style>
 </head>
 <body data-theme="nova">
@@ -1328,35 +1415,135 @@ const kda=m=>(m/1000).toFixed(2)+" kDa";
 const tl=a=>`<div class="pstats">${a.map(([v,l])=>`<div class="ptile"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>`;
 const ticks=(a,b)=>[0,1,2,3,4].map(i=>Math.round(a+(b-a)*i/4));
 
-function lineChart(cv,ys,o){
-  const W=cv.width=760,H=cv.height=200,x=cv.getContext("2d"),L=44,R=10,T=12,B=26;
-  x.clearRect(0,0,W,H);
-  const px=v=>L+(v-o.x0)/(o.x1-o.x0||1)*(W-L-R),py=v=>T+(1-(v-o.y0)/(o.y1-o.y0))*(H-T-B);
-  x.font="600 10px 'JetBrains Mono',monospace";x.fillStyle="rgba(143,155,196,.9)";x.strokeStyle="rgba(255,255,255,.12)";x.lineWidth=1;
-  for(const t of o.yt){const y=py(t);x.beginPath();x.moveTo(L,y);x.lineTo(W-R,y);x.stroke();x.textAlign="right";x.fillText(t,L-6,y+3)}
-  x.textAlign="center";for(const t of o.xt)x.fillText(t,px(t),H-8);
-  const pts=ys.map((v,i)=>[px(o.x0+(o.x1-o.x0)*i/Math.max(1,ys.length-1)),py(v)]),z=py(0);
-  x.beginPath();x.moveTo(pts[0][0],z);pts.forEach(p=>x.lineTo(p[0],p[1]));x.lineTo(pts[pts.length-1][0],z);x.closePath();
-  x.save();x.beginPath();x.rect(L,T,W-L-R,Math.max(0,z-T));x.clip();x.fillStyle="rgba(255,170,80,.3)";x.fill();x.restore();
-  x.save();x.beginPath();x.rect(L,z,W-L-R,Math.max(0,H-B-z));x.clip();x.fillStyle="rgba(0,229,255,.28)";x.fill();x.restore();
-  x.strokeStyle="rgba(232,236,255,.9)";x.lineWidth=1.6;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();
-  for(const m of o.marks||[]){x.setLineDash([4,4]);x.strokeStyle="rgba(255,78,205,.8)";x.beginPath();x.moveTo(px(m.x),T);x.lineTo(px(m.x),H-B);x.stroke();x.setLineDash([]);
-    x.fillStyle="rgba(255,150,225,.95)";x.textAlign="left";x.fillText(m.t,px(m.x)+4,T+10)}
+/* ===== downloads, ZIP, figures (SVG, publication style) ===== */
+const FF="Arial, Helvetica, sans-serif",FIGS={},DL={};let dlN=0,FID=0,SEQR=null,STFIG={},META=null,KIND="exp";
+const AAC={};[["AVLIM","hyd"],["C","cys"],["FWY","aro"],["KRH","pos"],["DE","neg"],["STNQ","pol"],["G","gly"],["P","pro"]].forEach(([s,k])=>[...s].forEach(a=>AAC[a]=k));
+const AACOL={hyd:"#f59e0b",cys:"#ec4899",aro:"#8b5cf6",pos:"#3b82f6",neg:"#ef4444",pol:"#22c55e",gly:"#94a3b8",pro:"#eab308"};
+const AABG={hyd:"#fde3b4",cys:"#f9c6e2",aro:"#dccdf7",pos:"#bcd3fb",neg:"#fbc4c4",pol:"#c4efcf",gly:"#e2e8f0",pro:"#f7ecaa"};
+const AANAME={hyd:"Hydrophobic (A V L I M)",cys:"Cysteine",aro:"Aromatic (F W Y)",pos:"Positive (K R H)",neg:"Negative (D E)",pol:"Polar (S T N Q)",gly:"Glycine",pro:"Proline"};
+const REFLIST={
+  pdb:"Berman HM, et al. (2000) The Protein Data Bank. <i>Nucleic Acids Res</i> 28:235–242.",
+  kd:"Kyte J, Doolittle RF (1982) A simple method for displaying the hydropathic character of a protein. <i>J Mol Biol</i> 157:105–132.",
+  bj:"Bjellqvist B, et al. (1993) The focusing positions of polypeptides in immobilized pH gradients can be predicted from their amino acid sequences. <i>Electrophoresis</i> 14:1023–1031.",
+  rama:"Ramachandran GN, Ramakrishnan C, Sasisekharan V (1963) Stereochemistry of polypeptide chain configurations. <i>J Mol Biol</i> 7:95–99.",
+  psea:"Labesse G, et al. (1997) P-SEA: a new efficient assignment of secondary structure from Cα trace of proteins. <i>Comput Appl Biosci</i> 13:291–295 (the Cα-geometry heuristic used here is inspired by this approach and is approximate).",
+  blosum:"Henikoff S, Henikoff JG (1992) Amino acid substitution matrices from protein blocks. <i>Proc Natl Acad Sci USA</i> 89:10915–10919.",
+  nw:"Needleman SB, Wunsch CD (1970) A general method applicable to the search for similarities in the amino acid sequence of two proteins. <i>J Mol Biol</i> 48:443–453.",
+  sw:"Smith TF, Waterman MS (1981) Identification of common molecular subsequences. <i>J Mol Biol</i> 147:195–197.",
+  horn:"Horn BKP (1987) Closed-form solution of absolute orientation using unit quaternions. <i>J Opt Soc Am A</i> 4:629–642.",
+  tm:"Zhang Y, Skolnick J (2004) Scoring function for automated assessment of protein structure template quality. <i>Proteins</i> 57:702–710.",
+  esm:"Lin Z, et al. (2023) Evolutionary-scale prediction of atomic-level protein structure with a language model. <i>Science</i> 379:1123–1130.",
+  af:"Jumper J, et al. (2021) Highly accurate protein structure prediction with AlphaFold. <i>Nature</i> 596:583–589.",
+  afdb:"Varadi M, et al. (2022) AlphaFold Protein Structure Database. <i>Nucleic Acids Res</i> 50:D439–D444.",
+  fs:"van Kempen M, et al. (2024) Fast and accurate protein structure search with Foldseek. <i>Nat Biotechnol</i> 42:243–246.",
+  mm:"Steinegger M, Söding J (2017) MMseqs2 enables sensitive protein sequence searching for the analysis of massive data sets. <i>Nat Biotechnol</i> 35:1026–1028."};
+const csv=rows=>rows.map(r=>r.map(v=>{v=String(v==null?"":v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(",")).join("\n")+"\n";
+function download(name,data){
+  const ext=(name.split(".").pop()||"").toLowerCase(),mt={svg:"image/svg+xml",csv:"text/csv",json:"application/json",html:"text/html",pdb:"chemical/x-pdb",png:"image/png",zip:"application/zip"}[ext]||"text/plain";
+  const b=data instanceof Blob?data:new Blob([data],{type:mt+";charset=utf-8"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function regDL(fn){const id="d"+(++dlN);DL[id]=fn;return id}
+function dlBar(items){return`<div class="tk-row mt-2 tk-dl">${items.map(([t,fn])=>`<button class="pcopy" data-dl="${regDL(fn)}"><i class="fas fa-download me-1"></i>${esc(t)}</button>`).join("")}</div>`}
+const CRCT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRCT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function makeZip(files){
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  for(const f of files){
+    const nm=enc.encode(f.name),d=f.data,crc=crc32(d),h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+    parts.push(new Uint8Array(h.buffer),nm,d);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cd.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+d.length;
+  }
+  let cs=0;cd.forEach(x=>cs+=x.length);
+  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:"application/zip"});
+}
+function svgPng(svg,scale){
+  return new Promise((res,rej)=>{
+    const m=/viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg);if(!m)return rej(new Error("size"));
+    const w=+m[1],h=+m[2],im=new Image();
+    im.onload=()=>{const c=document.createElement("canvas");c.width=Math.round(w*scale);c.height=Math.round(h*scale);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("png")),"image/png")};
+    im.onerror=()=>rej(new Error("render"));im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+  });
+}
+const blobBytes=async b=>new Uint8Array(await b.arrayBuffer());
+function openHTML(html,print){const w=window.open("","_blank");if(!w){download("report.html",html);return}w.document.write(html);w.document.close();if(print)setTimeout(()=>w.print(),600)}
+const REPCSS="body{font:14px/1.55 Georgia,'Times New Roman',serif;color:#111;max-width:920px;margin:30px auto;padding:0 24px}h1{font:700 26px Arial,sans-serif;color:#0f2a5c;margin:0 0 4px}h2{font:700 17px Arial,sans-serif;color:#0f2a5c;border-bottom:2px solid #2563eb;padding-bottom:3px;margin:28px 0 10px}table{border-collapse:collapse;width:100%;font:12.5px Arial,sans-serif;margin:8px 0}th,td{border:1px solid #cfd6e4;padding:4px 8px;text-align:left;vertical-align:top}th{background:#eef3fb}.meta{color:#555;font:12px Arial,sans-serif}.fig{margin:14px 0;page-break-inside:avoid}.fig svg,.fig img{max-width:100%;height:auto}.cap{font:12px Arial,sans-serif;color:#444}.seq{font:11px 'Courier New',monospace;word-break:break-all}ol{font-size:12.5px}.btn{font:13px Arial,sans-serif;padding:6px 12px;border:1px solid #2563eb;background:#2563eb;color:#fff;border-radius:6px;cursor:pointer}@media print{.noprint{display:none}body{margin:10mm}}";
+function docHTML(title,body,refs){
+  return`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${REPCSS}</style></head><body><div class="noprint" style="text-align:right"><button class="btn" onclick="window.print()">Print / save as PDF</button></div><h1>${esc(title)}</h1><div class="meta">Generated ${new Date().toISOString().slice(0,16).replace("T"," ")} UTC · ASPIRE Lab Protein Toolkit (runs in the browser; data from the supplied inputs and public services)</div>${body}<h2>References</h2><ol>${(refs||[]).map(k=>`<li>${REFLIST[k]}</li>`).join("")}</ol><p class="cap">Computed values are estimates from the supplied data, provided for research use. They do not replace dedicated validation tools (for example MolProbity or DSSP) or experimental confirmation.</p></body></html>`;
+}
+/* ---- figure engine ---- */
+const r2=v=>Math.round(v*100)/100;
+function niceTicks(a,b,n){const r=b-a||1,s0=r/(n||5),mag=10**Math.floor(Math.log10(s0)),f=s0/mag,st=(f<1.5?1:f<3?2:f<7?5:10)*mag,out=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+st*1e-9;v+=st)out.push(+v.toFixed(10));return out}
+const svgWrap=(w,h,inner,title)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="${FF}" role="img" aria-label="${esc(title)}"><rect width="${w}" height="${h}" fill="#fff"/>${inner}</svg>`;
+function frame(o){
+  const W=o.w,H=o.h,ml=o.ml==null?58:o.ml,mr=o.mr==null?16:o.mr,mt=o.mt==null?34:o.mt,mb=o.mb==null?50:o.mb;
+  const px=v=>r2(ml+(v-o.x0)/((o.x1-o.x0)||1)*(W-ml-mr)),py=v=>r2(H-mb-(v-o.y0)/((o.y1-o.y0)||1)*(H-mt-mb));
+  const xt=o.xt||niceTicks(o.x0,o.x1,6),yt=o.yt||niceTicks(o.y0,o.y1,5),id="c"+(++FID);let back="",front="";
+  if(o.grid!==false){yt.forEach(v=>back+=`<line x1="${ml}" x2="${W-mr}" y1="${py(v)}" y2="${py(v)}" stroke="#e6eaf1"/>`);xt.forEach(v=>back+=`<line x1="${px(v)}" x2="${px(v)}" y1="${mt}" y2="${H-mb}" stroke="#eef1f6"/>`)}
+  front+=`<path d="M${ml} ${mt}V${H-mb}H${W-mr}" fill="none" stroke="#111" stroke-width="1.3"/>`;
+  yt.forEach(v=>front+=`<line x1="${ml-4}" x2="${ml}" y1="${py(v)}" y2="${py(v)}" stroke="#111"/><text x="${ml-7}" y="${py(v)+4}" font-size="11" text-anchor="end" fill="#111">${o.yf?o.yf(v):v}</text>`);
+  xt.forEach(v=>front+=`<line x1="${px(v)}" x2="${px(v)}" y1="${H-mb}" y2="${H-mb+4}" stroke="#111"/><text x="${px(v)}" y="${H-mb+17}" font-size="11" text-anchor="middle" fill="#111">${o.xf?o.xf(v):v}</text>`);
+  if(o.xl)front+=`<text x="${(ml+W-mr)/2}" y="${H-8}" font-size="12.5" text-anchor="middle" fill="#111">${esc(o.xl)}</text>`;
+  if(o.yl)front+=`<text transform="translate(15 ${(mt+H-mb)/2}) rotate(-90)" font-size="12.5" text-anchor="middle" fill="#111">${esc(o.yl)}</text>`;
+  if(o.title)front+=`<text x="${ml}" y="20" font-size="14" font-weight="700" fill="#111">${esc(o.title)}</text>`;
+  return{px,py,back,front,cid:id,ml,mr,mt,mb,W,H,clip:`<clipPath id="${id}"><rect x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mt-mb}"/></clipPath>`};
+}
+function figCard(name,title,svg,cap,isStruct){
+  FIGS[name]={svg,title};if(isStruct)STFIG[name]={svg,title};
+  return`<div class="fig"><div class="fig-t">${esc(title)}</div><div class="fig-b">${svg}</div>${cap?`<div class="muted small mt-1">${esc(cap)}</div>`:""}${dlBar([["SVG",()=>download(name+".svg",svg)],["PNG (4×)",async()=>download(name+".png",await svgPng(svg,4))]])}</div>`;
+}
+function figComp(p){
+  const keys=AA.split(""),W=640,H=320,f=frame({w:W,h:H,x0:0,x1:20,y0:0,y1:Math.max(5,Math.ceil(Math.max(...keys.map(a=>p.c[a]/p.n*100))/5)*5),xt:[],xl:"Amino acid",yl:"Composition (%)",title:"Amino-acid composition",mb:64});
+  let s=f.back;const bw=(W-f.ml-f.mr)/20;
+  keys.forEach((a,i)=>{const pc=p.c[a]/p.n*100,x=f.ml+i*bw+bw*.12,y=f.py(pc);
+    s+=`<rect x="${r2(x)}" y="${y}" width="${r2(bw*.76)}" height="${r2(f.py(0)-y)}" fill="${AACOL[AAC[a]]}" stroke="#111" stroke-width=".6"/><text x="${r2(x+bw*.38)}" y="${f.py(0)+15}" font-size="11.5" text-anchor="middle" fill="#111">${a}</text>`;
+    if(pc>0)s+=`<text x="${r2(x+bw*.38)}" y="${y-3}" font-size="8.5" text-anchor="middle" fill="#333">${pc.toFixed(1)}</text>`});
+  let lx=f.ml,ly=H-24;Object.keys(AACOL).forEach(k=>{s+=`<rect x="${lx}" y="${ly}" width="9" height="9" fill="${AACOL[k]}" stroke="#111" stroke-width=".5"/><text x="${lx+13}" y="${ly+8}" font-size="9.5" fill="#111">${AANAME[k].split(" (")[0]}</text>`;lx+=78});
+  return svgWrap(W,H,s+f.front,"Amino-acid composition");
+}
+function figHydro(seq){
+  const n=seq.length,h=4;if(n<9)return null;const ys=[],xs=[];
+  for(let i=h;i<n-h;i++){let s=0;for(let k=i-h;k<=i+h;k++)s+=KD[seq[k]];ys.push(s/9);xs.push(i+1)}
+  const lo=Math.min(-1,Math.floor(Math.min(...ys))),hi=Math.max(1,Math.ceil(Math.max(...ys))),W=680,H=300;
+  const f=frame({w:W,h:H,x0:1,x1:n,y0:lo,y1:hi,xl:"Residue position",yl:"Hydropathy (Kyte–Doolittle, window 9)",title:"Hydropathy profile"});
+  const pts=xs.map((x,i)=>[f.px(x),f.py(ys[i])]),z=f.py(0),pl=pts.map(p=>p.join(",")).join(" "),d=`M${pts[0][0]},${z}L${pl.replace(/ /g,"L")}L${pts[pts.length-1][0]},${z}Z`;
+  const cw=W-f.ml-f.mr,id=f.cid;
+  const s=f.back+`<clipPath id="${id}a"><rect x="${f.ml}" y="${f.mt}" width="${cw}" height="${r2(z-f.mt)}"/></clipPath><clipPath id="${id}b"><rect x="${f.ml}" y="${z}" width="${cw}" height="${r2(H-f.mb-z)}"/></clipPath>
+  <path d="${d}" fill="#f59e0b" fill-opacity=".45" clip-path="url(#${id}a)"/><path d="${d}" fill="#2563eb" fill-opacity=".4" clip-path="url(#${id}b)"/>
+  <line x1="${f.ml}" x2="${W-f.mr}" y1="${z}" y2="${z}" stroke="#555" stroke-dasharray="4 3"/><polyline points="${pl}" fill="none" stroke="#111827" stroke-width="1.4"/>
+  <rect x="${W-190}" y="10" width="9" height="9" fill="#f59e0b"/><text x="${W-177}" y="18" font-size="10.5">Hydrophobic (&gt;0)</text><rect x="${W-90}" y="10" width="9" height="9" fill="#2563eb"/><text x="${W-77}" y="18" font-size="10.5">Hydrophilic (&lt;0)</text>`+f.front;
+  return svgWrap(W,H,s,"Hydropathy profile");
+}
+function figCharge(p){
+  const ys=[],xs=[];for(let i=0;i<=140;i++){xs.push(i/10);ys.push(p.charge(i/10))}
+  const lo=Math.floor(Math.min(...ys)),hi=Math.ceil(Math.max(...ys)),W=640,H=300,f=frame({w:W,h:H,x0:0,x1:14,y0:lo,y1:hi,xt:[0,2,4,6,8,10,12,14],xl:"pH",yl:"Net charge",title:"Net charge versus pH"});
+  const pl=xs.map((x,i)=>f.px(x)+","+f.py(ys[i])).join(" "),z=f.py(0);
+  const s=f.back+`<line x1="${f.ml}" x2="${W-f.mr}" y1="${z}" y2="${z}" stroke="#555" stroke-dasharray="4 3"/><line x1="${f.px(7.4)}" x2="${f.px(7.4)}" y1="${f.mt}" y2="${H-f.mb}" stroke="#94a3b8" stroke-dasharray="3 3"/><text x="${f.px(7.4)+4}" y="${f.mt+11}" font-size="10" fill="#555">pH 7.4</text>
+  <line x1="${f.px(p.pI)}" x2="${f.px(p.pI)}" y1="${f.mt}" y2="${H-f.mb}" stroke="#d946ef" stroke-dasharray="5 3"/><text x="${f.px(p.pI)+4}" y="${f.mt+24}" font-size="10.5" fill="#a21caf" font-weight="700">pI ${p.pI.toFixed(2)}</text><polyline points="${pl}" fill="none" stroke="#2563eb" stroke-width="2"/>`+f.front;
+  return svgWrap(W,H,s,"Net charge versus pH");
+}
+function seqReportHTML(seq,p){
+  const rows=[["Residues",p.n],["Molecular weight (Da)",p.mw.toFixed(1)],["Isoelectric point (pI)",p.pI.toFixed(2)],["Net charge at pH 7.4",p.z74.toFixed(2)],["GRAVY",p.gravy.toFixed(3)],["Aliphatic index",p.ali.toFixed(1)],["ε280, reduced Cys (M⁻¹ cm⁻¹)",p.e],["ε280, cystines formed (M⁻¹ cm⁻¹)",p.eo],["Abs 0.1% (1 g/L)",p.abs.toFixed(3)]];
+  const comp=AA.split("").map(a=>`<tr><td>${a}</td><td>${p.c[a]}</td><td>${(p.c[a]/p.n*100).toFixed(2)}</td></tr>`).join("");
+  return docHTML("Protein sequence analysis report",`<h2>1. Sequence</h2><p class="seq">${seq.replace(/(.{10})/g,"$1 ")}</p><h2>2. Physicochemical properties</h2><table><tr><th>Property</th><th>Value</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>
+  <h2>3. Composition</h2><table><tr><th>Residue</th><th>Count</th><th>%</th></tr>${comp}</table><h2>4. Figures</h2><div class="fig">${figComp(p)}</div>${seq.length>=9?`<div class="fig">${figHydro(seq)}</div>`:""}<div class="fig">${figCharge(p)}</div>
+  <h2>5. Methods</h2><p>Molecular weight is the sum of average residue masses plus one water. Net charge and pI use Henderson–Hasselbalch with Bjellqvist-style pKa values (N-terminus 7.5, C-terminus 3.55, Lys 10, Arg 12, His 5.98, Asp 4.05, Glu 4.45, Cys 9, Tyr 10); pI is found by bisection. Hydropathy uses the Kyte–Doolittle scale with a 9-residue window. ε280 = 5500·nTrp + 1490·nTyr (+125 per cystine). Aliphatic index = X(Ala) + 2.9·X(Val) + 3.9·(X(Ile) + X(Leu)) in mole percent. Only the 20 standard amino acids are counted.</p>`,["kd","bj"]);
 }
 function renderSeq(seq,el){
   const p=props(seq);
   if(!p){el.innerHTML='<p class="muted">Paste a protein sequence (plain or FASTA) to analyse it.</p>';return null}
-  const mxc=Math.max(1,...AA.split("").map(a=>p.c[a]));
+  SEQR={seq,p};
+  const hy=figHydro(seq);
   el.innerHTML=tl([[p.n,"Residues"],[kda(p.mw),"Mol. weight"],[p.pI.toFixed(2),"Isoelectric pt (pI)"],[p.z74.toFixed(1),"Net charge pH 7.4"],[p.gravy.toFixed(3),"GRAVY"],[p.ali.toFixed(1),"Aliphatic index"],[p.eo.toLocaleString(),"ε280 (M⁻¹cm⁻¹)"],[p.abs.toFixed(3),"Abs 0.1% (1 g/L)"]])+
-  `<div class="pnote">Amino-acid composition (count)</div><div class="pchart">${AA.split("").map(a=>`<div class="bar" title="${a}: ${p.c[a]} (${(p.c[a]/p.n*100).toFixed(1)}%)"><i style="height:${p.c[a]?Math.max(8,Math.round(78*p.c[a]/mxc)):2}%"><em>${p.c[a]}</em></i><span>${a}</span></div>`).join("")}</div>
-  <div class="pnote">Kyte-Doolittle hydropathy (window 9) · above 0 = hydrophobic</div><canvas class="tk-line" id="cH"></canvas>
-  <div class="pnote">Net charge vs pH</div><canvas class="tk-line" id="cC"></canvas>
+  dlBar([["Properties (CSV)",()=>download("sequence_properties.csv",csv([["property","value"],["residues",p.n],["molecular_weight_Da",p.mw.toFixed(2)],["pI",p.pI.toFixed(3)],["net_charge_pH7.4",p.z74.toFixed(3)],["GRAVY",p.gravy.toFixed(4)],["aliphatic_index",p.ali.toFixed(2)],["extinction_280_reduced",p.e],["extinction_280_cystines",p.eo],["abs_0.1pct",p.abs.toFixed(4)]]))],
+    ["Composition (CSV)",()=>download("composition.csv",csv([["residue","count","percent"],...AA.split("").map(a=>[a,p.c[a],(p.c[a]/p.n*100).toFixed(3)])]))],
+    ["Report (HTML)",()=>openHTML(seqReportHTML(seq,p))],["Print / PDF",()=>openHTML(seqReportHTML(seq,p),true)]])+
+  `<div class="fig-grid mt-3">${figCard("composition","Amino-acid composition",figComp(p),"Residue composition of the analysed sequence.")}${hy?figCard("hydropathy","Hydropathy profile",hy,"Kyte–Doolittle hydropathy, window of 9 residues; positive values are hydrophobic."):""}${figCard("charge_vs_pH","Net charge versus pH",figCharge(p),"Theoretical net charge; the dashed magenta line marks the calculated pI.")}</div>
   <div class="muted small">ε280 assumes all Cys pairs form cystines. Values are estimates computed from sequence only (pI uses Bjellqvist-style pKa values, so it may differ slightly from other tools).</div>`;
-  if(p.n>=9){const h=4,ys=[];for(let i=h;i<p.n-h;i++){let s=0;for(let k=i-h;k<=i+h;k++)s+=KD[seq[k]];ys.push(s/9)}
-    lineChart($("#cH",el),ys,{x0:h+1,x1:p.n-h,y0:-4.5,y1:4.5,yt:[-4,-2,0,2,4],xt:ticks(h+1,p.n-h)})}
-  const cy=[];for(let ph=0;ph<=14;ph+=.25)cy.push(p.charge(ph));
-  const lo=Math.floor(Math.min(...cy)),hi=Math.ceil(Math.max(...cy));
-  lineChart($("#cC",el),cy,{x0:0,x1:14,y0:lo,y1:hi,yt:[lo,Math.round(lo/2),0,Math.round(hi/2),hi],xt:[0,2,4,6,8,10,12,14],marks:[{x:p.pI,t:"pI "+p.pI.toFixed(2)},{x:7.4,t:"7.4"}]});
   return p;
 }
 function mutate(seq,mut){
@@ -1395,7 +1582,7 @@ function renderAln(r,el){
   let out="",pa=r.sa,pb=r.sb;
   for(let k=0;k<L;k+=60){const a=r.A.slice(k,k+60),b=r.B.slice(k,k+60),ea=pa+[...a].filter(c=>c!=="-").length-1,eb=pb+[...b].filter(c=>c!=="-").length-1;
     out+=`A ${String(pa).padStart(5)} ${a} ${ea}\n        ${mid.slice(k,k+60)}\nB ${String(pb).padStart(5)} ${b} ${eb}\n\n`;pa=ea+1;pb=eb+1}
-  el.innerHTML=tl([[r.score,"Score"],[(id/L*100).toFixed(1)+"%","Identity"],[(pos/L*100).toFixed(1)+"%","Similarity"],[gp,"Gaps"],[L,"Alignment length"]])+`<div class="tk-aln">${esc(out.trimEnd())}</div><div class="muted small mt-2">| identical · : similar (BLOSUM62 &gt; 0)</div>`;
+  el.innerHTML=tl([[r.score,"Score"],[(id/L*100).toFixed(1)+"%","Identity"],[(pos/L*100).toFixed(1)+"%","Similarity"],[gp,"Gaps"],[L,"Alignment length"]])+`<div class="tk-aln">${esc(out.trimEnd())}</div><div class="muted small mt-2">| identical · : similar (BLOSUM62 &gt; 0)</div>`+dlBar([["Alignment (TXT)",()=>download("pairwise_alignment.txt",`Score ${r.score}  Identity ${(id/L*100).toFixed(1)}%  Similarity ${(pos/L*100).toFixed(1)}%  Gaps ${gp}\n\n`+out)],["Aligned FASTA",()=>download("pairwise_alignment.fasta",`>A\n${r.A}\n>B\n${r.B}\n`)]]);
 }
 /* ---- PDB parsing and geometry ---- */
 function parsePDB(txt){
@@ -1428,80 +1615,275 @@ function phipsi(P){
   const out=[];
   for(const c of P.chains){const R=c.res;for(let i=1;i<R.length-1;i++){const p=R[i-1],r=R[i],n=R[i+1];
     if(!(p.a.C&&r.a.N&&r.a.C&&n.a.N))continue;if(dd(p.a.C,r.a.N)>2||dd(r.a.C,n.a.N)>2)continue;
-    out.push({phi:dih(p.a.C,r.a.N,r.a.CA,r.a.C),psi:dih(r.a.N,r.a.CA,r.a.C,n.a.N),n:r.n})}}
+    out.push({phi:dih(p.a.C,r.a.N,r.a.CA,r.a.C),psi:dih(r.a.N,r.a.CA,r.a.C,n.a.N),n:r.n,ch:r.ch,rs:r.rs})}}
   return out;
 }
-function drawRama(cv,pp){
-  const W=cv.width=420,H=cv.height=420,x=cv.getContext("2d"),m=34,px=v=>m+(v+180)/360*(W-m-8),py=v=>8+(1-(v+180)/360)*(H-m-8);
-  x.clearRect(0,0,W,H);x.font="600 10px 'JetBrains Mono',monospace";x.fillStyle="rgba(143,155,196,.9)";x.strokeStyle="rgba(255,255,255,.12)";
-  for(const t of[-180,-90,0,90,180]){x.beginPath();x.moveTo(px(t),8);x.lineTo(px(t),H-m);x.moveTo(m,py(t));x.lineTo(W-8,py(t));x.stroke();x.textAlign="center";x.fillText(t,px(t),H-m+14);x.textAlign="right";x.fillText(t,m-5,py(t)+3)}
-  x.textAlign="center";x.fillText("φ",W/2,H-4);x.save();x.translate(9,H/2);x.rotate(-Math.PI/2);x.fillText("ψ",0,0);x.restore();
-  for(const[cx,cy,rx,ry,t]of[[-63,-43,28,24,"α"],[-120,130,38,34,"β"],[57,47,22,26,"αL"]]){
-    x.fillStyle="rgba(0,229,255,.07)";x.strokeStyle="rgba(0,229,255,.35)";x.beginPath();x.ellipse(px(cx),py(cy),rx/360*(W-m-8),ry/360*(H-m-8),0,0,6.3);x.fill();x.stroke();
-    x.fillStyle="rgba(0,229,255,.8)";x.fillText(t,px(cx),py(cy)+3)}
-  for(const q of pp){x.fillStyle=q.n==="GLY"?"rgba(255,190,80,.8)":q.n==="PRO"?"rgba(190,130,255,.85)":"rgba(240,245,255,.75)";x.beginPath();x.arc(px(q.phi),py(q.psi),2.2,0,6.3);x.fill()}
+/* ---- secondary structure (PDB HELIX/SHEET records, else Cα-geometry heuristic) ---- */
+const SSN={H:"α-helix",E:"β-strand",C:"Loop / coil"};
+function assignSS(P){
+  const hdr=P.hel.size+P.sht.size>0;
+  for(const c of P.chains){
+    const R=c.res,n=R.length,ss=new Array(n).fill("C");
+    if(hdr){R.forEach((r,i)=>{const k=r.ch+r.rs;if(P.hel.has(k))ss[i]="H";else if(P.sht.has(k))ss[i]="E"})}
+    else{
+      const D=(i,j)=>{const a=R[i].a.CA,b=R[j].a.CA;return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])};
+      const ok=(i,k)=>{for(let q=i;q<i+k;q++)if(D(q,q+1)>4.3)return false;return true};
+      const isH=new Array(n).fill(false),isE=new Array(n).fill(false);
+      for(let i=0;i+4<n;i++){if(!ok(i,4))continue;const d3=D(i,i+3),d4=D(i,i+4);if(d3>4.4&&d3<5.9&&d4>5.5&&d4<7)for(let q=i;q<=i+3;q++)isH[q]=true}
+      for(let i=0;i+3<n;i++){if(!ok(i,3))continue;const d2=D(i,i+2),d3=D(i,i+3);if(d2>5.8&&d2<7.4&&d3>8.6&&d3<11.2)for(let q=i;q<=i+3;q++)isE[q]=true}
+      if(n<=3000)for(let i=0;i<n;i++)if(isE[i]){let paired=false;for(let j=0;j<n&&!paired;j++){if(Math.abs(i-j)<4)continue;const d=D(i,j);if(d>4&&d<5.8)paired=true}if(!paired)isE[i]=false}
+      for(let i=0;i<n;i++)ss[i]=isH[i]?"H":isE[i]?"E":"C";
+      const clean=(t,min)=>{let i=0;while(i<n){if(ss[i]!==t){i++;continue}let j=i;while(j+1<n&&ss[j+1]===t)j++;if(j-i+1<min)for(let q=i;q<=j;q++)ss[q]="C";i=j+1}};
+      clean("H",4);clean("E",3);
+    }
+    c.ss=ss;
+  }
+  P.ssSrc=hdr?"PDB header (HELIX/SHEET records)":"computed from Cα geometry (approximate)";
 }
+function ssSegs(c){const out=[],n=c.ss.length;let i=0;while(i<n){let j=i;while(j+1<n&&c.ss[j+1]===c.ss[i])j++;out.push({t:c.ss[i],ch:c.id,i0:i,i1:j,s:c.res[i].rs,e:c.res[j].rs,len:j-i+1});i=j+1}return out}
 /* ---- state ---- */
-let RAW="",ST=null,V=null,ry=.5,rx=.25,zoom=1,spin=true,showLig=true,mode="c",drag=null,sel=[],raf=0,modalOpen=false,tab="s",built=false,label="";
-const CH=["0,229,255","255,78,205","255,200,80","124,77,255","44,255,154","255,120,80","120,180,255","220,220,220"];
-const ELC={C:"200,200,190",N:"110,165,255",O:"255,92,92",S:"255,214,80",P:"255,150,60",F:"120,255,160",CL:"120,255,160",FE:"255,140,60",ZN:"150,150,200",MG:"120,220,120",CA:"120,220,120"};
-function buildV(P){
-  const pts=[],bonds=[];
-  P.chains.forEach((c,ci)=>{let prev=-1;c.res.forEach((r,ri)=>{const a=r.a.CA;pts.push({x:a[0],y:a[1],z:a[2],b:r.b,ci,t:ri/Math.max(1,c.res.length-1),n:r.n,rs:r.rs,ch:r.ch});
-    const k=pts.length-1;if(prev>=0&&Math.hypot(pts[prev].x-a[0],pts[prev].y-a[1],pts[prev].z-a[2])<4.6)bonds.push([prev,k]);prev=k})});
-  const n=pts.length,cx=pts.reduce((s,p)=>s+p.x,0)/n,cy=pts.reduce((s,p)=>s+p.y,0)/n,cz=pts.reduce((s,p)=>s+p.z,0)/n;
-  pts.forEach(p=>{p.x-=cx;p.y-=cy;p.z-=cz});P.la.forEach(p=>{p.x-=cx;p.y-=cy;p.z-=cz});
-  const bs=pts.map(p=>p.b);
-  return{pts,bonds,lig:P.la,R:Math.max(10,...pts.map(p=>Math.hypot(p.x,p.y,p.z))),bmin:Math.min(...bs),bmax:Math.max(...bs)};
+let RAW="",ST=null,V=null,ry=.5,rx=.25,zoom=1,spin=true,showLig=true,mode="s",vstyle="c",drag=null,sel=[],raf=0,modalOpen=false,tab="s",built=false,label="",PP=[],STATS=null,CP=[],MODELSRC="";
+const hexRGB=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const SSRGB={H:hexRGB("#e63946"),E:hexRGB("#f4a300"),C:hexRGB("#2a9d8f")};
+const CHRGB=["#2563eb","#e11d48","#16a34a","#f59e0b","#7c3aed","#0891b2","#ea580c","#db2777"].map(hexRGB);
+const ELC={C:"90,100,110",N:"37,99,235",O:"220,38,38",S:"234,179,8",P:"234,120,20",F:"22,163,74",CL:"22,163,74",FE:"234,100,20",ZN:"100,116,139",MG:"22,163,74",CA:"22,163,74"};
+function hsl2rgb(h,s,l){h=((h%360)+360)%360/360;const f=n=>{const k=(n+h*12)%12,a=s*Math.min(l,1-l);return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))};return[f(0),f(8),f(4)]}
+function colorOf(p){
+  if(mode==="s")return SSRGB[p.ss]||SSRGB.C;
+  if(mode==="c")return CHRGB[p.ci%8];
+  if(mode==="r")return hsl2rgb(250-250*p.t,.85,.5);
+  if(KIND==="model"){const b=V.bmax<=1.0001?p.b*100:p.b;return b>=90?[0,83,214]:b>=70?[101,203,243]:b>=50?[255,219,19]:[255,125,69]}
+  const t=Math.max(0,Math.min(1,(p.b-V.bmin)/((V.bmax-V.bmin)||1)));return[Math.round(37+183*t),Math.round(99-61*t),Math.round(235-197*t)];
 }
-const col=(p,a)=>mode==="c"?`rgba(${CH[p.ci%8]},${a})`:mode==="r"?`hsla(${(250-250*p.t)|0},90%,62%,${a})`:(t=>`rgba(${60+195*t|0},${120-50*t|0},${255-185*t|0},${a})`)((p.b-V.bmin)/((V.bmax-V.bmin)||1));
+function buildV(P){
+  const pts=[],els=[],bases=[];
+  P.chains.forEach((c,ci)=>{bases.push(pts.length);c.res.forEach((r,ri)=>{const a=r.a.CA;pts.push({x:a[0],y:a[1],z:a[2],b:r.b,ci,t:ri/Math.max(1,c.res.length-1),n:r.n,rs:r.rs,ch:r.ch,ss:c.ss[ri]})})});
+  const N=pts.length,cx=pts.reduce((s,p)=>s+p.x,0)/N,cy=pts.reduce((s,p)=>s+p.y,0)/N,cz=pts.reduce((s,p)=>s+p.z,0)/N;
+  pts.forEach(p=>{p.x-=cx;p.y-=cy;p.z-=cz});
+  const K=N>6000?2:N>2500?4:6;
+  P.chains.forEach((c,ci)=>{
+    const n=c.res.length,base=bases[ci],q=i=>pts[base+Math.max(0,Math.min(n-1,i))],ssAt=i=>c.ss[Math.max(0,Math.min(n-1,i))];
+    const piece=(a,b)=>{
+      let cur=null;
+      const push=sm=>{
+        if(cur&&cur.ss!==sm.ss){const l=cur.s[cur.s.length-1];els.push(cur);cur={ss:sm.ss,s:[Object.assign({},l,{ss:sm.ss,w:sm.w})]}}
+        if(!cur)cur={ss:sm.ss,s:[]};cur.s.push(sm)};
+      for(let i=a;i<b;i++){
+        const p0=q(Math.max(a,i-1)),p1=q(i),p2=q(i+1),p3=q(Math.min(b,i+2)),sA=c.ss[i],sB=c.ss[i+1];
+        const tip=sA==="E"&&sB!=="E",bas=sA==="E"&&sB==="E"&&i+2<=b&&ssAt(i+2)!=="E";
+        for(let kk=0;kk<K;kk++){
+          const t=kk/K,t2=t*t,t3=t2*t,f=(g0,g1,g2,g3)=>.5*(2*g1+(-g0+g2)*t+(2*g0-5*g1+4*g2-g3)*t2+(-g0+3*g1-3*g2+g3)*t3);
+          let ss=t<.5?sA:sB,w=1;if(tip){ss="E";w=1.7*(1-(kk+1)/K)}else if(bas)w=1.7;
+          push({x:f(p0.x,p1.x,p2.x,p3.x),y:f(p0.y,p1.y,p2.y,p3.y),z:f(p0.z,p1.z,p2.z,p3.z),ss,w,ci,t:p1.t+(p2.t-p1.t)*t,b:p1.b+(p2.b-p1.b)*t});
+        }
+      }
+      const e=q(b);push({x:e.x,y:e.y,z:e.z,ss:c.ss[b],w:1,ci,t:e.t,b:e.b});
+      if(cur&&cur.s.length>1)els.push(cur);
+    };
+    let st=0;
+    for(let i=1;i<=n;i++){
+      if(i===n||Math.hypot(pts[base+i].x-pts[base+i-1].x,pts[base+i].y-pts[base+i-1].y,pts[base+i].z-pts[base+i-1].z)>4.6){if(i-st>=2)piece(st,i-1);st=i}
+    }
+  });
+  const bs=pts.map(p=>p.b);
+  return{pts,els,lig:P.la.map(a=>({x:a.x-cx,y:a.y-cy,z:a.z-cz,el:a.el})),R:Math.max(10,...pts.map(p=>Math.hypot(p.x,p.y,p.z))),bmin:Math.min(...bs),bmax:Math.max(...bs)};
+}
+function legend(x,W,H,k){
+  x.font=`${11.5*k}px ${FF}`;x.textBaseline="middle";let lx=14*k;const ly=H-18*k;
+  const sw=(rgb,t)=>{x.fillStyle=`rgb(${rgb})`;x.strokeStyle="rgba(0,0,0,.45)";x.lineWidth=k;x.beginPath();x.rect(lx,ly-6*k,12*k,12*k);x.fill();x.stroke();x.fillStyle="#1f2a44";x.textAlign="left";x.fillText(t,lx+17*k,ly);lx+=17*k+x.measureText(t).width+16*k};
+  if(mode==="s")["H","E","C"].forEach(t=>sw(SSRGB[t],SSN[t]));
+  else if(mode==="c")ST.chains.slice(0,8).forEach((c,i)=>sw(CHRGB[i%8],"Chain "+c.id));
+  else if(mode==="r"){const g=x.createLinearGradient(lx,0,lx+120*k,0);for(let i=0;i<=6;i++){const c=hsl2rgb(250-250*i/6,.85,.5);g.addColorStop(i/6,`rgb(${c})`)}x.fillStyle=g;x.fillRect(lx,ly-5*k,120*k,10*k);x.fillStyle="#1f2a44";x.textAlign="left";x.fillText("N",lx-10*k,ly);x.fillText("C-terminus",lx+126*k,ly)}
+  else if(KIND==="model")[[[0,83,214],"pLDDT > 90"],[[101,203,243],"70–90"],[[255,219,19],"50–70"],[[255,125,69],"< 50"]].forEach(a=>sw(a[0],a[1]));
+  else{const g=x.createLinearGradient(lx,0,lx+120*k,0);g.addColorStop(0,"rgb(37,99,235)");g.addColorStop(1,"rgb(220,38,38)");x.fillStyle=g;x.fillRect(lx,ly-5*k,120*k,10*k);x.fillStyle="#1f2a44";x.textAlign="left";x.fillText(`B ${V.bmin.toFixed(0)}`,lx+126*k,ly);x.fillText(V.bmax.toFixed(0)+" Å²",lx+176*k,ly)}
+  x.textAlign="left";x.font=`700 ${13*k}px ${FF}`;x.fillStyle="#0f2a5c";x.fillText(label,14*k,18*k);
+}
+function paint(cv,o){
+  o=o||{};const x=cv.getContext("2d"),W=cv.width,H=cv.height,k=W/900;
+  if(o.solid){x.fillStyle="#fff";x.fillRect(0,0,W,H)}else{const g=x.createRadialGradient(W*.5,H*.42,10,W*.5,H*.5,W*.75);g.addColorStop(0,"#ffffff");g.addColorStop(1,"#e6edf8");x.fillStyle=g;x.fillRect(0,0,W,H)}
+  if(!V)return;
+  const cs=Math.cos(ry),sn=Math.sin(ry),ct=Math.cos(rx),st=Math.sin(rx),s=Math.min(W,H)/2/V.R*.8*zoom;
+  const tr=p=>{const x1=p.x*cs-p.z*sn,z1=p.x*sn+p.z*cs;p.sx=W/2+x1*s;p.sy=H/2+(p.y*ct-z1*st)*s;p.sz=(p.y*st+z1*ct)/V.R};
+  V.pts.forEach(tr);
+  const trace=vstyle==="t",E=V.els;
+  for(const e of E){let z=0;for(const q of e.s){tr(q);z+=q.sz}e.mz=z/e.s.length}
+  E.sort((a,b)=>a.mz-b.mz);
+  const shade=(c,d,dark)=>{const m=(1-d)*.5;let r=c[0]+(255-c[0])*m,g=c[1]+(255-c[1])*m,b=c[2]+(255-c[2])*m;if(dark){r*=.5;g*=.5;b*=.5}return`rgb(${r|0},${g|0},${b|0})`};
+  const wpx=q=>trace?2.6*k:Math.max(q.ss==="H"?3.4:q.ss==="E"?2.8:1.6,(q.ss==="H"?2.8:q.ss==="E"?2.4:.9)*s/k)*k*(q.w==null?1:q.w);
+  x.lineJoin="round";x.lineCap="round";
+  for(const e of E){
+    const S=e.s,strand=e.ss==="E"&&!trace;
+    if(!strand){
+      for(let i=1;i<S.length;i++){const a=S[i-1],b=S[i];x.strokeStyle=shade(colorOf(a),(a.sz+b.sz)/4+.5,true);x.lineWidth=(wpx(a)+wpx(b))/2+2.4*k;x.beginPath();x.moveTo(a.sx,a.sy);x.lineTo(b.sx,b.sy);x.stroke()}
+      for(let i=1;i<S.length;i++){const a=S[i-1],b=S[i];x.strokeStyle=shade(colorOf(a),(a.sz+b.sz)/4+.5,false);x.lineWidth=(wpx(a)+wpx(b))/2;x.beginPath();x.moveTo(a.sx,a.sy);x.lineTo(b.sx,b.sy);x.stroke()}
+    }else{
+      const poly=(a,b,pad)=>{const dx=b.sx-a.sx,dy=b.sy-a.sy,L=Math.hypot(dx,dy);if(L<.01)return false;const nx=-dy/L,ny=dx/L,ha=wpx(a)/2+pad,hb=wpx(b)/2+pad;
+        x.beginPath();x.moveTo(a.sx+nx*ha,a.sy+ny*ha);x.lineTo(b.sx+nx*hb,b.sy+ny*hb);x.lineTo(b.sx-nx*hb,b.sy-ny*hb);x.lineTo(a.sx-nx*ha,a.sy-ny*ha);x.closePath();return true};
+      for(let i=1;i<S.length;i++){const a=S[i-1],b=S[i];if(poly(a,b,1.3*k)){x.fillStyle=shade(colorOf(a),(a.sz+b.sz)/4+.5,true);x.fill()}}
+      for(let i=1;i<S.length;i++){const a=S[i-1],b=S[i];if(poly(a,b,0)){const c=shade(colorOf(a),(a.sz+b.sz)/4+.5,false);x.fillStyle=c;x.strokeStyle=c;x.lineWidth=.8*k;x.fill();x.stroke()}}
+    }
+  }
+  if(showLig)for(const a of V.lig){tr(a);x.fillStyle=`rgba(${ELC[a.el]||"60,160,90"},.95)`;x.strokeStyle="rgba(0,0,0,.5)";x.lineWidth=.6*k;x.beginPath();x.arc(a.sx,a.sy,(1.7+1.2*((a.sz+1)/2))*Math.max(.8,zoom)*k,0,6.3);x.fill();x.stroke()}
+  sel.forEach(i=>{const p=V.pts[i];x.strokeStyle="#d97706";x.lineWidth=2.2*k;x.beginPath();x.arc(p.sx,p.sy,9*k,0,6.3);x.stroke()});
+  if(sel.length===2){const a=V.pts[sel[0]],b=V.pts[sel[1]];x.setLineDash([6*k,5*k]);x.strokeStyle="#d97706";x.lineWidth=1.8*k;x.beginPath();x.moveTo(a.sx,a.sy);x.lineTo(b.sx,b.sy);x.stroke();x.setLineDash([])}
+  legend(x,W,H,k);
+}
+const draw=()=>paint($("#tkCv"));
+function kick(){if(raf||!modalOpen)return;const loop=()=>{raf=0;if(!modalOpen)return;if(tab==="s"&&V){if(spin&&!drag)ry+=.006;draw()}else if(tab==="p"&&OV)drawOv();else return;raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
 function infoTxt(){
   const el=$("#tkInfo");if(!el)return;
-  if(!sel.length){el.textContent="Click a residue to inspect it. Click a second one to measure the Cα–Cα distance. Drag to rotate, scroll to zoom.";return}
-  const f=p=>`${p.n} ${p.rs} (chain ${p.ch}, B ${p.b.toFixed(1)})`;
+  if(!sel.length){el.textContent="Click a residue to inspect it; click a second one to measure the Cα–Cα distance. Drag to rotate, scroll to zoom.";return}
+  const f=p=>`${p.n} ${p.rs} (chain ${p.ch}, ${SSN[p.ss]||"loop"}, ${KIND==="model"?"pLDDT":"B"} ${p.b.toFixed(1)})`;
   el.textContent=sel.length===1?f(V.pts[sel[0]]):`${f(V.pts[sel[0]])}  ↔  ${f(V.pts[sel[1]])}  ·  Cα–Cα distance ${Math.hypot(V.pts[sel[0]].x-V.pts[sel[1]].x,V.pts[sel[0]].y-V.pts[sel[1]].y,V.pts[sel[0]].z-V.pts[sel[1]].z).toFixed(2)} Å`;
 }
-function draw(){
-  const cv=$("#tkCv"),x=cv.getContext("2d"),W=cv.width,H=cv.height;x.clearRect(0,0,W,H);
-  if(!V)return;
-  if(spin&&!drag)ry+=.006;
-  const cs=Math.cos(ry),sn=Math.sin(ry),ct=Math.cos(rx),st=Math.sin(rx),s=Math.min(W,H)/2/V.R*.88*zoom;
-  const tr=p=>{const x1=p.x*cs-p.z*sn,z1=p.x*sn+p.z*cs;p.sx=W/2+x1*s;p.sy=H/2+(p.y*ct-z1*st)*s;p.sz=(p.y*st+z1*ct)/V.R};
-  V.pts.forEach(tr);const B=V.bonds.slice();
-  if(B.length<12000)B.sort((a,b)=>V.pts[a[0]].sz+V.pts[a[1]].sz-V.pts[b[0]].sz-V.pts[b[1]].sz);
-  x.lineCap="round";const k=W/900;
-  for(const[i,j]of B){const a=V.pts[i],b=V.pts[j],d=((a.sz+b.sz)/2+1)/2;
-    x.strokeStyle=col(a,(.3+.7*d).toFixed(2));x.lineWidth=(1.2+2*d)*Math.max(.7,zoom)*k;x.beginPath();x.moveTo(a.sx,a.sy);x.lineTo(b.sx,b.sy);x.stroke()}
-  if(showLig)for(const a of V.lig){tr(a);x.fillStyle=`rgba(${ELC[a.el]||"180,255,180"},.9)`;x.beginPath();x.arc(a.sx,a.sy,(1.8+1.4*((a.sz+1)/2))*Math.max(.8,zoom)*k,0,6.3);x.fill()}
-  sel.forEach(i=>{const p=V.pts[i];x.strokeStyle="#ffc648";x.lineWidth=2*k;x.beginPath();x.arc(p.sx,p.sy,9*k,0,6.3);x.stroke()});
-  if(sel.length===2){const a=V.pts[sel[0]],b=V.pts[sel[1]];x.setLineDash([6,5]);x.strokeStyle="#ffc648";x.beginPath();x.moveTo(a.sx,a.sy);x.lineTo(b.sx,b.sy);x.stroke();x.setLineDash([])}
+function cartoonCanvas(w){const c=document.createElement("canvas");c.width=w;c.height=Math.round(w*520/900);paint(c,{solid:true});if(V&&$("#tkCv"))draw();return c}
+const exportCartoon=()=>cartoonCanvas(2700).toBlob(b=>download(label+"_cartoon.png",b),"image/png");
+/* ---- structure figures ---- */
+const REG=[{n:"αR",c:[-63,-43],r:[30,28]},{n:"β",c:[-120,130],r:[45,35]},{n:"αL",c:[57,47],r:[25,28]}];
+const wrapd=d=>((d+540)%360)-180;
+const inReg=(phi,psi,sc)=>REG.some(g=>(wrapd(phi-g.c[0])/(g.r[0]*sc))**2+(wrapd(psi-g.c[1])/(g.r[1]*sc))**2<=1);
+function ramaStats(pp){const g=pp.filter(q=>q.n!=="GLY"&&q.n!=="PRO");return{n:pp.length,ng:g.length,gly:pp.filter(q=>q.n==="GLY").length,pro:pp.filter(q=>q.n==="PRO").length,fav:g.length?g.filter(q=>inReg(q.phi,q.psi,1)).length/g.length*100:0,allowed:g.length?g.filter(q=>inReg(q.phi,q.psi,1.7)).length/g.length*100:0}}
+function figRama(pp){
+  const W=520,H=540,f=frame({w:W,h:H,ml:62,mr:20,mt:40,mb:56,x0:-180,x1:180,y0:-180,y1:180,xt:[-180,-120,-60,0,60,120,180],yt:[-180,-120,-60,0,60,120,180],xl:"φ (degrees)",yl:"ψ (degrees)",title:"Ramachandran plot"});
+  const sx=(W-f.ml-f.mr)/360,sy=(H-f.mt-f.mb)/360;let s=f.back+f.clip+`<g clip-path="url(#${f.cid})">`;
+  for(const g of REG)for(const[sc,op]of[[1.7,.1],[1,.2]])for(const dx of[-360,0,360])for(const dy of[-360,0,360])
+    s+=`<ellipse cx="${f.px(g.c[0]+dx)}" cy="${f.py(g.c[1]+dy)}" rx="${r2(g.r[0]*sc*sx)}" ry="${r2(g.r[1]*sc*sy)}" fill="#2563eb" fill-opacity="${op}"/>`;
+  for(const q of pp){const c=q.n==="GLY"?"#f59e0b":q.n==="PRO"?"#8b5cf6":"#1e293b";s+=`<circle cx="${f.px(q.phi)}" cy="${f.py(q.psi)}" r="${q.n==="GLY"||q.n==="PRO"?3:2.2}" fill="${c}" fill-opacity=".72"/>`}
+  s+=`</g>`;for(const g of REG)s+=`<text x="${f.px(g.c[0])}" y="${f.py(g.c[1])+4}" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">${g.n}</text>`;
+  const L=[["#1e293b","Non-Gly/Pro"],["#f59e0b","Gly"],["#8b5cf6","Pro"]];
+  s+=`<rect x="${W-168}" y="${f.mt+6}" width="150" height="62" fill="#fff" stroke="#c7cfdd" rx="4"/>`+L.map((a,i)=>`<circle cx="${W-154}" cy="${f.mt+22+i*17}" r="4" fill="${a[0]}"/><text x="${W-144}" y="${f.mt+26+i*17}" font-size="11">${a[1]}</text>`).join("");
+  return svgWrap(W,H,s+f.front,"Ramachandran plot");
 }
-function kick(){if(raf||!modalOpen)return;const loop=()=>{raf=0;if(!modalOpen)return;if(tab==="s"&&V)draw();else if(tab==="p"&&OV)drawOv();else return;raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
+function figSSB(P){
+  const rs=[],br=[];let idx=0;
+  P.chains.forEach(c=>{br.push({id:c.id,at:idx+1});c.res.forEach((r,i)=>{idx++;rs.push({x:idx,b:r.b,ss:c.ss[i]})})});
+  const N=rs.length,model=KIND==="model";let bs=rs.map(r=>r.b);if(model&&Math.max(...bs)<=1.0001)bs=bs.map(v=>v*100);
+  const y1=model?100:Math.max(10,Math.ceil(Math.max(...bs)/10)*10),W=760,H=340,
+  f=frame({w:W,h:H,x0:1,x1:Math.max(2,N),y0:0,y1,xl:"Residue index (chains concatenated)",yl:model?"pLDDT":"B-factor (Å²)",title:model?"Per-residue confidence and secondary structure":"Per-residue B-factor and secondary structure",mb:88});
+  let s=f.back;
+  if(model)[[0,50,"#ff7d45"],[50,70,"#ffdb13"],[70,90,"#65cbf3"],[90,100,"#0053d6"]].forEach(([a,b,c])=>s+=`<rect x="${f.ml}" y="${f.py(b)}" width="${W-f.ml-f.mr}" height="${r2(f.py(a)-f.py(b))}" fill="${c}" fill-opacity=".14"/>`);
+  const stp=Math.max(1,Math.ceil(N/3000));
+  s+=`<polyline fill="none" stroke="#1d4ed8" stroke-width="1.3" points="${rs.filter((_,i)=>i%stp===0).map(r=>f.px(r.x)+","+f.py(bs[r.x-1])).join(" ")}"/>`;
+  br.slice(1).forEach(b=>s+=`<line x1="${f.px(b.at)}" x2="${f.px(b.at)}" y1="${f.mt}" y2="${H-f.mb}" stroke="#64748b" stroke-dasharray="4 3"/><text x="${f.px(b.at)+3}" y="${f.mt+11}" font-size="10" fill="#475569">chain ${esc(b.id)}</text>`);
+  const ty=H-f.mb+26;let i=0;
+  while(i<N){let j=i;while(j+1<N&&rs[j+1].ss===rs[i].ss)j++;const x0=f.px(rs[i].x-.5),x1=f.px(rs[j].x+.5),t=rs[i].ss;
+    if(t==="H")s+=`<rect x="${x0}" y="${ty}" width="${r2(Math.max(1,x1-x0))}" height="14" fill="#e63946" stroke="#8b1d26" stroke-width=".6"/>`;
+    else if(t==="E")s+=`<rect x="${x0}" y="${ty}" width="${r2(Math.max(1,x1-x0))}" height="14" fill="#f4a300" stroke="#9a6700" stroke-width=".6"/>`;
+    else s+=`<rect x="${x0}" y="${ty+5}" width="${r2(Math.max(1,x1-x0))}" height="4" fill="#2a9d8f"/>`;i=j+1}
+  [["#e63946","α-helix"],["#f4a300","β-strand"],["#2a9d8f","Loop"]].forEach((a,k)=>s+=`<rect x="${f.ml+k*90}" y="${H-24}" width="10" height="10" fill="${a[0]}"/><text x="${f.ml+k*90+14}" y="${H-15}" font-size="10.5">${a[1]}</text>`);
+  return svgWrap(W,H,s+f.front,"Per-residue profile");
+}
+function figSSD(P){
+  const per=50,cw=11,ml=62,rowH=58;let rows=[];
+  P.chains.forEach(c=>{for(let k=0;k<c.res.length;k+=per)rows.push({c,k})});
+  const trunc=rows.length>60;if(trunc)rows=rows.slice(0,60);
+  const W=ml+per*cw+20,H=52+rows.length*rowH+(trunc?20:6);let s=`<text x="14" y="20" font-size="14" font-weight="700">Secondary-structure diagram</text>`;
+  [["#e63946","α-helix"],["#f4a300","β-strand"],["#2a9d8f","Loop"]].forEach((a,k)=>s+=`<rect x="${ml+k*90}" y="30" width="10" height="10" fill="${a[0]}"/><text x="${ml+k*90+14}" y="39" font-size="10.5">${a[1]}</text>`);
+  rows.forEach((rw,j)=>{
+    const y0=56+j*rowH,c=rw.c,end=Math.min(c.res.length,rw.k+per);
+    s+=`<text x="${ml-8}" y="${y0+18}" font-size="10.5" text-anchor="end" fill="#334155">${esc(c.id)} ${c.res[rw.k].rs}</text>`;
+    for(let i=rw.k;i<end;i++){const x=ml+(i-rw.k)*cw+cw/2;if((i+1)%10===0)s+=`<text x="${x}" y="${y0-2}" font-size="8.5" text-anchor="middle" fill="#64748b">${c.res[i].rs}</text>`;
+      s+=`<text x="${x}" y="${y0+42}" font-size="10" text-anchor="middle" font-family="Courier New, monospace" fill="#111">${A3[c.res[i].n]||"X"}</text>`}
+    let i=rw.k;
+    while(i<end){let e=i;while(e+1<end&&c.ss[e+1]===c.ss[i])e++;const x0=ml+(i-rw.k)*cw,x1=ml+(e-rw.k+1)*cw,t=c.ss[i];
+      if(t==="H")s+=`<rect x="${x0}" y="${y0+7}" width="${x1-x0}" height="14" rx="5" fill="#e63946" stroke="#8b1d26" stroke-width=".7"/>`;
+      else if(t==="E"){const hd=Math.min(9,x1-x0);s+=`<polygon points="${x0},${y0+9} ${x1-hd},${y0+9} ${x1-hd},${y0+4} ${x1},${y0+14} ${x1-hd},${y0+24} ${x1-hd},${y0+19} ${x0},${y0+19}" fill="#f4a300" stroke="#9a6700" stroke-width=".7"/>`}
+      else s+=`<line x1="${x0}" x2="${x1}" y1="${y0+14}" y2="${y0+14}" stroke="#2a9d8f" stroke-width="3" stroke-linecap="round"/>`;
+      i=e+1}
+  });
+  if(trunc)s+=`<text x="14" y="${H-6}" font-size="10" fill="#64748b">Diagram truncated to the first 60 rows; see the SS-segment CSV for the full assignment.</text>`;
+  return svgWrap(W,H,s,"Secondary-structure diagram");
+}
+function figDist(P){
+  const rs=P.chains.flatMap(c=>c.res),N0=rs.length,stp=Math.max(1,Math.ceil(N0/700)),idx=[];for(let i=0;i<N0;i+=stp)idx.push(i);const N=idx.length;
+  const cv=document.createElement("canvas");cv.width=cv.height=N;const x=cv.getContext("2d"),im=x.createImageData(N,N);
+  const ST_=[[0,[8,48,107]],[8,[33,113,181]],[16,[107,174,214]],[28,[198,219,239]],[40,[247,251,255]]],ramp=d=>{for(let i=1;i<ST_.length;i++)if(d<=ST_[i][0]){const a=ST_[i-1],b=ST_[i],t=(d-a[0])/(b[0]-a[0]);return a[1].map((v,k)=>Math.round(v+(b[1][k]-v)*t))}return ST_[4][1]};
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){const a=rs[idx[i]].a.CA,b=rs[idx[j]].a.CA,c=ramp(Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])),o=(i*N+j)*4;im.data[o]=c[0];im.data[o+1]=c[1];im.data[o+2]=c[2];im.data[o+3]=255}
+  x.putImageData(im,0,0);
+  const W=620,H=560,f=frame({w:W,h:H,ml:64,mr:90,mt:40,mb:56,x0:1,x1:N0,y0:N0,y1:1,xt:niceTicks(1,N0,5),yt:niceTicks(1,N0,5),xl:"Residue index",yl:"Residue index",title:"Cα–Cα distance map",grid:false});
+  const w=W-f.ml-f.mr,h=H-f.mt-f.mb;let s=`<image x="${f.ml}" y="${f.mt}" width="${w}" height="${h}" preserveAspectRatio="none" href="${cv.toDataURL("image/png")}"/>`;
+  let acc=0;P.chains.slice(0,-1).forEach(c=>{acc+=c.res.length;s+=`<line x1="${f.px(acc)}" x2="${f.px(acc)}" y1="${f.mt}" y2="${H-f.mb}" stroke="#d97706" stroke-dasharray="4 3"/><line y1="${f.py(acc)}" y2="${f.py(acc)}" x1="${f.ml}" x2="${W-f.mr}" stroke="#d97706" stroke-dasharray="4 3"/>`});
+  const gx=W-f.mr+18,id="g"+(++FID);
+  s+=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${ST_.map(a=>`<stop offset="${a[0]/40}" stop-color="rgb(${a[1]})"/>`).join("")}</linearGradient></defs><rect x="${gx}" y="${f.mt}" width="14" height="${h}" fill="url(#${id})" stroke="#111" stroke-width=".8"/>`+[0,10,20,30,40].map(v=>`<text x="${gx+19}" y="${r2(f.mt+v/40*h+4)}" font-size="10.5">${v}${v===40?"+":""}</text>`).join("")+`<text x="${gx}" y="${f.mt-8}" font-size="10.5">Å</text>`;
+  return svgWrap(W,H,s+f.front,"Cα–Cα distance map");
+}
 /* ---- structure display ---- */
-function fasta(i){const c=ST.chains[i];return`>${label}_${c.id} length=${c.seq.length}\n${c.seq.replace(/(.{60})/g,"$1\n").trim()}\n`}
-function download(name,txt){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const fasta=i=>{const c=ST.chains[i];return`>${label}_${c.id} length=${c.seq.length}\n${c.seq.replace(/(.{60})/g,"$1\n").trim()}\n`};
 function fillSelects(){
   const opts='<option value="">Load a chain from the loaded structure…</option>'+ST.chains.map((c,i)=>`<option value="${i}">${esc(label)} · chain ${esc(c.id)} (${c.seq.length} aa)</option>`).join("");
   ["#tkSel","#tkSa","#tkSb","#tkSp"].forEach(s=>{$(s).innerHTML=opts})
 }
-function showStructure(P,lab,txt){
+function setStatus(t,bad){const s=$("#tkStatus");s.textContent=t;s.style.color=bad?"#dc2626":""}
+const pct=(a,b)=>b?(a/b*100):0;
+function residuesCSV(){
+  const m=new Map(PP.map(q=>[q.ch+"|"+q.rs,q])),rows=[["chain","resseq","resname","aa","secondary_structure","bfactor_or_plddt","phi","psi","CA_x","CA_y","CA_z"]];
+  ST.chains.forEach(c=>c.res.forEach((r,i)=>{const q=m.get(c.id+"|"+r.rs);rows.push([c.id,r.rs,r.n,A3[r.n]||"X",c.ss[i],r.b.toFixed(2),q?q.phi.toFixed(1):"",q?q.psi.toFixed(1):"",...r.a.CA.map(v=>v.toFixed(3))])}));return csv(rows)}
+const chainsCSV=()=>csv([["chain","length","sequence","mol_weight_Da","pI","GRAVY","net_charge_pH7.4","extinction_280","helix_pct","strand_pct","loop_pct"],...ST.chains.map((c,i)=>{const p=CP[i].p,q=CP[i];return[c.id,c.seq.length,c.seq,p?p.mw.toFixed(1):"",p?p.pI.toFixed(2):"",p?p.gravy.toFixed(3):"",p?p.z74.toFixed(2):"",p?p.eo:"",q.h.toFixed(1),q.e.toFixed(1),q.c.toFixed(1)]})]);
+const segsCSV=()=>csv([["chain","type","start_resseq","end_resseq","length"],...ST.chains.flatMap(c=>ssSegs(c).map(s=>[s.ch,SSN[s.t],s.s,s.e,s.len]))]);
+function summaryJSON(){
+  const rm=ramaStats(PP);
+  return JSON.stringify({tool:"ASPIRE Lab Protein Toolkit",generated:new Date().toISOString(),entry:{label,kind:KIND,source:MODELSRC||undefined,pdb_id:META&&META.id,title:META&&META.title,method:META&&META.method,resolution_A:META&&META.res,deposit_date:META&&META.dep},
+    statistics:{chains:STATS.nch,residues:STATS.n,atoms:STATS.atoms,molecular_weight_Da:+STATS.mw.toFixed(1),radius_of_gyration_CA_A:+STATS.rg.toFixed(2),mean_b_or_plddt:+STATS.mb.toFixed(2),helix_pct:+STATS.h.toFixed(1),strand_pct:+STATS.e.toFixed(1),loop_pct:+STATS.c.toFixed(1),waters:STATS.wat,ligands:STATS.lig},
+    secondary_structure_source:ST.ssSrc,ramachandran_approximate:{residues:rm.n,favoured_pct:+rm.fav.toFixed(1),allowed_pct:+rm.allowed.toFixed(1),note:"Approximate elliptical regions; excludes Gly and Pro. Use MolProbity for validation."},
+    chains:ST.chains.map((c,i)=>({id:c.id,length:c.seq.length,sequence:c.seq,ss_string:c.ss.join(""),mol_weight_Da:CP[i].p&&+CP[i].p.mw.toFixed(1),pI:CP[i].p&&+CP[i].p.pI.toFixed(2),GRAVY:CP[i].p&&+CP[i].p.gravy.toFixed(3)})),
+    ss_segments:ST.chains.flatMap(c=>ssSegs(c).map(s=>({chain:s.ch,type:SSN[s.t],start:s.s,end:s.e,length:s.len})))},null,2);
+}
+function structReportHTML(){
+  const S=STATS,m=META,rm=ramaStats(PP),png=cartoonCanvas(1800).toDataURL("image/png"),mdl=KIND==="model",
+  ov=[["Entry",esc(label)+(MODELSRC?" ("+esc(MODELSRC)+" model)":"")],m&&m.title?["Title",esc(m.title)]:null,m&&m.method?["Method",esc(m.method)+(m.res?`, ${m.res} Å`:"")]:null,m&&m.dep?["Deposited",esc(m.dep)]:null,
+   ["Chains / residues / atoms",`${S.nch} / ${S.n} / ${S.atoms.toLocaleString()}`],["Molecular weight (sum of chains)",kda(S.mw)],["Ligand types / waters",`${S.lig} / ${S.wat}`]].filter(Boolean);
+  const lp=CP.map((q,i)=>[q.p?q.p.n:0,i]).sort((a,b)=>b[0]-a[0])[0][1],lc=ST.chains[lp],lpp=CP[lp].p;
+  const body=`<h2>1. Overview</h2><table>${ov.map(r=>`<tr><th style="width:34%">${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>
+  <h2>2. Cartoon representation</h2><div class="fig"><img src="${png}" alt="Cartoon"><div class="cap">Cartoon of ${esc(label)}: helices red, strands amber, loops green. Secondary structure from ${esc(ST.ssSrc)}.</div></div>
+  <h2>3. Sequences and physicochemical properties</h2><table><tr><th>Chain</th><th>Length</th><th>Mass (kDa)</th><th>pI</th><th>GRAVY</th><th>Charge pH 7.4</th><th>ε280</th><th>H / E / C (%)</th></tr>${ST.chains.map((c,i)=>{const q=CP[i],p=q.p;return`<tr><td>${esc(c.id)}</td><td>${c.seq.length}</td><td>${p?(p.mw/1000).toFixed(2):"–"}</td><td>${p?p.pI.toFixed(2):"–"}</td><td>${p?p.gravy.toFixed(3):"–"}</td><td>${p?p.z74.toFixed(1):"–"}</td><td>${p?p.eo:"–"}</td><td>${q.h.toFixed(0)} / ${q.e.toFixed(0)} / ${q.c.toFixed(0)}</td></tr>`}).join("")}</table>
+  ${ST.chains.map(c=>`<p><b>Chain ${esc(c.id)}</b></p><p class="seq">${c.seq.replace(/(.{10})/g,"$1 ")}</p>`).join("")}
+  <h2>4. Secondary structure</h2><p>Source: ${esc(ST.ssSrc)}. Helix ${S.h.toFixed(1)}%, strand ${S.e.toFixed(1)}%, loop/coil ${S.c.toFixed(1)}% of ${S.n} residues (${S.nH} helices, ${S.nE} strands).</p>
+  <div class="fig">${STFIG.ssd.svg}</div><table><tr><th>Chain</th><th>Type</th><th>Start</th><th>End</th><th>Length</th></tr>${ST.chains.flatMap(c=>ssSegs(c).filter(s=>s.t!=="C").map(s=>`<tr><td>${esc(s.ch)}</td><td>${SSN[s.t]}</td><td>${s.s}</td><td>${s.e}</td><td>${s.len}</td></tr>`)).slice(0,300).join("")}</table>
+  <h2>5. Geometry and ${mdl?"model confidence":"B-factors"}</h2><table><tr><th>Radius of gyration (Cα)</th><td>${S.rg.toFixed(2)} Å</td><th>Mean ${mdl?"pLDDT":"B-factor"}</th><td>${S.mb.toFixed(2)}</td></tr><tr><th>Ramachandran, approx. favoured*</th><td>${rm.fav.toFixed(1)}%</td><th>Approx. allowed*</th><td>${rm.allowed.toFixed(1)}%</td></tr></table>
+  <p class="cap">*Non-Gly, non-Pro residues (n = ${rm.ng}) inside approximate elliptical regions; for illustration only. Gly: ${rm.gly}, Pro: ${rm.pro}.</p>
+  <div class="fig">${STFIG.ssb.svg}</div><div class="fig">${STFIG.rama.svg}</div><div class="fig">${STFIG.dist.svg}</div>
+  ${lpp?`<h2>6. Sequence-based analysis of chain ${esc(lc.id)}</h2><div class="fig">${figComp(lpp)}</div>${lc.seq.length>=9?`<div class="fig">${figHydro(lc.seq)}</div>`:""}<div class="fig">${figCharge(lpp)}</div>`:""}
+  <h2>7. Methods</h2><p>${mdl?`The model was obtained from ${esc(MODELSRC||"a structure-prediction service")}; the B-factor column is interpreted as pLDDT confidence. `:"Coordinates were read from a PDB-format file (first model, alternate location A). "}Cα radius of gyration is the root-mean-square distance of Cα atoms from their centroid. Backbone φ/ψ dihedrals were computed from N, Cα and C atoms of consecutive residues. Secondary structure was assigned from ${esc(ST.ssSrc)}${ST.ssSrc.indexOf("PDB")===0?"":"; this heuristic uses Cα–Cα distances (i,i+3; i,i+4 for helices; i,i+2; i,i+3 plus a pairing check for strands) and is not equivalent to DSSP"}. Molecular weight, pI (Bjellqvist-style pKa values), GRAVY (Kyte–Doolittle) and ε280 are computed from the sequence of residues with resolved Cα atoms. Ramachandran regions are approximate ellipses (α<sub>R</sub>, β, α<sub>L</sub>) used for illustration.</p>`;
+  return docHTML("Protein structure report: "+label,body,[...(mdl?(/esm/i.test(MODELSRC)?["esm"]:["af","afdb"]):["pdb"]),"kd","bj","rama",...(ST.ssSrc.indexOf("PDB")===0?[]:["psea"])]);
+}
+async function allZip(btn){
+  const t0=btn.innerHTML;btn.textContent="Building ZIP…";
+  const files=[],enc=new TextEncoder(),add=(n,t)=>files.push({name:n,data:t instanceof Uint8Array?t:enc.encode(t)});
+  add(label+"_report.html",structReportHTML());if(RAW)add(label+".pdb",RAW);
+  add("residues.csv",residuesCSV());add("chains.csv",chainsCSV());add("ss_segments.csv",segsCSV());add("summary.json",summaryJSON());add("sequences.fasta",ST.chains.map((_,i)=>fasta(i)).join(""));
+  files.push({name:"cartoon.png",data:await blobBytes(await new Promise(r=>cartoonCanvas(2700).toBlob(r,"image/png")))});
+  for(const[k,f]of Object.entries(STFIG)){add(`figures/${k}.svg`,f.svg);try{files.push({name:`figures/${k}.png`,data:await blobBytes(await svgPng(f.svg,4))})}catch(e){}}
+  download(label+"_package.zip",makeZip(files));btn.innerHTML=t0;
+}
+function showStructure(P,lab,txt,kind){
   const cas=P.chains.flatMap(c=>c.res);
   if(!cas.length){setStatus("No protein atoms found. This tool reads PDB-format files (not mmCIF).",true);return}
-  ST=P;label=lab;RAW=txt||"";V=buildV(P);sel=[];zoom=1;ry=.5;rx=.25;
+  assignSS(P);ST=P;label=lab;RAW=txt||"";KIND=kind||"exp";META=null;MODELSRC=kind==="model"?lab:"";STFIG={};
+  V=buildV(P);sel=[];zoom=1;ry=.5;rx=.25;mode=KIND==="model"?"b":"s";$("#tkMode").value=mode;
   const n=cas.length,cx=cas.reduce((s,r)=>s+r.a.CA[0],0)/n,cy=cas.reduce((s,r)=>s+r.a.CA[1],0)/n,cz=cas.reduce((s,r)=>s+r.a.CA[2],0)/n;
   const rg=Math.sqrt(cas.reduce((s,r)=>s+(r.a.CA[0]-cx)**2+(r.a.CA[1]-cy)**2+(r.a.CA[2]-cz)**2,0)/n);
-  const mb=cas.reduce((s,r)=>s+r.b,0)/n,nh=cas.filter(r=>P.hel.has(r.ch+r.rs)).length,ns=cas.filter(r=>P.sht.has(r.ch+r.rs)).length,hasSS=P.hel.size+P.sht.size>0;
-  const mw=P.chains.reduce((s,c)=>{const p=props(c.seq);return s+(p?p.mw:0)},0),lg=Object.keys(P.lig);
+  let b=cas.reduce((s,r)=>s+r.b,0)/n;if(KIND==="model"&&b<=1.0001)b*=100;
+  const all=P.chains.flatMap(c=>c.ss),nh=all.filter(t=>t==="H").length,ne=all.filter(t=>t==="E").length,lg=Object.keys(P.lig);
+  CP=P.chains.map(c=>{const p=props(c.seq),m=c.ss.length;return{p,h:pct(c.ss.filter(t=>t==="H").length,m),e:pct(c.ss.filter(t=>t==="E").length,m),c:pct(c.ss.filter(t=>t==="C").length,m)}});
+  PP=phipsi(P);const rm=ramaStats(PP);
+  STATS={nch:P.chains.length,n,atoms:P.atoms,mw:CP.reduce((s,q)=>s+(q.p?q.p.mw:0),0),rg,mb:b,h:pct(nh,n),e:pct(ne,n),c:pct(n-nh-ne,n),wat:P.wat,lig:lg.length,nH:P.chains.reduce((s,c)=>s+ssSegs(c).filter(g=>g.t==="H").length,0),nE:P.chains.reduce((s,c)=>s+ssSegs(c).filter(g=>g.t==="E").length,0)};
   $("#tkStruct").hidden=false;
-  $("#tkTiles").innerHTML=tl([[P.chains.length,"Chains"],[n,"Residues"],[P.atoms.toLocaleString(),"Atoms"],[kda(mw),"Mol. weight"],[rg.toFixed(1)+" Å","Radius of gyration"],[mb.toFixed(1),"Mean B-factor"],[hasSS?(nh/n*100).toFixed(0)+"%":"n/a","Helix"],[hasSS?(ns/n*100).toFixed(0)+"%":"n/a","β-sheet"],[lg.length,"Ligand types"],[P.wat,"Waters"]]);
+  $("#tkTiles").innerHTML=tl([[STATS.nch,"Chains"],[n,"Residues"],[P.atoms.toLocaleString(),"Atoms"],[kda(STATS.mw),"Mol. weight"],[rg.toFixed(1)+" Å","Radius of gyration"],[b.toFixed(1),KIND==="model"?"Mean pLDDT":"Mean B-factor"],
+    [STATS.h.toFixed(0)+"%","α-helix"],[STATS.e.toFixed(0)+"%","β-strand"],[STATS.c.toFixed(0)+"%","Loop / coil"],[STATS.nH+" / "+STATS.nE,"Helices / strands"],[rm.ng?rm.fav.toFixed(0)+"%":"n/a","Rama. favoured (approx.)"],[lg.length,"Ligand types"],[P.wat,"Waters"]])+
+    `<div class="muted small">Secondary structure: ${esc(P.ssSrc)}.</div>`;
   $("#tkLig").innerHTML=lg.length?lg.map(k=>`<button type="button" style="cursor:default">${esc(k)} <small>×${P.lig[k].size}</small></button>`).join(""):"";
-  $("#tkChains").innerHTML=`<div class="pnote">Chains · sequences</div>`+P.chains.map((c,i)=>{const p=props(c.seq);
-    return`<div class="tk-ch"><b>Chain ${esc(c.id)}</b><span class="muted small">${c.seq.length} aa${p?` · ${kda(p.mw)} · pI ${p.pI.toFixed(2)}`:""}</span><span class="tk-sq">${esc(c.seq)}</span>
-    <button class="pcopy" data-a="an" data-i="${i}">Analyze</button><button class="pcopy" data-a="fa" data-i="${i}">FASTA</button><button class="pcopy" data-a="cp" data-i="${i}">Copy</button></div>`}).join("")+`<button class="pcopy" data-a="fall">Download all chains (FASTA)</button>`;
-  const pp=phipsi(P);drawRama($("#tkRama"),pp);$("#tkRamaN").textContent=`${pp.length} residues plotted · Gly orange, Pro purple · shaded ellipses mark approximate α / β / left-handed regions`;
+  $("#tkChains").innerHTML=`<div class="pnote">Chains · sequences</div>`+P.chains.map((c,i)=>{const q=CP[i],p=q.p;
+    return`<div class="tk-ch"><b>Chain ${esc(c.id)}</b><span class="muted small">${c.seq.length} aa${p?` · ${kda(p.mw)} · pI ${p.pI.toFixed(2)}`:""} · H ${q.h.toFixed(0)}% E ${q.e.toFixed(0)}% C ${q.c.toFixed(0)}%</span><span class="tk-sq">${esc(c.seq)}</span>
+    <button class="pcopy" data-a="an" data-i="${i}">Analyze</button><button class="pcopy" data-a="fa" data-i="${i}">FASTA</button><button class="pcopy" data-a="cp" data-i="${i}">Copy</button></div>`}).join("");
+  const ramaCap=`${rm.n} residues; approx. favoured ${rm.fav.toFixed(1)}% and allowed ${rm.allowed.toFixed(1)}% (non-Gly/Pro, n=${rm.ng}). Shaded regions are approximate; validate with MolProbity.`;
+  $("#tkFigs").innerHTML=figCard("ss_confidence","Per-residue profile + secondary structure",figSSB(P),KIND==="model"?"pLDDT per residue with the secondary-structure track below.":"B-factor per residue with the secondary-structure track below.",true)+
+    figCard("ss_diagram","Secondary-structure diagram",figSSD(P),"Helices (red), strands (amber arrows) and loops (green) mapped onto the sequence.",true)+
+    figCard("ramachandran","Ramachandran plot",figRama(PP),ramaCap,true)+
+    figCard("distance_map","Cα–Cα distance map",figDist(P),"Pairwise Cα distances; dark blue = close contacts. Dashed lines mark chain boundaries.",true);
+  $("#tkDl").innerHTML=dlBar([["Full report (HTML)",()=>openHTML(structReportHTML())],["Print / PDF",()=>openHTML(structReportHTML(),true)],["Everything (ZIP)",(b)=>allZip(b)],
+    ...(RAW?[["Structure (PDB)",()=>download(label+".pdb",RAW)]]:[]),["Sequences (FASTA)",()=>download(label+".fasta",P.chains.map((_,i)=>fasta(i)).join(""))],["Residues (CSV)",()=>download(label+"_residues.csv",residuesCSV())],["Chains (CSV)",()=>download(label+"_chains.csv",chainsCSV())],["SS segments (CSV)",()=>download(label+"_ss_segments.csv",segsCSV())],["Summary (JSON)",()=>download(label+"_summary.json",summaryJSON())],["Cartoon image (PNG)",exportCartoon]]);
   fillSelects();infoTxt();setStatus(`Loaded ${lab}`);kick();
 }
-function setStatus(t,bad){const s=$("#tkStatus");s.textContent=t;s.style.color=bad?"#ff8a8a":""}
 async function loadId(id){
   id=id.trim().toUpperCase();
   if(!/^[0-9][A-Z0-9]{3}$/.test(id)){setStatus("A PDB ID has 4 characters, e.g. 1UBQ.",true);return}
@@ -1510,9 +1892,10 @@ async function loadId(id){
     const r=await fetch(`https://files.rcsb.org/view/${id}.pdb`);
     if(!r.ok)throw new Error(r.status===404?"No PDB-format file for this ID (very large or new entries are mmCIF only). Download a .pdb file and use Upload.":"RCSB returned "+r.status);
     const T=await r.text();showStructure(parsePDB(T),id,T);$("#tkId").value=id;
-    fetch(`https://data.rcsb.org/rest/v1/core/entry/${id}`).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
+    fetch(`https://data.rcsb.org/rest/v1/core/entry/${id}`).then(r=>r.ok?r.json():null).then(j=>{if(!j||label!==id)return;
       const res=j.rcsb_entry_info&&j.rcsb_entry_info.resolution_combined,m=(j.exptl&&j.exptl[0]&&j.exptl[0].method)||"",dep=((j.rcsb_accession_info||{}).deposit_date||"").slice(0,10);
-      $("#tkMeta").innerHTML=`<b>${esc((j.struct||{}).title||id)}</b><div class="muted small">${esc(m)}${res?" · "+res[0]+" Å":""}${dep?" · deposited "+esc(dep):""} · <a class="rlink" href="https://www.rcsb.org/structure/${id}" target="_blank" rel="noopener noreferrer">RCSB page</a></div>`}).catch(()=>{});
+      META={id,title:(j.struct||{}).title||id,method:m,res:res?res[0]:null,dep};
+      $("#tkMeta").innerHTML=`<b>${esc(META.title)}</b><div class="muted small">${esc(m)}${res?" · "+res[0]+" Å":""}${dep?" · deposited "+esc(dep):""} · <a class="rlink" href="https://www.rcsb.org/structure/${id}" target="_blank" rel="noopener noreferrer">RCSB page</a></div>`}).catch(()=>{});
   }catch(e){setStatus(e.message&&e.message!=="Failed to fetch"?e.message:"Could not reach RCSB. Check your connection, or upload a .pdb file.",true)}
 }
 /* ---- extra tools: MSA, superimposition, search and prediction ---- */
@@ -1559,7 +1942,7 @@ function superimpose(A,B,how){
   let T=kabsch(pairs.map(pb),pairs.map(pa));const rmsAll=rms(T,pairs);let core=pairs;
   for(const c of[4,3,2.5,2.5]){const keep=pairs.filter(p=>dist(T,p)<=c);if(keep.length<Math.max(3,.2*pairs.length))break;core=keep;T=kabsch(core.map(pb),core.map(pa))}
   const L=sb.length,d0=L>21?1.24*Math.cbrt(L-15)-1.8:.5,tm=pairs.reduce((s,p)=>s+1/(1+(dist(T,p)/d0)**2),0)/L;
-  return{T,n:pairs.length,core:core.length,rmsAll,rmsCore:rms(T,core),tm,ident,la:sa.length,lb:sb.length};
+  return{T,pairs,sa,sb,n:pairs.length,core:core.length,rmsAll,rmsCore:rms(T,core),tm,ident,la:sa.length,lb:sb.length};
 }
 /* ---- multiple sequence alignment (progressive: pairwise identity -> UPGMA tree -> profile merging) ---- */
 function parseFasta(t){
@@ -1605,31 +1988,6 @@ function msa(seqs){
   return{rows,ident:cn?sum/cn:1};
 }
 const MCLS={};[["AVLIMC","A"],["FWY","B"],["KRH","C"],["DE","D"],["STNQ","E"],["G","F"],["P","G"]].forEach(([s,c])=>[...s].forEach(a=>MCLS[a]=c));
-function renderMsa(names,rows,meanId,el){
-  const L=rows[0].length,n=rows.length,cons=[],cf=[];let full=0;
-  for(let c=0;c<L;c++){const m={};let g=0;for(const r of rows){const x=r[c];if(x==="-")g++;else m[x]=(m[x]||0)+1}
-    const mx=Math.max(0,...Object.values(m));cf.push(mx/n);const s=g===0&&mx===n?"*":mx/n>=.8?":":" ";cons.push(s);if(s==="*")full++}
-  const nw=Math.min(14,Math.max(...names.map(s=>s.length)));let out="";
-  for(let k=0;k<L;k+=60){
-    rows.forEach((r,i)=>{out+=esc(names[i].padEnd(nw))+" "+[...r.slice(k,k+60)].map(ch=>ch==="-"?'<span class="mg">-</span>':`<span class="m${MCLS[ch]||"H"}">${ch}</span>`).join("")+"\n"});
-    out+=" ".repeat(nw)+" "+cons.slice(k,k+60).join("")+"\n\n"}
-  el.innerHTML=tl([[n,"Sequences"],[L,"Alignment length"],[(full/L*100).toFixed(1)+"%","Fully conserved"],[(meanId*100).toFixed(1)+"%","Mean pairwise identity"]])+
-    (L>=5?`<div class="pnote">Conservation (share of sequences with the most common residue, smoothed)</div><canvas class="tk-line" id="cM"></canvas>`:"")+
-    `<div class="tk-aln">${out.trimEnd()}</div><div class="muted small mt-2">* fully conserved · : at least 80% identical · progressive alignment with BLOSUM62, best for related sequences</div>`;
-  if(L>=5){const sm=cf.map((_,i)=>{let s=0,k=0;for(let d=-2;d<=2;d++)if(cf[i+d]!==undefined){s+=cf[i+d];k++}return s/k});
-    lineChart($("#cM",el),sm,{x0:1,x1:L,y0:0,y1:1,yt:[0,.5,1],xt:ticks(1,L)})}
-}
-/* ---- overlay viewer for superimposed structures ---- */
-function drawOv(){
-  const cv=$("#tkCv2");if(!cv||!OV)return;const x=cv.getContext("2d"),W=cv.width,H=cv.height;x.clearRect(0,0,W,H);
-  if(!ovS.drag)ovS.ry+=.005;
-  const cs=Math.cos(ovS.ry),sn=Math.sin(ovS.ry),ct=Math.cos(ovS.rx),st=Math.sin(ovS.rx),s=Math.min(W,H)/2/OV.R*.88*ovS.zoom;
-  for(const p of OV.pts){const x1=p.x*cs-p.z*sn,z1=p.x*sn+p.z*cs;p.sx=W/2+x1*s;p.sy=H/2+(p.y*ct-z1*st)*s;p.sz=(p.y*st+z1*ct)/OV.R}
-  const B=OV.segs.slice();if(B.length<12000)B.sort((a,b)=>OV.pts[a[0]].sz+OV.pts[a[1]].sz-OV.pts[b[0]].sz-OV.pts[b[1]].sz);
-  x.lineCap="round";const k=W/900;
-  for(const[i,j]of B){const a=OV.pts[i],b=OV.pts[j],d=((a.sz+b.sz)/2+1)/2;
-    x.strokeStyle=(a.w?"rgba(255,78,205,":"rgba(0,229,255,")+(.3+.7*d).toFixed(2)+")";x.lineWidth=(1.2+2*d)*Math.max(.7,ovS.zoom)*k;x.beginPath();x.moveTo(a.sx,a.sy);x.lineTo(b.sx,b.sy);x.stroke()}
-}
 async function fetchPdbText(id){
   id=id.trim().toUpperCase();if(!/^[0-9][A-Z0-9]{3}$/.test(id))throw new Error("A PDB ID has 4 characters, e.g. 1UBQ.");
   const r=await fetch(`https://files.rcsb.org/view/${id}.pdb`);
@@ -1641,7 +1999,7 @@ function initExtra(M,setTab){
   const st=(el,t,bad)=>{el.textContent=t;el.style.color=bad?"#ff8a8a":""};
   const lk=(u,t)=>`<a class="rlink" href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
   const getQ=()=>cleanSeq($("#tkQ").value);
-  const useModel=(T,lab,msg)=>{const P=parsePDB(T);showStructure(P,lab,T);if(!ST||ST!==P)return false;mode="b";$("#tkMode").value="b";setTab("s");setStatus(msg);return true};
+  const useModel=(T,lab,msg)=>{const P=parsePDB(T);showStructure(P,lab,T,"model");if(!ST||ST!==P)return false;mode="b";$("#tkMode").value="b";setTab("s");setStatus(msg);return true};
   /* ----- MSA ----- */
   $("#tkMfill").onclick=()=>{if(!ST){$("#tkMo2").innerHTML='<p class="muted">Load a structure in the Structure tab first.</p>';return}$("#tkMsa").value=ST.chains.map((_,i)=>fasta(i)).join("")};
   $("#tkMrun").onclick=()=>{
@@ -1649,8 +2007,7 @@ function initExtra(M,setTab){
     if(S.length<2){o.innerHTML='<p class="muted">Enter at least two sequences in FASTA format.</p>';return}
     if(S.length>20||S.some(s=>s.seq.length>600)){o.innerHTML='<p class="muted">Please use at most 20 sequences of up to 600 residues each.</p>';return}
     o.innerHTML='<p class="muted">Aligning…</p>';
-    setTimeout(()=>{const r=msa(S);MSAR={names:S.map(s=>s.name),rows:r.rows};renderMsa(MSAR.names,r.rows,r.ident,o);$("#tkMdl").hidden=false},30)};
-  $("#tkMdl").onclick=()=>{if(MSAR)download("alignment.fasta",MSAR.names.map((n,i)=>`>${n}\n${MSAR.rows[i].replace(/(.{60})/g,"$1\n").trim()}\n`).join(""))};
+    setTimeout(()=>{const r=msa(S);MSAR={names:S.map(s=>s.name),rows:r.rows};renderMsa(S.map(x=>x.name),r.rows,r.ident,o)},30)};
   /* ----- superimposition ----- */
   const setSlot=(k,P,lab,txt)=>{SL[k]={P,lab,txt};$("#tkC"+k).innerHTML=P.chains.map((c,i)=>`<option value="${i}">${esc(lab)} · chain ${esc(c.id)} (${c.seq.length} aa)</option>`).join("");st($("#tkS"+k),`${lab}: ${P.chains.length} chain(s) loaded`)};
   M.addEventListener("click",async e=>{
@@ -1664,23 +2021,33 @@ function initExtra(M,setTab){
     r.onload=()=>{const T=String(r.result),P=parsePDB(T);if(!P.chains.length)st($("#tkS"+k),"No protein atoms found (PDB format needed).",true);else setSlot(k,P,f.name.replace(/\.\w+$/,"").slice(0,20),T)};r.readAsText(f);e.target.value=""}));
   $("#tkSrun").onclick=()=>{
     const o=$("#tkSo");if(!SL[1]||!SL[2]){o.innerHTML='<p class="muted">Load both structures first.</p>';return}
-    const A=SL[1].P.chains[+$("#tkC1").value].res,B=SL[2].P.chains[+$("#tkC2").value].res;
+    const c1=SL[1].P.chains[+$("#tkC1").value],c2=SL[2].P.chains[+$("#tkC2").value],A=c1.res,B=c2.res;
     if(A.length>2500||B.length>2500){o.innerHTML='<p class="muted">Please choose chains under 2,500 residues.</p>';return}
     o.innerHTML='<p class="muted">Superimposing…</p>';
     setTimeout(()=>{
-      const r=superimpose(A,B,$("#tkSm").value);
+      const how=$("#tkSm").value,r=superimpose(A,B,how);
       if(!r){o.innerHTML='<p class="muted">Fewer than 3 matching residues found. Try the other matching mode.</p>';return}
-      SUP={r,A,B};
-      o.innerHTML=tl([[r.n,"Aligned residue pairs"],[r.rmsAll.toFixed(2)+" Å","RMSD (all pairs)"],[r.rmsCore.toFixed(2)+" Å","RMSD (core, "+r.core+" pairs)"],[r.tm.toFixed(2),"TM-score (approx.)"],...(r.ident!==null?[[(r.ident*100).toFixed(0)+"%","Sequence identity"]]:[])])+
-        `<div class="muted small">Core RMSD uses iterative outlier removal. TM-score is approximate, computed from this superposition and normalised by structure 2 (${r.lb} residues). Sequence-based matching suits related proteins; for distant folds use Foldseek.</div>`;
-      const ca=A.map(x=>x.a.CA),n=ca.length,c=[0,1,2].map(a=>ca.reduce((s,p)=>s+p[a],0)/n),pts=[],segs=[];
-      const add=(arr,w)=>{let prev=-1,pp=null;for(const p of arr){pts.push({x:p[0]-c[0],y:p[1]-c[1],z:p[2]-c[2],w});const i=pts.length-1;if(prev>=0&&Math.hypot(p[0]-pp[0],p[1]-pp[1],p[2]-pp[2])<4.6)segs.push([prev,i]);prev=i;pp=p}};
+      const n1=`${SL[1].lab} chain ${c1.id}`,n2=`${SL[2].lab} chain ${c2.id}`;SUP={r,A,B,n1,n2};
+      const dev=r.pairs.map(p=>{const q=applyT(r.T,r.sb[p[1]].a.CA),a=r.sa[p[0]].a.CA;return{rs:r.sa[p[0]].rs,rsB:r.sb[p[1]].rs,d:Math.hypot(q[0]-a[0],q[1]-a[1],q[2]-a[2])}});
+      const fig=figDev(dev,r),ca=A.map(x=>x.a.CA),nA=ca.length,cc=[0,1,2].map(a=>ca.reduce((s,p)=>s+p[a],0)/nA),pts=[],segs=[];
+      const add=(arr,w)=>{let prev=-1,pp=null;for(const p of arr){pts.push({x:p[0]-cc[0],y:p[1]-cc[1],z:p[2]-cc[2],w});const i=pts.length-1;if(prev>=0&&Math.hypot(p[0]-pp[0],p[1]-pp[1],p[2]-pp[2])<4.6)segs.push([prev,i]);prev=i;pp=p}};
       add(ca,0);add(B.map(x=>applyT(r.T,x.a.CA)),1);
-      OV={pts,segs,R:Math.max(10,...pts.map(p=>Math.hypot(p.x,p.y,p.z)))};ovS.zoom=1;
-      $("#tkOvW").hidden=false;$("#tkOvN").hidden=false;$("#tkSdl").hidden=false;kick()},30)};
-  $("#tkSdl").onclick=()=>{if(!SUP)return;let i=0;const L=[];
-    SUP.A.forEach(r=>L.push(pdbLine(++i,r,"A",r.a.CA)));L.push("TER");SUP.B.forEach(r=>L.push(pdbLine(++i,r,"B",applyT(SUP.r.T,r.a.CA))));L.push("END");download("superimposed_CA.pdb",L.join("\n")+"\n")};
-  const cv2=$("#tkCv2");
+      OV={pts,segs,R:Math.max(10,...pts.map(p=>Math.hypot(p.x,p.y,p.z))),names:[n1,n2]};ovS.zoom=1;
+      const pairPdb=()=>{let i=0;const L=[];A.forEach(x=>L.push(pdbLine(++i,x,"A",x.a.CA)));L.push("TER");B.forEach(x=>L.push(pdbLine(++i,x,"B",applyT(r.T,x.a.CA))));L.push("END");return L.join("\n")+"\n"};
+      const tj=()=>JSON.stringify({reference:n1,moving:n2,matching:how==="s"?"sequence alignment (BLOSUM62, global)":"residue number",aligned_pairs:r.n,core_pairs:r.core,rmsd_all_pairs_A:+r.rmsAll.toFixed(3),rmsd_core_A:+r.rmsCore.toFixed(3),tm_score_approx:+r.tm.toFixed(3),sequence_identity:r.ident,
+        transform:"x' = R (x - cp) + cq applied to structure 2 coordinates",R:r.T.R,cp:r.T.cp,cq:r.T.cq},null,2);
+      const ovPng=()=>{const c=document.createElement("canvas");c.width=2700;c.height=1440;paintOv(c,true);return c};
+      const rep=()=>docHTML("Structural superposition report",`<h2>1. Summary</h2><table><tr><th>Reference (structure 1)</th><td>${esc(n1)} (${r.la} residues)</td></tr><tr><th>Moving (structure 2)</th><td>${esc(n2)} (${r.lb} residues)</td></tr><tr><th>Residue matching</th><td>${how==="s"?"Global sequence alignment (BLOSUM62)":"Identical residue numbers"}${r.ident!==null?`, identity ${(r.ident*100).toFixed(1)}%`:""}</td></tr><tr><th>Aligned pairs</th><td>${r.n}</td></tr><tr><th>RMSD, all pairs</th><td>${r.rmsAll.toFixed(2)} Å</td></tr><tr><th>RMSD, core (${r.core} pairs)</th><td>${r.rmsCore.toFixed(2)} Å</td></tr><tr><th>TM-score (approx.)</th><td>${r.tm.toFixed(3)}</td></tr></table>
+        <h2>2. Overlay</h2><div class="fig"><img src="${ovPng().toDataURL("image/png")}" alt="Overlay"><div class="cap">Cα traces: ${esc(n1)} (blue) and ${esc(n2)} (red) after superposition.</div></div><h2>3. Per-residue deviation</h2><div class="fig">${fig}</div>
+        <h2>4. Transformation</h2><p class="cap">x′ = R (x − c<sub>p</sub>) + c<sub>q</sub>, applied to structure 2.</p><table><tr><th>R</th><td>${r.T.R.map(v=>v.map(q=>q.toFixed(5)).join("&nbsp;&nbsp;")).join("<br>")}</td></tr><tr><th>c<sub>p</sub></th><td>${r.T.cp.map(v=>v.toFixed(3)).join(", ")}</td></tr><tr><th>c<sub>q</sub></th><td>${r.T.cq.map(v=>v.toFixed(3)).join(", ")}</td></tr></table>
+        <h2>5. Methods</h2><p>Residue pairs were taken from a global BLOSUM62 sequence alignment or from identical residue numbers. The optimal rotation and translation minimising Cα RMSD was computed with Horn's quaternion method. Core RMSD uses iterative removal of pairs beyond 4, 3 and 2.5 Å. The TM-score is approximate: it is evaluated on this superposition (not optimised over all superpositions) with d<sub>0</sub> = 1.24(L − 15)<sup>1/3</sup> − 1.8 and normalised by the length of structure 2.</p>`,["horn","tm","nw","blosum"]);
+      o.innerHTML=tl([[r.n,"Aligned residue pairs"],[r.rmsAll.toFixed(2)+" Å","RMSD (all pairs)"],[r.rmsCore.toFixed(2)+" Å","RMSD (core, "+r.core+" pairs)"],[r.tm.toFixed(2),"TM-score (approx.)"],...(r.ident!==null?[[(r.ident*100).toFixed(0)+"%","Sequence identity"]]:[])])+
+        `<div class="muted small">Core RMSD uses iterative outlier removal. TM-score is approximate, computed from this superposition and normalised by structure 2 (${r.lb} residues). Sequence-based matching suits related proteins; for distant folds use Foldseek.</div>`+
+        dlBar([["Superimposed pair (Cα PDB)",()=>download("superimposed_CA.pdb",pairPdb())],["Transformation (JSON)",()=>download("superposition.json",tj())],["Deviations (CSV)",()=>download("deviations.csv",csv([["resseq_ref","resseq_moving","distance_A"],...dev.map(d=>[d.rs,d.rsB,d.d.toFixed(3)])]))],["Overlay image (PNG)",()=>ovPng().toBlob(b=>download("overlay.png",b),"image/png")],["Report (HTML)",()=>openHTML(rep())],["Print / PDF",()=>openHTML(rep(),true)]])+
+        `<div class="fig-grid mt-3">${figCard("superposition_deviation","Cα deviation after superposition",fig,"Distance between matched Cα atoms; green dashed line = core RMSD; red points exceed 4 Å.")}</div>`;
+      $("#tkOvW").hidden=false;$("#tkOvN").hidden=false;kick()},30)};
+  
+const cv2=$("#tkCv2");
   cv2.addEventListener("pointerdown",e=>{ovS.drag={x:e.clientX,y:e.clientY};cv2.setPointerCapture(e.pointerId)});
   cv2.addEventListener("pointermove",e=>{const d=ovS.drag;if(!d)return;ovS.ry+=(e.clientX-d.x)*.01;ovS.rx=Math.max(-1.5,Math.min(1.5,ovS.rx+(e.clientY-d.y)*.01));ovS.drag={x:e.clientX,y:e.clientY}});
   cv2.addEventListener("pointerup",()=>{ovS.drag=null});cv2.addEventListener("pointercancel",()=>{ovS.drag=null});
@@ -1701,7 +2068,7 @@ function initExtra(M,setTab){
       const j=await r.json(),hits=j.result_set||[];
       o.innerHTML=`<div class="muted small mb-2">${(j.total_count||hits.length).toLocaleString()} matches · showing top ${hits.length}</div><table><tr><th>Entity</th><th>Identity</th><th>E-value</th><th></th></tr>${hits.map(h=>{
         const id=String(h.identifier||""),pdb=id.slice(0,4),mc=((((h.services||[]).flatMap(x=>x.nodes||[])[0])||{}).match_context||[])[0]||{};
-        return`<tr><td>${lk("https://www.rcsb.org/structure/"+pdb,esc(id))}</td><td>${mc.sequence_identity!=null?(mc.sequence_identity*100).toFixed(0)+"%":"–"}</td><td>${mc.evalue!=null?Number(mc.evalue).toExponential(1):"–"}</td><td><button class="pcopy" data-load="${esc(pdb)}">Load</button></td></tr>`}).join("")}</table>`;
+        return`<tr><td>${lk("https://www.rcsb.org/structure/"+pdb,esc(id))}</td><td>${mc.sequence_identity!=null?(mc.sequence_identity*100).toFixed(0)+"%":"–"}</td><td>${mc.evalue!=null?Number(mc.evalue).toExponential(1):"–"}</td><td><button class="pcopy" data-load="${esc(pdb)}">Load</button></td></tr>`}).join("")}</table>`+dlBar([["Hits (CSV)",()=>download("rcsb_hits.csv",csv([["entity","identity","evalue"],...hits.map(h=>{const mc=((((h.services||[]).flatMap(x=>x.nodes||[])[0])||{}).match_context||[])[0]||{};return[h.identifier,mc.sequence_identity,mc.evalue]})]))]]);
     }catch(err){o.innerHTML=`<p class="muted">${esc(err.message==="Failed to fetch"?"Could not reach RCSB from the browser.":err.message)} ${lk("https://www.rcsb.org/search","Search on rcsb.org")}</p>`}};
   $("#tkEs").onclick=async()=>{
     const s=getQ(),o=$("#tkEo");
@@ -1746,8 +2113,67 @@ function initExtra(M,setTab){
         const tg=String(a.target),af=/^AF-([A-Z0-9]+)-F\d+/.exec(tg),px=/^([0-9][a-z0-9]{3})/i.exec(tg);
         const link=af?lk("https://alphafold.ebi.ac.uk/entry/"+af[1],esc(tg.slice(0,28))):px?lk("https://www.rcsb.org/structure/"+px[1],esc(tg.slice(0,28))):esc(tg.slice(0,28));
         const sid=a.seqId!=null?(a.seqId<=1?a.seqId*100:a.seqId):null;
-        return`<tr><td>${link}</td><td>${a.prob!=null?Number(a.prob).toFixed(2):"–"}</td><td>${a.eval!=null?Number(a.eval).toExponential(1):"–"}</td><td>${sid!=null?sid.toFixed(0)+"%":"–"}</td><td>${esc(a.taxName||"")}</td><td>${px&&!af?`<button class="pcopy" data-load="${esc(px[1].toUpperCase())}">Load</button>`:""}</td></tr>`}).join("")}</table>`;
+        return`<tr><td>${link}</td><td>${a.prob!=null?Number(a.prob).toFixed(2):"–"}</td><td>${a.eval!=null?Number(a.eval).toExponential(1):"–"}</td><td>${sid!=null?sid.toFixed(0)+"%":"–"}</td><td>${esc(a.taxName||"")}</td><td>${px&&!af?`<button class="pcopy" data-load="${esc(px[1].toUpperCase())}">Load</button>`:""}</td></tr>`}).join("")}</table>`+dlBar([["Hits (CSV)",()=>download("foldseek_hits.csv",csv([["target","prob","evalue","seq_identity","organism"],...al.map(a=>[a.target,a.prob,a.eval,a.seqId,a.taxName])]))]]);
     }catch(err){fail(err.message==="Failed to fetch"?"Could not reach Foldseek from the browser.":err.message)}};
+}
+/* ---- MSA figures and output ---- */
+function msaFig(names,rows){
+  const L=rows[0].length,n=rows.length,cw=10,rh=15,per=60,nw=Math.min(14,Math.max(...names.map(s=>s.length))),lx=10,gx=lx+nw*6.9+10;
+  const cf=[],cons=[];let full=0;
+  for(let c=0;c<L;c++){const m={};let g=0;for(const r of rows){const x=r[c];if(x==="-")g++;else m[x]=(m[x]||0)+1}const mx=Math.max(0,...Object.values(m));cf.push(mx/n);const sy=g===0&&mx===n?"*":mx/n>=.8?":":" ";cons.push(sy);if(sy==="*")full++}
+  const blocks=Math.ceil(L/per),bh=n*rh+34,W=gx+per*cw+56,H=44+blocks*bh+38,acc=rows.map(()=>0);
+  let s=`<text x="10" y="20" font-size="14" font-weight="700">Multiple sequence alignment</text>`;
+  for(let b=0;b<blocks;b++){
+    const k=b*per,y0=36+b*bh,e=Math.min(L,k+per);
+    rows.forEach((r,i)=>{const y=y0+i*rh;s+=`<text x="${lx}" y="${y+11}" font-size="11" font-family="Courier New, monospace" fill="#111">${esc(names[i])}</text>`;
+      for(let c=k;c<e;c++){const ch=r[c],x=gx+(c-k)*cw;if(ch==="-")s+=`<text x="${x+cw/2}" y="${y+11}" font-size="11" font-family="Courier New, monospace" text-anchor="middle" fill="#94a3b8">-</text>`;
+        else{acc[i]++;s+=`<rect x="${x}" y="${y}" width="${cw}" height="${rh}" fill="${AABG[AAC[ch]]||"#e2e8f0"}"/><text x="${x+cw/2}" y="${y+11}" font-size="11" font-family="Courier New, monospace" text-anchor="middle" fill="#111">${ch}</text>`}}
+      s+=`<text x="${gx+per*cw+6}" y="${y+11}" font-size="10" fill="#64748b">${acc[i]}</text>`});
+    const yb=y0+n*rh;
+    for(let c=k;c<e;c++){const x=gx+(c-k)*cw;if(cons[c]!==" ")s+=`<text x="${x+cw/2}" y="${yb+12}" font-size="11" text-anchor="middle" fill="#334155">${cons[c]}</text>`;s+=`<rect x="${x+1}" y="${yb+30-cf[c]*14}" width="${cw-2}" height="${cf[c]*14}" fill="${cons[c]==="*"?"#2563eb":"#93b4f0"}"/>`}
+    s+=`<text x="${lx}" y="${yb+26}" font-size="10" fill="#64748b">Conservation</text>`;
+  }
+  let lgx=10;const ly=H-18;Object.keys(AABG).forEach(k=>{s+=`<rect x="${lgx}" y="${ly}" width="11" height="11" fill="${AABG[k]}" stroke="#94a3b8" stroke-width=".5"/><text x="${lgx+15}" y="${ly+9}" font-size="9.5">${AANAME[k]}</text>`;lgx+=Math.max(70,AANAME[k].length*5.4+22)});
+  return{svg:svgWrap(Math.max(W,lgx+10),H,s,"Multiple sequence alignment"),cf,cons,full};
+}
+function figCons(cf){
+  const L=cf.length,W=680,H=290,sm=cf.map((_,i)=>{let s=0,k=0;for(let d=-2;d<=2;d++)if(cf[i+d]!==undefined){s+=cf[i+d];k++}return s/k});
+  const f=frame({w:W,h:H,x0:1,x1:Math.max(2,L),y0:0,y1:1,yt:[0,.25,.5,.75,1],xl:"Alignment column",yl:"Conservation (most common residue fraction)",title:"Conservation profile"});
+  const pts=sm.map((v,i)=>f.px(i+1)+","+f.py(v)),z=f.py(0);
+  return svgWrap(W,H,f.back+`<polygon points="${f.px(1)},${z} ${pts.join(" ")} ${f.px(L)},${z}" fill="#3b82f6" fill-opacity=".25"/><polyline points="${pts.join(" ")}" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>`+f.front,"Conservation profile");
+}
+const clustalTxt=(names,rows,cons)=>{const nw=Math.max(...names.map(s=>s.length))+2,L=rows[0].length;let o="Multiple sequence alignment (ASPIRE Lab Protein Toolkit; * identical, : >=80% identical)\n\n";for(let k=0;k<L;k+=60){rows.forEach((r,i)=>o+=names[i].padEnd(nw)+r.slice(k,k+60)+"\n");o+=" ".repeat(nw)+cons.slice(k,k+60).join("")+"\n\n"}return o};
+function renderMsa(names,rows,meanId,el){
+  MSAR={names,rows};
+  const m=msaFig(names,rows),L=rows[0].length,n=rows.length,cons=figCons(m.cf);
+  const rep=()=>docHTML("Multiple sequence alignment report",`<h2>1. Summary</h2><table><tr><th>Sequences</th><td>${n}</td><th>Alignment length</th><td>${L}</td></tr><tr><th>Fully conserved columns</th><td>${m.full} (${(m.full/L*100).toFixed(1)}%)</td><th>Mean pairwise identity</th><td>${(meanId*100).toFixed(1)}%</td></tr></table><h2>2. Alignment</h2><div class="fig">${m.svg}</div><h2>3. Conservation</h2><div class="fig">${cons}</div><h2>4. Methods</h2><p>Pairwise global alignments (Needleman–Wunsch, BLOSUM62, linear gap penalty −6) gave pairwise identities (matches over the shorter sequence). A UPGMA guide tree built from 1 − identity was used for progressive profile–profile alignment (sum-of-pairs scoring with BLOSUM62). This lightweight progressive method suits related sequences; for divergent sets use dedicated tools such as MAFFT or Clustal Omega.</p>`,["blosum","nw"]);
+  el.innerHTML=tl([[n,"Sequences"],[L,"Alignment length"],[(m.full/L*100).toFixed(1)+"%","Fully conserved"],[(meanId*100).toFixed(1)+"%","Mean pairwise identity"]])+
+    dlBar([["Aligned FASTA",()=>download("alignment.fasta",names.map((nm,i)=>`>${nm}\n${rows[i].replace(/(.{60})/g,"$1\n").trim()}\n`).join(""))],["Alignment (TXT)",()=>download("alignment.txt",clustalTxt(names,rows,m.cons))],
+      ["Conservation (CSV)",()=>download("conservation.csv",csv([["column","fraction_most_common","symbol"],...m.cf.map((v,i)=>[i+1,v.toFixed(3),m.cons[i].trim()])]))],["Report (HTML)",()=>openHTML(rep())],["Print / PDF",()=>openHTML(rep(),true)]])+
+    `<div class="fig-grid mt-3">${figCard("msa_alignment","Multiple sequence alignment",m.svg,"Residues coloured by physicochemical class; bars show per-column conservation (* identical, : at least 80% identical).")}${figCard("msa_conservation","Conservation profile",cons,"Smoothed over a 5-column window.")}</div>
+    <div class="muted small mt-2">Progressive alignment with BLOSUM62; best for related sequences.</div>`;
+}
+/* ---- overlay viewer for superimposed structures (light theme) ---- */
+function paintOv(cv,solid){
+  const x=cv.getContext("2d"),W=cv.width,H=cv.height,k=W/900;
+  if(solid){x.fillStyle="#fff";x.fillRect(0,0,W,H)}else{const g=x.createRadialGradient(W*.5,H*.42,10,W*.5,H*.5,W*.75);g.addColorStop(0,"#ffffff");g.addColorStop(1,"#e6edf8");x.fillStyle=g;x.fillRect(0,0,W,H)}
+  if(!OV)return;
+  const cs=Math.cos(ovS.ry),sn=Math.sin(ovS.ry),ct=Math.cos(ovS.rx),st=Math.sin(ovS.rx),s=Math.min(W,H)/2/OV.R*.82*ovS.zoom;
+  for(const p of OV.pts){const x1=p.x*cs-p.z*sn,z1=p.x*sn+p.z*cs;p.sx=W/2+x1*s;p.sy=H/2+(p.y*ct-z1*st)*s;p.sz=(p.y*st+z1*ct)/OV.R}
+  const B=OV.segs.slice();if(B.length<12000)B.sort((a,b)=>OV.pts[a[0]].sz+OV.pts[a[1]].sz-OV.pts[b[0]].sz-OV.pts[b[1]].sz);
+  x.lineCap="round";x.lineJoin="round";const C=[[37,99,235],[225,29,72]];
+  const sh=(c,d,dk)=>{const m=(1-d)*.5;let r=c[0]+(255-c[0])*m,g=c[1]+(255-c[1])*m,b=c[2]+(255-c[2])*m;if(dk){r*=.55;g*=.55;b*=.55}return`rgb(${r|0},${g|0},${b|0})`};
+  for(const pass of[0,1])for(const[i,j]of B){const a=OV.pts[i],b=OV.pts[j],d=((a.sz+b.sz)/2+1)/2;
+    x.strokeStyle=sh(C[a.w],d,pass===0);x.lineWidth=(2.6+2.2*d)*Math.max(.7,ovS.zoom)*k+(pass===0?2.2*k:0);x.beginPath();x.moveTo(a.sx,a.sy);x.lineTo(b.sx,b.sy);x.stroke()}
+  x.font=`${12*k}px ${FF}`;x.textBaseline="middle";let lx=14*k;const ly=H-18*k;
+  [0,1].forEach(w=>{x.fillStyle=`rgb(${C[w]})`;x.fillRect(lx,ly-6*k,12*k,12*k);x.fillStyle="#1f2a44";x.textAlign="left";x.fillText(OV.names[w],lx+17*k,ly);lx+=17*k+x.measureText(OV.names[w]).width+18*k});
+}
+function drawOv(){const cv=$("#tkCv2");if(!cv||!OV)return;if(!ovS.drag)ovS.ry+=.005;paintOv(cv,false)}
+function figDev(dev,r){
+  const W=680,H=300,xs=dev.map(d=>d.rs),x0=Math.min(...xs),x1=Math.max(x0+1,...xs),y1=Math.max(2,Math.ceil(Math.max(...dev.map(d=>d.d))));
+  const f=frame({w:W,h:H,x0,x1,y0:0,y1,xl:"Residue number (structure 1)",yl:"Cα distance after superposition (Å)",title:"Per-residue deviation"});
+  const pl=dev.map(d=>f.px(d.rs)+","+f.py(d.d)).join(" ");
+  return svgWrap(W,H,f.back+`<line x1="${f.ml}" x2="${W-f.mr}" y1="${f.py(r.rmsCore)}" y2="${f.py(r.rmsCore)}" stroke="#16a34a" stroke-dasharray="5 3"/><text x="${W-f.mr-4}" y="${f.py(r.rmsCore)-4}" font-size="10.5" text-anchor="end" fill="#15803d">core RMSD ${r.rmsCore.toFixed(2)} Å</text><polyline points="${pl}" fill="none" stroke="#93b4f0" stroke-width="1"/>`+dev.map(d=>`<circle cx="${f.px(d.rs)}" cy="${f.py(d.d)}" r="2.2" fill="${d.d>4?"#dc2626":"#2563eb"}"/>`).join("")+f.front,"Per-residue deviation");
 }
 /* ---- modal ---- */
 function build(){
@@ -1764,10 +2190,10 @@ function build(){
  <div class="tk-meta" id="tkMeta"></div>
  <div id="tkStruct" hidden>
   <div class="tk-vwrap"><canvas id="tkCv" width="900" height="520"></canvas></div>
-  <div class="tk-row mt-2"><select id="tkMode" aria-label="Colour mode"><option value="c">Colour: chain</option><option value="r">Colour: N→C rainbow</option><option value="b">Colour: B-factor</option></select><button class="pcopy" data-a="spin">Spin: on</button><button class="pcopy" data-a="lig">Ligands: on</button><button class="pcopy" data-a="rst">Reset view</button></div>
+  <div class="tk-row mt-2"><select id="tkMode" aria-label="Colour mode"><option value="s">Colour: secondary structure</option><option value="c">Colour: chain</option><option value="r">Colour: N→C rainbow</option><option value="b">Colour: B-factor / pLDDT</option></select><select id="tkStyle" aria-label="Style"><option value="c">Cartoon</option><option value="t">Cα trace</option></select><button class="pcopy" data-a="spin">Spin: on</button><button class="pcopy" data-a="lig">Ligands: on</button><button class="pcopy" data-a="rst">Reset view</button><button class="pcopy" data-a="png"><i class="fas fa-image me-1"></i>Image (PNG)</button></div>
   <div class="muted small mt-2" id="tkInfo"></div>
   <div id="tkTiles" class="mt-3"></div><div id="tkLig" class="pub-chips mb-3"></div><div id="tkChains"></div>
-  <div class="pnote">Ramachandran plot (φ / ψ)</div><canvas id="tkRama" class="tk-rama" width="420" height="420"></canvas><div class="muted small" id="tkRamaN"></div>
+  <div class="pnote">Publication-style figures</div><div id="tkFigs" class="fig-grid"></div><div class="pnote">Report &amp; downloads</div><div id="tkDl"></div>
  </div>
 </div>
 <div class="tk-pane" data-p="q" hidden>
@@ -1786,7 +2212,7 @@ function build(){
 <div class="tk-pane" data-p="m" hidden>
  <div class="tk-row mb-2"><button class="pcopy" id="tkMfill">Fill from loaded structure chains</button><span class="muted small">FASTA · 2–20 sequences · up to 600 residues each</span></div>
  <textarea id="tkMsa" rows="8" placeholder="&gt;seq1&#10;MKTAYIAKQR...&#10;&gt;seq2&#10;MKTAYLAKQR..." aria-label="FASTA sequences"></textarea>
- <div class="tk-row mt-2"><button class="pbtn" id="tkMrun">Align</button><button class="pcopy" id="tkMdl" hidden>Download aligned FASTA</button></div>
+ <div class="tk-row mt-2"><button class="pbtn" id="tkMrun">Align</button></div>
  <div id="tkMo2" class="mt-3"></div>
 </div>
 <div class="tk-pane" data-p="p" hidden>
@@ -1794,7 +2220,7 @@ function build(){
   <div class="col-md-6"><div class="pnote">Structure 1 (reference)</div><div class="tk-row"><input id="tkI1" maxlength="4" placeholder="PDB ID" style="width:110px" aria-label="PDB ID 1"><button class="pcopy" data-sl="1" data-k="id">Load</button><label class="pcopy" for="tkU1" style="margin:0;cursor:pointer">Upload</label><input type="file" id="tkU1" accept=".pdb,.ent,.txt" hidden><button class="pcopy" data-sl="1" data-k="cur">Use Structure tab</button></div><select id="tkC1" class="mt-2 w-100" aria-label="Chain 1"></select><div class="muted small mt-1" id="tkS1"></div></div>
   <div class="col-md-6"><div class="pnote">Structure 2 (moved onto 1)</div><div class="tk-row"><input id="tkI2" maxlength="4" placeholder="PDB ID" style="width:110px" aria-label="PDB ID 2"><button class="pcopy" data-sl="2" data-k="id">Load</button><label class="pcopy" for="tkU2" style="margin:0;cursor:pointer">Upload</label><input type="file" id="tkU2" accept=".pdb,.ent,.txt" hidden><button class="pcopy" data-sl="2" data-k="cur">Use Structure tab</button></div><select id="tkC2" class="mt-2 w-100" aria-label="Chain 2"></select><div class="muted small mt-1" id="tkS2"></div></div>
  </div>
- <div class="tk-row mt-3"><select id="tkSm" aria-label="Matching mode"><option value="s">Match residues by sequence alignment</option><option value="n">Match by residue number</option></select><button class="pbtn" id="tkSrun">Superimpose</button><button class="pcopy" id="tkSdl" hidden>Download superimposed pair (Cα PDB)</button></div>
+ <div class="tk-row mt-3"><select id="tkSm" aria-label="Matching mode"><option value="s">Match residues by sequence alignment</option><option value="n">Match by residue number</option></select><button class="pbtn" id="tkSrun">Superimpose</button></div>
  <div id="tkSo" class="mt-3"></div>
  <div class="tk-vwrap mt-2" id="tkOvW" hidden><canvas id="tkCv2" width="900" height="480" style="display:block;width:100%;height:auto;cursor:grab;touch-action:pan-y"></canvas></div>
  <div class="muted small mt-2" id="tkOvN" hidden>Cyan = structure 1 · magenta = structure 2 superimposed onto it. Drag to rotate, scroll to zoom.</div>
@@ -1820,12 +2246,14 @@ function build(){
   M.addEventListener("shown.bs.modal",()=>{modalOpen=true;kick()});M.addEventListener("hidden.bs.modal",()=>{modalOpen=false});
   const setTab=t=>{tab=t;M.querySelectorAll("#tkTabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));M.querySelectorAll(".tk-pane").forEach(p=>p.hidden=p.dataset.p!==t);kick()};
   M.addEventListener("click",e=>{
+    const dlb=e.target.closest("[data-dl]");if(dlb){const f=DL[dlb.dataset.dl];if(f)Promise.resolve(f(dlb)).catch(()=>{dlb.textContent="Failed"});return}
     const tb=e.target.closest("#tkTabs button");if(tb)return setTab(tb.dataset.t);
     const ex=e.target.closest("#tkEx button");if(ex)return loadId(ex.dataset.id);
     if(e.target.closest("#tkLoad"))return loadId($("#tkId").value);
     const b=e.target.closest("[data-a]");if(!b||!ST)return;const a=b.dataset.a,i=+b.dataset.i;
     if(a==="spin"){spin=!spin;b.textContent="Spin: "+(spin?"on":"off")}
     else if(a==="lig"){showLig=!showLig;b.textContent="Ligands: "+(showLig?"on":"off");if(!spin)draw()}
+    else if(a==="png")exportCartoon();
     else if(a==="rst"){ry=.5;rx=.25;zoom=1;sel=[];infoTxt();if(!spin)draw()}
     else if(a==="fa")download(`${label}_${ST.chains[i].id}.fasta`,fasta(i));
     else if(a==="fall")download(`${label}.fasta`,ST.chains.map((_,k)=>fasta(k)).join(""));
@@ -1836,6 +2264,7 @@ function build(){
   $("#tkFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
     r.onload=()=>{const T=String(r.result);showStructure(parsePDB(T),f.name.replace(/\.\w+$/,"").slice(0,24),T)};r.readAsText(f);e.target.value=""});
   $("#tkMode").addEventListener("change",e=>{mode=e.target.value;if(!spin)draw()});
+  $("#tkStyle").addEventListener("change",e=>{vstyle=e.target.value;if(!spin)draw()});
   let cur=null;
   const analyze=()=>{const s=cleanSeq($("#tkSeq").value);$("#tkSeqN").textContent=s.length?s.length+" standard residues":"";cur=renderSeq(s,$("#tkOut"))?s:null;$("#tkMut").hidden=!cur;$("#tkMo").innerHTML=""};
   $("#tkAn").onclick=analyze;
