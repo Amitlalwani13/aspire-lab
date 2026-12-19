@@ -1864,8 +1864,7 @@ window.openToolkit=()=>{build();bootstrap.Modal.getOrCreateInstance($("#tkModal"
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-tk]"))window.openToolkit()});
 })();
 </script>
-</body>
-<!-- ASPIRE Lab Protein Workbench v2
+ <!-- ASPIRE Lab Protein Workbench v2
      INSTALL: paste this whole block just before </body>, AFTER your existing last <script>.
      It replaces the Protein Toolkit button/palette entry with the new workbench (light, publication-style theme).
      Your old toolkit stays reachable inside it via "Legacy tools" (superimpose, mutation scanner, Foldseek API).
@@ -2138,3 +2137,5 @@ function build(){
 window.openToolkit=()=>{build();bootstrap.Modal.getOrCreateInstance($("#pwModal")).show()};
 })();
 </script>
+</body>
+</html>
