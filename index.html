@@ -1864,7 +1864,7 @@ window.openToolkit=()=>{build();bootstrap.Modal.getOrCreateInstance($("#tkModal"
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-tk]"))window.openToolkit()});
 })();
 </script>
- <!-- ASPIRE Lab Protein Workbench v3
+ <!-- ASPIRE Lab Protein Workbench v4
  INSTALL: delete the previous "Protein Workbench v2" block (its <style id="pwcss"> and the <script> after it) and paste this whole file just before </body>, after your last other <script>. The rest of the site is untouched. -->
 <style id="pwcss">
 .pw h6{font:700 1.3rem 'Space Grotesk',sans-serif;color:#fff!important;margin:38px 0 16px;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
@@ -1921,7 +1921,7 @@ const REFS=[
 ["Foldseek (structural search)","van Kempen, M. et al. Nat. Biotechnol. 42, 243-246 (2024)."],
 ["InterPro (domain architecture)","Paysan-Lafosse, T. et al. InterPro in 2025. Nucleic Acids Res. 53, D444-D456 (2025)."],
 ["ESMFold (optional)","Lin, Z. et al. Science 379, 1123-1130 (2023). Labelled as a prediction."],
-["Visualisation","3Dmol.js: Rego, N. & Koes, D. Bioinformatics 31, 1322-1324 (2015). jsPDF, SheetJS. Okabe-Ito colour-blind-safe palette."]];
+["Disorder, moment, motifs","Campen, A. et al. Protein Pept. Lett. 15, 956-963 (2008) (TOP-IDP). Uversky, V.N. et al. Proteins 41, 415-427 (2000). Eisenberg, D. et al. Nature 299, 371-374 (1982). Composition-based estimates, not trained predictors."],["Visualisation","3Dmol.js: Rego, N. & Koes, D. Bioinformatics 31, 1322-1324 (2015). jsPDF, SheetJS. Okabe-Ito colour-blind-safe palette."]];
 let S={},V=null,surf=false,pshow=true,cmode="ss",built=false,chSel=0,noTag=false,UP=null,shapes=[];
 const status=(t,bad)=>{const e=$("#pwSt");e.textContent=t;e.style.color=bad?"#ff8a8a":""};
 const tab=(h,rows,cap)=>rows.length?`<div class="scr"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>${cap?`<div class="small muted mt-2">${cap}</div>`:""}`:"";
@@ -2067,19 +2067,42 @@ async function foldseek(){const o=$("#pwFo");if(!S.pdb){o.innerHTML='<p class="m
    const sid=a.seqId!=null?(a.seqId<=1?a.seqId*100:a.seqId):null;
    return[af?`<a href="https://alphafold.ebi.ac.uk/entry/${af[1]}" target="_blank" rel="noopener">${n}</a>`:px?`<a href="https://www.rcsb.org/structure/${px[1]}" target="_blank" rel="noopener">${n}</a>`:n,esc(a.db||""),a.prob!=null?Number(a.prob).toFixed(2):"–",a.eval!=null?Number(a.eval).toExponential(1):"–",sid!=null?sid.toFixed(0)+"%":"–",esc(a.taxName||"")]}),"Foldseek 3Di/AA structural search against PDB100 and AlphaFold/Swiss-Prot.");buildDl()
  }catch(e){o.innerHTML=`<p class="muted">${esc(e.message==="Failed to fetch"?"Foldseek could not be reached from the browser.":e.message)}</p>`}}
-const DC={domain:"#0072B2",family:"#D55E00",homologous_superfamily:"#009E73",repeat:"#CC79A7",site:"#E69F00",conserved_site:"#E69F00",active_site:"#E69F00",binding_site:"#E69F00",ptm:"#999999"};
+const PAL=["#0072B2","#D55E00","#009E73","#CC79A7","#7B3F98","#2A9D8F","#B5651D","#56B4E9","#E76F51","#6A994E"];
+function domFig(){const D=S.dom,L=S.full.length,m=document.createElement("canvas").getContext("2d");m.font="bold 18px Arial";
+ const X0=250,W=1100,px=v=>X0+(v-1)/Math.max(1,L-1)*W,col={};
+ D.forEach(d=>{if(!col[d.ac])col[d.ac]=/site|ptm/.test(d.ty)?"#E69F00":PAL[Object.keys(col).length%PAL.length]});
+ const LN=[["Families / superfamilies",d=>d.ty==="family"||d.ty==="homologous_superfamily"],["Domains",d=>d.ty==="domain"],["Repeats",d=>d.ty==="repeat"],["Sites & motifs",d=>/site|ptm/.test(d.ty)]],lay=[];let y=120;
+ LN.forEach(([t,f])=>{const it=D.filter(f).sort((a,b)=>a.fr[0][0]-b.fr[0][0]);if(!it.length)return;const rows=[];
+  it.forEach(d=>{const a=d.fr[0][0],b=d.fr[d.fr.length-1][1];d.lab=d.nm.slice(0,40);const tw=m.measureText(d.lab).width,bw=px(b)-px(a);d.inside=bw>tw+14;const ext=d.inside?px(b):px(b)+tw+22;
+   let r=rows.findIndex(e=>e<px(a)-8);if(r<0){r=rows.length;rows.push(0)}rows[r]=ext;d.r=r});
+  lay.push({t,it,y,h:rows.length*46});y+=rows.length*46+24});
+ const tr=[];if(S.af&&S.M)tr.push("Secondary structure","Model confidence (pLDDT)");if(S.hy[9])tr.push("Hydropathy (KD, w9)");
+ const H=y+tr.length*44+110,cv=document.createElement("canvas");cv.width=1500;cv.height=H;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,1500,H);
+ x.fillStyle="#0b2545";x.font="bold 32px Arial";x.textAlign="left";x.fillText(`Domain architecture · ${S.acc||S.id} · ${L} aa · InterPro`,30,46);
+ x.fillStyle="#cfd8e3";x.fillRect(X0,80,W,12);x.fillStyle="#222";x.font="19px Arial";x.textAlign="center";
+ for(let k=0;k<=5;k++){const v=k?Math.round(L*k/5):1;x.fillRect(px(v)-1,92,2,8);x.fillText(v,px(v),120-8)}
+ x.textAlign="right";x.font="bold 20px Arial";x.fillText("N",X0-12,92);x.textAlign="left";x.fillText("C",X0+W+12,92);
+ const rr=(a,b,w,h)=>{x.beginPath();x.roundRect?x.roundRect(a,b,w,h,7):x.rect(a,b,w,h)};
+ lay.forEach((l,li)=>{x.fillStyle=li%2?"#ffffff":"#f3f6fa";x.fillRect(10,l.y-8,1480,l.h+16);x.fillStyle="#0b2545";x.font="bold 20px Arial";x.textAlign="left";x.fillText(l.t,24,l.y+22);
+  l.it.forEach(d=>{const yy=l.y+d.r*46,c=col[d.ac],a0=d.fr[0][0],b0=d.fr[d.fr.length-1][1];
+   if(d.fr.length>1){x.strokeStyle=c;x.lineWidth=2;x.beginPath();x.moveTo(px(a0),yy+14);x.lineTo(px(b0),yy+14);x.stroke()}
+   d.fr.forEach(([a,b])=>{const w=Math.max(6,px(b)-px(a));x.fillStyle=c;rr(px(a),yy,w,28);x.fill();x.strokeStyle="rgba(0,0,0,.35)";x.lineWidth=1.5;x.stroke()});
+   x.font="bold 18px Arial";x.textAlign="left";if(d.inside){x.fillStyle="#fff";x.fillText(d.lab,px(a0)+8,yy+20)}else{x.fillStyle="#111";x.fillText(d.lab,px(b0)+8,yy+20)}})});
+ let ty=y+10;const dw=(v,lw)=>{x.fillRect(px(v),ty,Math.max(1,W/L+.6),lw)};
+ tr.forEach(t=>{x.fillStyle="#0b2545";x.font="bold 18px Arial";x.textAlign="left";x.fillText(t,24,ty+18);x.fillStyle="#eee";x.fillRect(X0,ty,W,26);
+  if(t[0]==="S")S.M.ca.forEach((r,i)=>{x.fillStyle=S.M.ss[i]==="h"?"#D55E00":S.M.ss[i]==="s"?"#0072B2":"#c9c9c9";dw(r.rs,26)});
+  else if(t[0]==="M")S.M.ca.forEach(r=>{const v=r.b;x.fillStyle=v>90?"#0053D6":v>70?"#65CBF3":v>50?"#FFDB13":"#FF7D45";dw(r.rs,26)});
+  else S.hy[9].forEach((v,i)=>{x.fillStyle=v>0?`rgba(213,94,0,${Math.min(1,.15+v/3.5)})`:`rgba(0,114,178,${Math.min(1,.15-v/3.5)})`;dw(i+5,26)});ty+=44});
+ const lg=[];if(S.af&&S.M)lg.push(["#D55E00","Helix"],["#0072B2","Strand"],["#c9c9c9","Loop"],["#0053D6","pLDDT>90"],["#65CBF3","70-90"],["#FFDB13","50-70"],["#FF7D45","<50"]);if(S.hy[9])lg.push(["#D55E00","Hydrophobic"],["#0072B2","Hydrophilic"]);lg.push(["#E69F00","Site / PTM"]);
+ let lx=24;x.font="17px Arial";lg.forEach(([c,t])=>{x.fillStyle=c;x.fillRect(lx,H-44,16,16);x.fillStyle="#222";x.textAlign="left";x.fillText(t,lx+22,H-30);lx+=36+x.measureText(t).width});
+ x.fillStyle="#666";x.font="16px Arial";x.fillText("Bar colour = InterPro entry (one colour per entry); sites in gold. Model tracks use AlphaFold numbering.",24,H-8);return cv}
+function renderDom(){const o=$("#pwDo");o.innerHTML="";const cv=domFig();S.figs.dom=cv;fig(o,cv,"domains");
+ o.insertAdjacentHTML("beforeend",tab(["Entry","Name","Type","Positions"],S.dom.map(d=>[`<a href="https://www.ebi.ac.uk/interpro/entry/InterPro/${d.ac}" target="_blank" rel="noopener">${d.ac}</a>`,esc(d.nm),d.ty.replace(/_/g," "),d.fr.map(f=>f.join("–")).join(", ")])));buildDl()}
 async function domains(acc){const o=$("#pwDo");if(!acc){o.innerHTML='<p class="muted">Domain architecture uses InterPro and needs a UniProt ID as input (e.g. P69905).</p>';return}
  o.innerHTML='<p class="muted">Querying InterPro…</p>';
  try{const r=await fetch(`https://www.ebi.ac.uk/interpro/api/entry/interpro/protein/uniprot/${acc}?page_size=100`);if(r.status===204)throw new Error("No InterPro entries for "+acc);if(!r.ok)throw new Error("InterPro returned "+r.status);
-  const j=await r.json(),L=S.full.length,D=(j.results||[]).map(e=>({ac:e.metadata.accession,nm:e.metadata.name,ty:e.metadata.type,fr:((e.proteins||[])[0]||{}).entry_protein_locations?.flatMap(l=>l.fragments.map(f=>[f.start,f.end]))||[]})).filter(d=>d.fr.length);
-  D.sort((a,b)=>a.fr[0][0]-b.fr[0][0]);S.dom=D;
-  const cv=document.createElement("canvas"),rh=48,Hh=170+D.length*rh;cv.width=1500;cv.height=Hh;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,1500,Hh);
-  const X0=120,W=1000,px=v=>X0+v/L*W;x.font="bold 32px Arial";x.fillStyle="#111";x.textAlign="left";x.fillText(`Domain architecture · ${acc} (${L} aa) · InterPro`,40,48);
-  x.fillStyle="#9a9a9a";x.fillRect(X0,92,W,14);x.font="22px Arial";x.textAlign="center";x.fillStyle="#222";for(let i=0;i<=5;i++){const v=Math.round(L*i/5);x.fillText(v||1,px(v),130)}
-  D.forEach((d,i)=>{const y=150+i*rh,c=DC[d.ty]||"#56B4E9";d.fr.forEach(([a,b])=>{x.fillStyle=c;x.beginPath();x.roundRect?x.roundRect(px(a),y,Math.max(5,px(b)-px(a)),28,6):x.rect(px(a),y,Math.max(5,px(b)-px(a)),28);x.fill()});
-   x.textAlign="left";x.fillStyle="#111";x.font="21px Arial";x.fillText(`${d.nm.slice(0,34)} (${d.ac})`,X0+W+16,y+22)});
-  const ty=[...new Set(D.map(d=>d.ty))];x.font="20px Arial";ty.forEach((t,i)=>{x.fillStyle=DC[t]||"#56B4E9";x.fillRect(40+i*210,Hh-30,18,18);x.fillStyle="#222";x.textAlign="left";x.fillText(t.replace(/_/g," "),64+i*210,Hh-14)});
-  o.innerHTML="";S.figs.dom=cv;fig(o,cv,"domains");o.insertAdjacentHTML("beforeend",tab(["Entry","Name","Type","Positions"],D.map(d=>[`<a href="https://www.ebi.ac.uk/interpro/entry/InterPro/${d.ac}" target="_blank" rel="noopener">${d.ac}</a>`,esc(d.nm),d.ty.replace(/_/g," "),d.fr.map(f=>f.join("–")).join(", ")])));buildDl()
+  const j=await r.json(),D=(j.results||[]).map(e=>({ac:e.metadata.accession,nm:e.metadata.name,ty:e.metadata.type,fr:((e.proteins||[])[0]||{}).entry_protein_locations?.flatMap(l=>l.fragments.map(f=>[f.start,f.end]))||[]})).filter(d=>d.fr.length);
+  if(!D.length)throw new Error("No InterPro entries for "+acc);S.dom=D;renderDom()
  }catch(e){o.innerHTML=`<p class="muted">${esc(e.message==="Failed to fetch"?"InterPro could not be reached from the browser.":e.message)}</p>`}}
 async function afModel(acc){try{const r=await fetch("https://alphafold.ebi.ac.uk/api/prediction/"+acc);if(!r.ok)throw 0;const j=(await r.json())[0];return{pdb:await(await fetch(j.pdbUrl)).text(),af:j}}
  catch(e){const r=await fetch("https://storage.googleapis.com/public-datasets-deepmind-alphafold-v4/AF-"+acc+"-F1-model_v4.pdb");if(!r.ok)throw new Error("not available from the EBI server or the Google Cloud mirror");return{pdb:await r.text(),af:{entryId:"AF-"+acc+"-F1",mirror:"Google Cloud public dataset"}}}}
@@ -2092,10 +2115,49 @@ async function esmRun(){const o=$("#pwStr");o.insertAdjacentHTML("beforeend",'<p
  try{const r=await fetch("https://api.esmatlas.com/foldSequence/v1/pdb/",{method:"POST",headers:{"Content-Type":"text/plain"},body:S.seq});if(!r.ok)throw new Error("ESM Atlas returned "+r.status);const t=await r.text();if(!/^ATOM/m.test(t))throw new Error("no structure returned");S.esm=true;await model(t);post();buildDl()}
  catch(e){$("#pwEs").textContent=e.message==="Failed to fetch"?"ESM Atlas could not be reached.":e.message}}
 
+const TOP={W:-.884,F:-.697,Y:-.51,I:-.486,M:-.397,L:-.326,V:-.121,N:.007,C:.02,T:.059,A:.06,G:.166,R:.18,D:.192,H:.303,Q:.318,K:.586,S:.341,E:.736,P:.987};
+const EIS={A:.62,R:-2.53,N:-.78,D:-.9,C:.29,Q:-.85,E:-.74,G:.48,H:-.4,I:1.38,L:1.06,K:-1.5,M:.64,F:1.19,P:.12,S:-.18,T:-.05,W:.81,Y:.26,V:1.08};
+const MOT=[["N-glycosylation sequon (N-X-S/T, X≠P)",/(?=(N[^P][ST]))/g],["RGD integrin-binding",/(?=(RGD))/g],["SH3-binding (P-X-X-P)",/(?=(P..P))/g],["Monopartite NLS-like (K-K/R-X-K/R)",/(?=(K[KR].[KR]))/g],["ER retention (KDEL/HDEL, C-term)",/(?=((?:KDEL|HDEL)$))/g],["CK2 site (S/T-X-X-D/E)",/(?=([ST]..[DE]))/g],["PKC site (S/T-X-R/K)",/(?=([ST].[RK]))/g]];
+function adv(P,seq,F){const n=P.n,A=S.adv=[],q=(a,b)=>A.push([a,b]),pc=(a,b)=>(a/b*100).toFixed(1)+"%";
+ const h=10,dis=S.dis=[];if(n>=21)for(let i=h;i<n-h;i++){let t=0;for(let k=i-h;k<=i+h;k++)t+=TOP[seq[k]];dis.push(t/21)}
+ const mom=S.mom=[];if(n>=11)for(let i=5;i<n-5;i++){let c=0,s=0;for(let k=-5;k<=5;k++){const e=EIS[seq[i+k]],t=k*100*Math.PI/180;c+=e*Math.cos(t);s+=e*Math.sin(t)}mom.push(Math.hypot(c,s)/11)}
+ const lc=S.lowc=[];if(n>=12){let st=-1;for(let i=0;i<=n-12;i++){const c={};for(let k=0;k<12;k++)c[seq[i+k]]=(c[seq[i+k]]||0)+1;let e=0;for(const v of Object.values(c)){const p=v/12;e-=p*Math.log2(p)}if(e<2.2){if(st<0)st=i}else if(st>=0){lc.push([st+1,i+11]);st=-1}}if(st>=0)lc.push([st+1,n])}
+ const Hn=(P.gravy+4.5)/9,R=Math.abs(P.z74)/n,bd=(R+1.151)/2.785,c=P.c;
+ q("Fraction of charged residues (FCR)",pc(c.K+c.R+c.D+c.E,n));q("Net charge per residue (NCPR)",((c.K+c.R-c.D-c.E)/n).toFixed(3));
+ q("Mean normalised hydropathy <H>",Hn.toFixed(3));q("Mean absolute net charge <R> (pH 7.4)",R.toFixed(3));q("Uversky boundary <H> for this <R>",bd.toFixed(3));
+ q("Charge-hydropathy class (Uversky)",Hn>bd?"Compact / folded-like":"Extended / disorder-prone");
+ if(dis.length)q("Disorder-prone residues (TOP-IDP window mean > 0.2)",pc(dis.filter(v=>v>.2).length,dis.length));
+ if(mom.length){const mx=Math.max(...mom);q("Max hydrophobic moment (11 aa, 100° helix)",mx.toFixed(2)+" at residue "+(mom.indexOf(mx)+6))}
+ q("Low-complexity regions (Shannon entropy < 2.2 bits, 12-aa window)",lc.length?lc.map(r=>r.join("–")).join(", "):"none");
+ q("Pro / Gly content",pc(c.P,n)+" / "+pc(c.G,n));
+ const cy=[];for(let i=0;i<n;i++)if(seq[i]==="C")cy.push(i+1);q("Cysteines (positions)",cy.length?cy.join(", "):"none");
+ const mo=S.motifs=[];for(const[nm,re]of MOT){for(const m of seq.matchAll(re))mo.push([nm,m.index+1,m[1]])}mo.sort((a,b)=>a[1]-b[1]);
+ let h2=`<div class="sub">Additional sequence analyses</div><div class="pstats">${[[pc(c.K+c.R+c.D+c.E,n),"Charged (FCR)"],[((c.K+c.R-c.D-c.E)/n).toFixed(3),"NCPR"],[Hn>bd?"Folded-like":"Disorder-prone","Charge-hydropathy"],dis.length?[pc(dis.filter(v=>v>.2).length,dis.length),"Disorder-prone"]:null,[lc.length,"Low-complexity regions"]].filter(Boolean).map(t=>`<div class="ptile"><b>${esc(t[0])}</b><span>${t[1]}</span></div>`).join("")}</div>`+tab(["Metric","Value"],A.map(r=>[r[0],esc(r[1])]));
+ F.insertAdjacentHTML("beforeend",h2);
+ if(dis.length){S.figs.dis=plot({title:"Intrinsic disorder propensity (TOP-IDP, window 21)",xl:"Residue position",yl:"Mean propensity",x0:h+1,x1:n-h,y0:-1,y1:1,yt:[-1,-.5,0,.5,1],xt:[0,1,2,3,4].map(i=>Math.round(h+1+(n-21)*i/4)),ys:dis,fill:1,hl:[{y:.2,t:"disorder-prone > 0.2"}]});fig(F,S.figs.dis,"disorder");F.insertAdjacentHTML("beforeend",'<div class="small muted mb-3">A composition-based propensity profile, not a trained predictor. For publication use IUPred or AlphaFold pLDDT as support.</div>')}
+ if(mom.length){const y1=Math.max(.6,Math.ceil(Math.max(...mom)*5)/5);S.figs.mom=plot({title:"Hydrophobic moment profile (Eisenberg, 100°, window 11)",xl:"Residue position",yl:"Hydrophobic moment",x0:6,x1:n-5,y0:0,y1,yt:[0,1,2,3,4].map(i=>+(y1*i/4).toFixed(2)),xt:[0,1,2,3,4].map(i=>Math.round(6+(n-11)*i/4)),ys:mom,fill:1,hl:[{y:.35,t:"amphipathic helix-like > 0.35"}]});fig(F,S.figs.mom,"hydrophobic_moment")}
+ if(mo.length)F.insertAdjacentHTML("beforeend",`<div class="sub">Sequence motifs (pattern matches, low specificity)</div>`+tab(["Motif","Position","Sequence"],mo.slice(0,80).map(r=>[r[0],r[1],`<code>${r[2]}</code>`]),"Pattern scan only; most hits are not functional. Confirm experimentally or with PROSITE/NetNGlyc."))}
+function geom(M){const o=$("#pwGe"),ca=M.ca,n=ca.length,G=S.geom=[],cen=[0,1,2].map(k=>ca.reduce((s,a)=>s+[a.x,a.y,a.z][k],0)/n),rg=Math.sqrt(ca.reduce((s,a)=>s+(a.x-cen[0])**2+(a.y-cen[1])**2+(a.z-cen[2])**2,0)/n);
+ let dm=0;const st=Math.ceil(n/500);for(let i=0;i<n;i+=st)for(let j=i+1;j<n;j+=st)dm=Math.max(dm,Math.hypot(ca[i].x-ca[j].x,ca[i].y-ca[j].y,ca[i].z-ca[j].z));
+ const cn=S.cn=ca.map((a,i)=>{let k=0;for(let j=0;j<n;j++)if(j!==i&&Math.hypot(a.x-ca[j].x,a.y-ca[j].y,a.z-ca[j].z)<10)k++;return k});
+ const ss=k=>M.ss.filter(x=>x===k).length,lo=cn.filter(v=>v<=12).length,g=(a,b)=>G.push([a,b]);
+ g("Residues in model",n);g("Radius of gyration (Å)",rg.toFixed(1));g("Maximum Cα–Cα dimension (Å)",dm.toFixed(0));
+ g("Helix / strand / loop (geometric assignment)",[ss("h"),ss("s"),ss("c")].map(v=>(v/n*100).toFixed(0)+"%").join(" / "));
+ g("Mean contact number (Cα within 10 Å)",(cn.reduce((a,b)=>a+b,0)/n).toFixed(1));g("Low-contact residues (≤12 neighbours; surface or flexible)",(lo/n*100).toFixed(0)+"%");
+ if(S.af||S.esm){const b=M.ca.map(r=>r.b),f=(a,c)=>(b.filter(v=>v>a&&v<=c).length/n*100).toFixed(0)+"%";g("Mean pLDDT",S.mb.toFixed(1));g("pLDDT >90 / 70–90 / 50–70 / ≤50",[f(90,101),f(70,90),f(50,70),f(-1,50)].join(" / "))}
+ const ac=[],ba=[];M.A.forEach(a=>{if(a.rn==="ASP"&&/^OD[12]$/.test(a.n)||a.rn==="GLU"&&/^OE[12]$/.test(a.n))ac.push(a);else if(a.rn==="LYS"&&a.n==="NZ"||a.rn==="ARG"&&/^(NH[12]|NE)$/.test(a.n))ba.push(a)});
+ const sb=new Map;for(const a of ac)for(const b of ba){const d=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);if(d<4){const k=a.rn+a.rs+a.ch+"–"+b.rn+b.rs+b.ch;if(!sb.has(k)||sb.get(k)>d)sb.set(k,d)}}
+ const sg=M.A.filter(a=>a.n==="SG"&&a.rn==="CYS"),ds=[];for(let i=0;i<sg.length;i++)for(let j=i+1;j<sg.length;j++){const d=Math.hypot(sg[i].x-sg[j].x,sg[i].y-sg[j].y,sg[i].z-sg[j].z);if(d<2.5)ds.push([sg[i].rs,sg[j].rs,d])}
+ S.sb=[...sb].sort((a,b)=>a[1]-b[1]);S.ds=ds;g("Salt bridges (acid O – base N < 4 Å)",S.sb.length);g("Disulfide bonds (SG–SG < 2.5 Å)",ds.length);
+ let h=`<div class="sub">Structure geometry and stability features</div><div class="pstats">${[[rg.toFixed(1)+" Å","Radius of gyration"],[dm.toFixed(0)+" Å","Max dimension"],[S.sb.length,"Salt bridges"],[ds.length,"Disulfides"],[(lo/n*100).toFixed(0)+"%","Low-contact residues"]].map(t=>`<div class="ptile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("")}</div>`+tab(["Metric","Value"],G.map(r=>[r[0],esc(r[1])]));
+ if(S.sb.length)h+=`<div class="sub">Salt bridges</div>`+tab(["Pair","Distance (Å)"],S.sb.slice(0,60).map(r=>[r[0],r[1].toFixed(2)]));
+ if(ds.length)h+=`<div class="sub">Disulfide bonds</div>`+tab(["Cys","Cys","SG–SG (Å)"],ds.map(r=>[r[0],r[1],r[2].toFixed(2)]));
+ o.innerHTML=h;const y1=Math.max(10,Math.ceil(Math.max(...cn)/10)*10);
+ S.figs.cn=plot({title:"Residue contact number (Cα within 10 Å): low = exposed or flexible",xl:"Residue index",yl:"Neighbours",x0:1,x1:Math.max(2,n),y0:0,y1,yt:[0,1,2,3,4].map(i=>Math.round(y1*i/4)),xt:[0,1,2,3,4].map(i=>Math.round(1+(n-1)*i/4)),ys:cn,fill:1,hl:[{y:12,t:"≤12 exposed-like"}]});fig(o,S.figs.cn,"contact_number")}
 /* ---------- main run ---------- */
 async function run(file,fname,again){
  let raw=$("#pwIn").value.trim();if(!file&&!raw&&UP){file=UP.text;fname=UP.name}if(raw)UP=null;if(!again){chSel=0;noTag=false}
- S={figs:{},hy:{}};["#pwSum","#pwPhys","#pwStr","#pwPk","#pwRm","#pwDo","#pwHo","#pwFo","#pwLinks"].forEach(s=>$(s).innerHTML="");$("#pwRes").hidden=true;
+ S={figs:{},hy:{}};["#pwSum","#pwPhys","#pwStr","#pwPk","#pwGe","#pwRm","#pwDo","#pwHo","#pwFo","#pwLinks"].forEach(s=>$(s).innerHTML="");$("#pwRes").hidden=true;
  try{let pdb=file;if(!raw&&!file)throw new Error("Enter a UniProt ID, PDB ID, protein name or sequence.");
   const kd=file?"file":kind(raw);if(kd==="text"){await search(raw);return}if(!again)$("#pwPick").innerHTML="";
   S.id=(fname||"query").replace(/[^\w.-]/g,"").slice(0,24)||"query";
@@ -2124,6 +2186,7 @@ async function run(file,fname,again){
   const cy=[];for(let p=0;p<=14;p+=.25)cy.push(P.charge(p));const lo=Math.floor(Math.min(...cy)),hi=Math.ceil(Math.max(...cy));
   S.figs.chg=plot({title:"Net charge vs pH",xl:"pH",yl:"Net charge",x0:0,x1:14,y0:lo,y1:hi,yt:[lo,Math.round(lo/2),0,Math.round(hi/2),hi],xt:[0,2,4,6,8,10,12,14],ys:cy,marks:[{x:P.pI,t:"pI "+P.pI.toFixed(2)}]});fig(F,S.figs.chg,"charge_vs_pH");
   F.insertAdjacentHTML("beforeend",`<div class="sub">Composition by amino acid</div>`+tab(["Amino acid","Code","Class","Count","%"],AA.split("").sort((a,b)=>GN[a].localeCompare(GN[b])).map(a=>[`<span style="color:${CL[a]}">&#9679;</span> ${AAN[a][1]}`,AAN[a][0]+" · "+a,GN[a],P.c[a],(P.c[a]/P.n*100).toFixed(1)])));
+  adv(P,seq,F);
   const sv=[["BLAST (NCBI)","https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE=Proteins&PROGRAM=blastp&LINK_LOC=blasthome&QUERY="+encodeURIComponent(seq),"Deeper homologue search across all of GenBank. Your sequence is pre-filled."],["DoGSiteScorer (ProteinsPlus)","https://proteins.plus/","Pocket detection with druggability scores, to complement the cavity table."],["PrankWeb (P2Rank)","https://prankweb.cz/","Machine-learning ligand-binding site prediction with conservation."],["RCSB structure alignment","https://www.rcsb.org/alignment","Pairwise superposition (RMSD, TM-score) of two PDB entries."],["InterPro","https://www.ebi.ac.uk/interpro/search/sequence/","Full domain and family annotation for any sequence."],["ExPASy ProtParam","https://web.expasy.org/protparam/","Instability index and half-life, not computed here."],["AlphaFold Server","https://alphafoldserver.com","Model novel sequences, complexes and ligands."]];
   if(S.acc)sv.unshift(["UniProt entry","https://www.uniprot.org/uniprotkb/"+S.acc,"Annotation, variants and literature."],["AlphaFold DB entry","https://alphafold.ebi.ac.uk/entry/"+S.acc,"Official model page with the PAE plot."]);
   if(S.pdbid)sv.unshift(["RCSB entry","https://www.rcsb.org/structure/"+S.pdbid,"Experimental details and validation report."]);
@@ -2139,7 +2202,7 @@ function post(){const M=S.M,pp=S.rama=rama(M),o=$("#pwRm");
  if(pp.length<5){o.innerHTML='<p class="muted">Too few residues with complete backbone for a Ramachandran plot.</p>'}
  else{const R=ramaFig(pp);S.ramaS=R;S.figs.rama=R.cv;o.innerHTML=`<div class="pstats"><div class="ptile"><b>${R.n}</b><span>Residues plotted</span></div><div class="ptile"><b>${R.pc.toFixed(1)}%</b><span>In approx. allowed regions</span></div><div class="ptile"><b>${R.out}</b><span>Outside regions</span></div></div>`;fig(o,R.cv,"ramachandran");
   o.insertAdjacentHTML("beforeend",'<div class="small muted mt-2">Shaded ellipses (α, β, PPII, αL) are approximate; Gly (orange triangles) and Pro (pink) are shown separately. For formal validation use MolProbity.</div>')}
- foldseek();buildDl()}
+ geom(M);if(S.dom)renderDom();foldseek();buildDl()}
 
 /* ---------- structure viewer and figures ---------- */
 function legend(){const Pd=S.af||S.esm;if(cmode==="ss")return{t:"Secondary structure",i:[["#D55E00","Helix"],["#0072B2","β-strand"],["#9a9a9a","Loop"]]};
@@ -2192,10 +2255,14 @@ async function xlsx(){status("Building Excel workbook…");await loadJS(LIBX);co
  A("Domains_InterPro",S.dom&&[["Accession","Name","Type","Positions"],...S.dom.map(d=>[d.ac,d.nm,d.ty,d.fr.map(f=>f.join("-")).join(", ")])]);
  A("PDB_homologs",S.hom&&S.hom.length&&[["Entity","Identity %","E-value","Description"],...S.hom.map(h=>[h.id,h.idt!=null?+h.idt.toFixed(1):"",h.ev??"",h.t])]);
  A("Foldseek",S.fs&&S.fs.length&&[["Target","Database","Probability","E-value","Seq identity","Organism"],...S.fs.map(a=>[a.target,a.db||"",a.prob??"",a.eval??"",a.seqId??"",a.taxName||""])]);
+ A("Seq_analysis",S.adv&&[["Metric","Value"],...S.adv]);A("Motifs",S.motifs&&S.motifs.length&&[["Motif","Position","Sequence"],...S.motifs]);
+ if(S.dis){const rw=[["Position","TOP-IDP (w21)","Hydrophobic moment (w11)"]];for(let p=1;p<=S.P.n;p++)rw.push([p,S.dis[p-11]!=null?+S.dis[p-11].toFixed(3):"",S.mom[p-6]!=null?+S.mom[p-6].toFixed(3):""]);A("Disorder_moment",rw)}
+ A("Structure_geometry",S.geom&&[["Metric","Value"],...S.geom]);A("Salt_bridges",S.sb&&S.sb.length&&[["Pair","Distance A"],...S.sb.map(r=>[r[0],+r[1].toFixed(2)])]);A("Disulfides",S.ds&&S.ds.length&&[["Cys","Cys","SG-SG A"],...S.ds.map(r=>[r[0],r[1],+r[2].toFixed(2)])]);
+ if(S.cn)A("Contact_number",[["Chain","Residue","Neighbours within 10A"],...S.M.ca.map((r,i)=>[r.ch,r.rs,S.cn[i]])]);
  A("References",[["Resource","Citation"],...REFS]);XLSX.writeFile(wb,S.id+"_analysis.xlsx");status("Excel downloaded.")}
 function buildDl(){if(!S.P)return;const it=[["Full report (PDF)",report],["All data (Excel)",xlsx],["Tables (CSV)",()=>dl(S.id+"_analysis.csv",csv())],["Sequence (FASTA)",()=>dl(S.id+".fasta",">"+S.id+"\n"+S.seq.replace(/(.{60})/g,"$1\n").trim()+"\n")]];
  if(S.pdb)it.push(["Structure (PDB)",()=>dl(S.id+"_model.pdb",S.pdb)],["Structure + scale (PNG)",async()=>dl(S.id+"_structure_scale.png",await compose(false,true))],["Structure transparent (PNG)",async()=>dl(S.id+"_structure_transparent.png",await compose(true,false))]);
- [["comp","Composition"],["hyd","Hydrophobicity w9"],["hyd19","TM scan w19"],["chg","Charge vs pH"],["rama","Ramachandran"],["dom","Domains"],["msa","MSA"]].forEach(([k,n])=>{if(S.figs&&S.figs[k])it.push([n+" (PNG)",()=>dl(S.id+"_"+k+".png",S.figs[k].toDataURL("image/png"))])});
+ [["comp","Composition"],["hyd","Hydrophobicity w9"],["hyd19","TM scan w19"],["chg","Charge vs pH"],["rama","Ramachandran"],["dom","Domains"],["msa","MSA"],["dis","Disorder"],["mom","Hydrophobic moment"],["cn","Contact number"]].forEach(([k,n])=>{if(S.figs&&S.figs[k])it.push([n+" (PNG)",()=>dl(S.id+"_"+k+".png",S.figs[k].toDataURL("image/png"))])});
  const e=$("#pwDl");e.innerHTML="";it.forEach(([t,f],i)=>{const b=document.createElement("button");b.className="b"+(i?" o":"");b.textContent=t;b.onclick=async()=>{try{await f()}catch(x){status(x.message,true)}};e.appendChild(b)})}
 async function report(){status("Building PDF report…");await loadJS(LIBPDF);const d=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),M=18,W=210;let y=22;
  const chk=h=>{if(y+h>278){d.addPage();y=22}},H=t=>{chk(14);y+=3;d.setFont("times","bold");d.setFontSize(13);d.setTextColor(11,37,69);d.text(t,M,y);d.setDrawColor(0,114,178);d.line(M,y+1.5,W-M,y+1.5);y+=8},
@@ -2214,6 +2281,8 @@ async function report(){status("Building PDF report…");await loadJS(LIBPDF);co
  if(S.hom&&S.hom.length){H("5. Similar sequences in the PDB");TB([{h:1,t:["Entity","Identity %","E-value","Description"]},...S.hom.map(x=>({t:[x.id,x.idt!=null?x.idt.toFixed(0):"-",x.ev!=null?Number(x.ev).toExponential(1):"-",x.t]}))],[26,24,28,90])}
  if(S.fs&&S.fs.length){H("Structural neighbours (Foldseek)");TB([{h:1,t:["Target","Database","Prob.","E-value","Organism"]},...S.fs.slice(0,20).map(a=>({t:[a.target.slice(0,26),a.db||"",a.prob!=null?(+a.prob).toFixed(2):"-",a.eval!=null?Number(a.eval).toExponential(1):"-",a.taxName||""]}))],[48,32,16,26,50])}
  if(S.figs.msa){H("6. Multiple sequence alignment");im(S.figs.msa,174)}
+ if(S.adv){H("Additional sequence and structure analyses");TB(S.adv.map(r=>({t:[r[0],r[1]]})),[100]);["dis","mom"].forEach(k=>im(S.figs[k],174));if(S.motifs&&S.motifs.length)P("Sequence motifs (pattern matches, low specificity): "+S.motifs.slice(0,40).map(m=>m[0].split(" (")[0]+" "+m[1]).join("; ")+".",8.5)}
+ if(S.geom){H("Structure geometry");TB(S.geom.map(r=>({t:[r[0],r[1]]})),[100]);im(S.figs.cn,174)}
  H("Methods and acknowledgements");P("Generated on the ASPIRE Lab website. We thank the teams maintaining these resources.");REFS.forEach(r=>P("• "+r[0]+": "+r[1],8.5));P("Structure models are computational predictions and require experimental validation.",8.5);
  const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFont("times","normal");d.setFontSize(8);d.setTextColor(120);d.text("ASPIRE Lab Protein Workbench · page "+i+"/"+n,M,290)}
  d.save(S.id+"_protein_report.pdf");status("Report downloaded.")}
@@ -2231,7 +2300,7 @@ function build(){if(built)return;built=true;const d=document.createElement("div"
  <div id="pwRes" hidden>
  <h6>1. Summary</h6><div id="pwSum"></div>
  <h6>2. Physicochemical parameters and hydrophobicity</h6><div id="pwPhys"></div>
- <h6>3. Structure, Ramachandran plot and cavities</h6><div id="pwStr"></div><div id="pwRm" class="mt-3"></div><div id="pwPk" class="mt-3"></div>
+ <h6>3. Structure, Ramachandran plot and cavities</h6><div id="pwStr"></div><div id="pwRm" class="mt-3"></div><div id="pwPk" class="mt-3"></div><div id="pwGe" class="mt-3"></div>
  <h6>4. Domain architecture (InterPro)</h6><div id="pwDo"></div>
  <h6>5. Similar sequences (PDB) and structural neighbours (Foldseek)</h6><div class="sub">Sequence homologs</div><div id="pwHo"></div><div class="sub">Structural neighbours</div><div id="pwFo"></div>
  <h6>6. Multiple sequence alignment (on this page)</h6>
