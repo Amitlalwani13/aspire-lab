@@ -489,17 +489,31 @@ const safe=u=>{try{const x=new URL(String(u||"").trim());return /^https?:$/.test
 const empty=m=>`<div class="col-12"><div class="card-x pad text-center"><p class="muted mb-0">${esc(m)}</p></div></div>`;
 const err=`this.onerror=null;this.src='${FB}'`;
 
+const API_KEY="";let ALLP=null;
+const LINKH=/^(link|url|image|linkedin|website)$/;
+function apiAll(){return ALLP||(ALLP=fetch("https://sheets.googleapis.com/v4/spreadsheets/"+SHEET_ID+"?includeGridData=true&fields=sheets(properties.title,data.rowData.values(formattedValue,hyperlink))&key="+API_KEY).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const out={};
+ for(const s of j.sheets||[]){const rows=((s.data||[])[0]||{}).rowData||[];if(!rows.length)continue;
+  const hd=(rows[0].values||[]).map(c=>String((c&&c.formattedValue)||"").trim()),list=[];
+  for(let i=1;i<rows.length;i++){const vals=rows[i].values||[],o={};let any=false;
+   hd.forEach((h,k)=>{if(!h)return;const c=vals[k]||{};let v=c.formattedValue==null?"":String(c.formattedValue);
+    if(c.hyperlink&&LINKH.test(h.toLowerCase())&&!/^https?:\/\//i.test(v.trim()))v=c.hyperlink;
+    if(v.trim()!==""){any=true;if(!o[h])o[h]=v}else if(o[h]==null)o[h]=""});
+   if(any)list.push(o)}
+  out[s.properties.title]=list}
+ return out}))}
 async function fetchTab(n){
+  if(API_KEY){try{const m=await apiAll();if(m[n]&&m[n].length)return m[n]}catch(e){}}
   const r=await fetch(`https://opensheet.elk.sh/${SHEET_ID}/${encodeURIComponent(n)}`);
   if(!r.ok)throw 0;const d=await r.json();
   if(!Array.isArray(d)||!d.length)throw 0;
   const rows=d.filter(x=>x&&Object.values(x).some(v=>String(v).trim()));if(!rows.length)throw 0;return rows;
 }
+const ALIAS_EXACT={TEAM:"Team",POSTDOCS:"POSTDOC",PUBLICATIONS:"Publications"};
 const LIVE=[];
 function sheetRaw(name){
   const key="aspire_"+name;let cached=null;
   try{cached=JSON.parse(localStorage.getItem(key))}catch(e){}
-  const live=Promise.any((ALIAS[name]||[name]).map(fetchTab))
+  const live=Promise.any([ALIAS_EXACT[name]||name].map(fetchTab))
     .then(d=>{try{localStorage.setItem(key,JSON.stringify(d))}catch(e){}return d})
     .catch(()=>[]);
   LIVE.push(live.then(d=>{try{return !!(d&&d.length&&cached&&cached.length&&JSON.stringify(d)!==JSON.stringify(cached))}catch(e){return false}}));return cached&&cached.length?cached:live;
@@ -645,7 +659,7 @@ render("POSTERS","posters-container","Research posters coming soon...",p=>{
 
 /* Opportunities */
 render("ADVERTISEMENTS","advertisements-container","Advertisements and opportunities coming soon...",a=>{
-  const c=g(a,"type","category"),d=g(a,"description"),dt=g(a,"date"),dl=g(a,"deadline"),l=safe(g(a,"link","url"));
+  const _c=g(a,"type","category"),d=g(a,"description"),dt=g(a,"date"),dl=g(a,"deadline"),l=safe(g(a,"link","url")),_m=(dl||dt).match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})/),closed=!!_m&&new Date(+_m[3],+_m[2]-1,+_m[1],23,59,59)<new Date(),c=closed?("CLOSED"+(_c?" · "+_c:"")):_c;
   return `<div class="col-lg-4 col-md-6"><div class="card-x pad"><div class="ric"><i class="fas fa-bullhorn"></i></div>${c?`<div class="tag">${esc(c)}</div>`:""}
   <h5>${esc(g(a,"title")||"Opportunity")}</h5>${d?`<p class="muted">${esc(d)}</p>`:""}
   ${dt?`<p class="small muted mb-1"><i class="far fa-calendar me-2"></i>${esc(dt)}</p>`:""}
@@ -681,7 +695,7 @@ render("GRANTS","grants-container","Grant information coming soon...",a=>{
   if(!d.length){el.innerHTML=`<p class="text-center muted">Publications coming soon...</p>`;return}
   const yr=p=>{const m=String(g(p,"year")).match(/\d{4}/);return m?+m[0]:0};
   const L=[...d].sort((a,b)=>yr(b)-yr(a));
-  const doi=p=>g(p,"doi").replace(/^https?:\/\/(dx\.)?doi\.org\//i,"");
+  const doi=p=>{const m=(g(p,"doi")||g(p,"link")).match(/10\.\d{4,9}\/[^\s"<>]+/);return m?m[0].replace(/[.,;)]+$/,""):""};
   const link=p=>safe(g(p,"link"))||(doi(p)?"https://doi.org/"+doi(p):"");
   const cache={};
   let batchP=null;const loadB=()=>batchP||(batchP=(async()=>{const ds=[...new Set(L.map(doi).filter(Boolean))];for(let i=0;i<ds.length;i+=25){const ch=ds.slice(i,i+25);try{const r=await fetch("https://api.openalex.org/works?per-page=50&select=doi,cited_by_count&filter=doi:"+ch.map(d=>encodeURIComponent("https://doi.org/"+d)).join("|"));if(!r.ok)continue;((await r.json()).results||[]).forEach(w=>{cache[String(w.doi).replace(/^https?:\/\/doi\.org\//i,"").toLowerCase()]=w.cited_by_count})}catch(e){}}})());
@@ -1945,7 +1959,7 @@ async function run(file,fname,again){
   else if(kd==="pdbid"){S.pub=1;try{history.replaceState(null,"","#toolkit="+raw.toUpperCase())}catch(e){}S.pdbid=S.id=raw.toUpperCase();status("Fetching PDB "+S.id+"…");S.whole=$("#pwAsm").checked?1:0;let r=await fetch(S.whole?"https://files.rcsb.org/download/"+S.id+".pdb1":"https://files.rcsb.org/view/"+S.id+".pdb");if(S.whole&&!r.ok){S.whole=0;r=await fetch("https://files.rcsb.org/view/"+S.id+".pdb")}if(r.status===404){S.whole=0;const rc=await fetch("https://files.rcsb.org/download/"+S.id+".cif");if(!rc.ok)throw new Error("No coordinate file found for "+S.id+".");pdb=cif2pdb(await rc.text())}else{if(!r.ok)throw new Error("RCSB returned "+r.status);pdb=await r.text();if(S.whole){asmDrop=0;pdb=expandAsm(pdb);S.asmDrop=asmDrop}}
    if(my!==RUN)return;try{const j=await(await fetch("https://data.rcsb.org/rest/v1/core/entry/"+S.id)).json();if(my!==RUN)return;const ri=(j.rcsb_entry_info||{}).resolution_combined;S.name=(j.struct||{}).title||"";S.method=((j.exptl||[])[0]||{}).method||"";S.res=ri&&ri[0]}catch(e){}}
   else if(kd==="seq"){S.chs=parseFa(raw);if(!S.chs.length)throw new Error("No sequence found.")}
-  if(pdb){S.chs=pdbChains(pdb);if(!S.chs.length)throw new Error("No protein chains found (PDB format needed).")}
+  if(kd==="file")S.whole=$("#pwAsm").checked?1:0;if(pdb){S.chs=pdbChains(pdb);if(!S.chs.length)throw new Error("No protein chains found (PDB format needed).")}
   chSel=Math.min(chSel,S.chs.length-1);const C=S.chs[chSel];if(pdb)S.ch=C.id;else if(kd==="seq")S.id=C.id.replace(/[^\w.-]/g,"").slice(0,24)||"query";
   const full=C.seqres||C.atomseq,tg=findTags(full);S.full=full;S.tags=tg;S.res_n=pdb?C.atomseq.length:undefined;let as=full;S.cut=0;
   if(noTag&&tg.length){const ne=Math.max(0,...tg.filter(t=>t.loc==="N-terminal").map(t=>t.e)),cs=Math.min(full.length,...tg.filter(t=>t.loc==="C-terminal").map(t=>t.s));as=full.slice(ne,cs);S.cut=full.length-as.length}
@@ -2003,7 +2017,7 @@ function compose(tr,withLeg){return new Promise(ok=>{const I=new Image;I.onload=
   if(S.af||S.esm){x.fillStyle="#555";x.font="19px Arial";x.textAlign="left";x.fillText("Predicted model: validate experimentally",X,Math.max(I.height,420)-10)}}
  ok(cv.toDataURL("image/png"))};I.src=snap(tr)})}
 async function model(pdb){const SS0=S;status("Rendering structure and detecting cavities…");if(S.ch&&!S.whole)pdb=chainText(pdb,S.ch);S.pdb=pdb;const M=parse(pdb);if(!M.ca.length)throw new Error("No protein atoms found in the model.");S.M=M;
- await loadJS(LIB3D);if(S!==SS0)throw new Error("__stale__");const el=$("#pwStr");
+ try{await loadJS(LIB3D)}catch(e){try{await loadJS("https://cdn.jsdelivr.net/npm/3dmol@2.0.4/build/3Dmol-min.js")}catch(e2){}}if(S!==SS0)throw new Error("__stale__");const el=$("#pwStr");
  const mb0=M.ca.reduce((s,r)=>s+r.b,0)/M.ca.length;S.bs=(S.esm&&mb0<=1)?100:1;M.ca.forEach(r=>r.b*=S.bs);const mbv=mb0*S.bs,sb=M.ca.map(r=>r.b).sort((a,b)=>a-b);S.bq=[.25,.5,.75].map(q=>sb[Math.floor(q*(sb.length-1))]);S.mb=mbv;
  const mp=S.af?"AlphaFold DB "+esc(S.af.entryId)+" · mean pLDDT "+((+S.af.globalMetricValue)||mbv).toFixed(1)+" · AlphaFold prediction":S.esm?"ESMFold prediction · mean pLDDT "+mbv.toFixed(1):S.pdbid?"Experimental structure · PDB "+S.pdbid+(S.method?" · "+esc(S.method):"")+(S.res?" · "+S.res+" Å":""):"Uploaded model";
  el.innerHTML=`<div class="small muted mb-2" id="pwSrc">${mp}</div><div id="pwV" style="width:100%;height:500px;position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden"></div>
@@ -2097,7 +2111,7 @@ function build(){if(built)return;built=true;const d=document.createElement("div"
  <textarea id="pwIn" rows="3" placeholder="UniProt ID (P69905), PDB ID (2FHA), protein name, or sequence (plain / FASTA)" aria-label="Input"></textarea>
  <div class="r"><button class="b" id="pwGo">Run full analysis</button><label class="b o" for="pwUp" style="margin:0">Upload PDB / FASTA</label><input type="file" id="pwUp" accept=".pdb,.ent,.cif,.txt,.fasta,.fa,.faa" hidden>
  <span class="small muted">Examples:</span><button class="b o" data-ex="P69905">P69905</button><button class="b o" data-ex="P00698">P00698</button><button class="b o" data-ex="P04637">P04637</button><button class="b o" data-ex="2FHA">PDB 2FHA</button></div>
- <label class="small muted d-block my-1"><input type="checkbox" id="pwAsm"> Load the <b>biological assembly</b> for PDB IDs and analyse the whole complex (e.g. the 24-mer ferritin cage and its core cavity)</label><label class="small muted d-block my-1"><input type="checkbox" id="pwOnl"> Allow online searches for pasted/uploaded data (sends your sequence or structure to RCSB and Foldseek; UniProt/PDB ID lookups always use public services)</label><div class="small muted" id="pwSt"></div><div class="r" id="pwPick"></div>
+ <label class="small muted d-block my-1"><input type="checkbox" id="pwAsm"> Load the <b>biological assembly</b> for PDB IDs and analyse the whole complex (e.g. the 24-mer ferritin cage and its core cavity). For an uploaded PDB file, this keeps all chains in the analysis</label><label class="small muted d-block my-1"><input type="checkbox" id="pwOnl"> Allow online searches for pasted/uploaded data (sends your sequence or structure to RCSB and Foldseek; UniProt/PDB ID lookups always use public services)</label><div class="small muted" id="pwSt"></div><div class="r" id="pwPick"></div>
  <div id="pwRes" hidden>
  <h6>1. Summary</h6><div id="pwSum"></div><div id="pwFt"></div>
  <h6>2. Physicochemical parameters and hydrophobicity</h6><div id="pwPhys"></div><div class="sub">Point-mutation scanner</div><div class="r"><input id="pwMi" placeholder="e.g. A12G" maxlength="9" style="width:140px" aria-label="Mutation"><button class="b o" id="pwMb">Compare</button></div><div id="pwMo2"></div>
